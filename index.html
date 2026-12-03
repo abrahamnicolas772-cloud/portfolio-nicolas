@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-    <title>NicoLabs.dev | Nicolas Abraham Nicolson</title>
+    <title>NicoLabs.space | Nicolas Abraham Nicolson</title>
+    <meta name="description" content="Nicolas Abraham Nicolson is a full-stack developer and UI/UX designer based in Haiti, building web, mobile, and AI-powered products for clients worldwide." />
+    <link rel="canonical" href="https://nicolabs.space/" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <meta name="theme-color" content="#07070d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NicoLabs.space" />
+    <meta property="og:title" content="NicoLabs.space | Nicolas Abraham Nicolson" />
+    <meta property="og:description" content="Full-stack development and UI/UX design for web, mobile, and AI-powered products." />
+    <meta property="og:url" content="https://nicolabs.space/" />
+    <meta property="og:image" content="https://nicolabs.space/logo.png" />
+    <meta name="twitter:card" content="summary" />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +45,9 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        :focus-visible { outline: 3px solid #0095c7; outline-offset: 3px; }
+        .skip-link { position: fixed; top: 8px; left: 8px; z-index: 2000; padding: 10px 16px; transform: translateY(-150%); background: #fff; color: #0a1929; border-radius: 8px; }
+        .skip-link:focus { transform: translateY(0); }
         html { scroll-behavior: smooth; }
         body { font-family: var(--font-body); background: var(--bg-primary); color: var(--text-white); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
         a { text-decoration: none; color: inherit; }
@@ -45,7 +59,6 @@
         ::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 100px; }
 
         .section-tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-code); font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--color-primary); padding: 6px 18px; border-radius: 100px; background: var(--color-primary-dim); border: 1px solid rgba(0,245,160,0.06); margin-bottom: 16px; }
-        .section-tag::before { content: '◆'; font-size: 0.5rem; opacity: 0.6; }
         .section-title { font-family: var(--font-heading); font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; }
         .section-title span { color: var(--color-primary); }
         .section-subtitle { color: var(--text-secondary); font-size: 1.05rem; max-width: 560px; font-weight: 400; letter-spacing: -0.01em; margin-left: auto; margin-right: auto; }
@@ -55,13 +68,12 @@
         @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
         @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
         @keyframes glowPulse { 0%,100% { box-shadow: 0 0 30px rgba(0,245,160,0.08); } 50% { box-shadow: 0 0 80px rgba(0,245,160,0.20); } }
-        @keyframes floatImage { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        @keyframes floatImage { 0%,100% { transform: scale(1.1) translateY(0px); } 50% { transform: scale(1.1) translateY(-8px); } }
         @keyframes photoGlow1 { 0%,100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 0.7; transform: translate(-50%,-50%) scale(1.15); } }
         @keyframes photoGlow2 { 0%,100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 0.6; transform: translate(-50%,-50%) scale(1.25); } }
         @keyframes photoGlow3 { 0% { transform: translate(-50%,-50%) rotate(0deg); } 100% { transform: translate(-50%,-50%) rotate(360deg); } }
         @keyframes photoSparkle { 0%,100% { opacity: 0; transform: translateY(0) scale(0); } 50% { opacity: 1; transform: translateY(-20px) scale(1); } }
         @keyframes scrollLogos { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        @keyframes testimonialScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes badgeFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
         @keyframes heroGlowPulse { 0%,100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.6; } 50% { transform: translate(-50%, -50%) scale(1.1) rotate(5deg); opacity: 0.8; } }
 
@@ -75,11 +87,12 @@
             left: 0; 
             right: 0; 
             z-index: 1000; 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(20px); 
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08); 
+            background: rgba(255, 255, 255, 0.96); 
+            backdrop-filter: blur(18px); 
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(10, 25, 41, 0.07); 
             padding: 0; 
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 6px 24px rgba(10, 25, 41, 0.08);
         }
         .header-inner { 
             display: grid; 
@@ -140,7 +153,7 @@
         nav a:hover { 
             color: var(--color-primary); 
         }
-        nav a::after { 
+        .header-inner nav a::after { 
             content: ''; 
             position: absolute; 
             bottom: -4px; 
@@ -150,11 +163,45 @@
             background: var(--color-primary); 
             transition: width 0.4s; 
         }
-        nav a:hover::after { 
+        .header-inner nav a:hover::after { 
             width: 100%; 
         }
         .header-cta { 
             justify-self: end; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .language-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            min-height: 40px;
+            padding-left: 11px;
+            border: 1px solid rgba(10,25,41,0.12);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.9);
+            color: #00a97d;
+        }
+        .language-select {
+            appearance: none;
+            -webkit-appearance: none;
+            min-height: 38px;
+            padding: 0 27px 0 5px;
+            border: 0;
+            border-radius: 11px;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a1929' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+            color: #0a1929;
+            font: 600 0.78rem var(--font-body);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .language-select:focus-visible {
+            outline: none;
+            color: #008b68;
+        }
+        .language-control:focus-within {
+            box-shadow: 0 0 0 3px rgba(0,200,160,0.10);
         }
         .btn-primary { 
             background: #0a1929; 
@@ -170,12 +217,12 @@
             align-items: center; 
             gap: 8px; 
             white-space: nowrap; 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 12px rgba(10,25,41,0.16);
         }
         .btn-primary:hover { 
             background: #112240;
-            transform: scale(1.04); 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
+            transform: translateY(-1px) scale(1.02); 
+            box-shadow: 0 6px 18px rgba(10,25,41,0.18); 
         }
         .mobile-menu-btn { 
             display: none; 
@@ -217,8 +264,8 @@
         .hero-grid { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: flex-start; width: 100%; max-width: 1350px; padding: 0 40px; height: 100%; }
         .hero-left { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding-right: 10px; padding-left: 50px; height: 100%; padding-top: 60px; }
         .hero-center { display: flex; align-items: flex-end; justify-content: center; opacity: 0; animation: textReveal 0.9s ease forwards 0.8s; height: 100%; position: relative; margin-left: -60px; }
-        .hero-center img { width: auto; height: auto; max-height: none; transform: scale(2); transform-origin: bottom center; object-fit: contain; object-position: bottom; animation: floatImage 7s ease-in-out infinite; transition: all 0.6s; filter: drop-shadow(0 0 80px rgba(0,245,160,0.04)); display: block; position: relative; z-index: 1; }
-        .hero-center img:hover { transform: scale(2.04); filter: drop-shadow(0 0 120px rgba(0,245,160,0.12)); }
+        .hero-center img { width: auto; height: auto; max-height: none; transform: scale(1.1); transform-origin: bottom center; object-fit: contain; object-position: bottom; animation: floatImage 7s ease-in-out infinite; transition: all 0.6s; filter: drop-shadow(0 0 80px rgba(0,245,160,0.04)); display: block; position: relative; bottom: -60px; left: 30px; z-index: 1; }
+        .hero-center img:hover { transform: scale(1.14); filter: drop-shadow(0 0 120px rgba(0,245,160,0.12)); }
         .hero-right { display: flex; flex-direction: column; justify-content: flex-start; text-align: right; padding-left: 30px; padding-right: 60px; height: 100%; padding-top: 60px; }
 
         .hero-glow-back {
@@ -406,10 +453,47 @@
         }
 
         /* ===== ABOUT ===== */
-        #about { background: #0a0a14; padding: 100px 0 120px; position: relative; overflow: hidden; }
+        #about {
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(0, 245, 160, 0.10), transparent 42%),
+                radial-gradient(ellipse at 88% 82%, rgba(108, 92, 231, 0.13), transparent 40%),
+                linear-gradient(135deg, #080b13 0%, #0b1020 54%, #080a12 100%);
+            padding: 100px 0 120px;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        #about::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 160, 0.32), rgba(108, 92, 231, 0.28), transparent);
+        }
+        #about::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 520px;
+            height: 520px;
+            top: 50%;
+            right: -360px;
+            transform: translateY(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.035);
+            border-radius: 50%;
+            box-shadow: 0 0 0 42px rgba(255, 255, 255, 0.012), 0 0 0 84px rgba(255, 255, 255, 0.008);
+            pointer-events: none;
+        }
         .about-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: stretch; }
-        .about-text p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-bottom: 12px; }
+        .about-text { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+        .about-text p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin: 0; }
         .about-text .highlight-text { color: var(--color-primary); font-weight: 500; }
+        .about-image { min-height: 560px; }
+        .about-image .frame { flex: 1; min-height: 560px; }
+        .about-image img { object-position: center; }
 
         /* ===== SERVICES ===== */
         #services { background: linear-gradient(180deg, #f0fbff 0%, #e6f7ff 50%, #eefaff 100%); padding: 100px 0 120px; position: relative; overflow: hidden; }
@@ -417,12 +501,39 @@
         .ios-service-card { position: relative; padding: 36px 28px; border-radius: 28px; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(0, 200, 255, 0.15); box-shadow: 0 20px 60px rgba(0, 200, 255, 0.10), 0 8px 24px rgba(0, 200, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95); transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); overflow: hidden; }
         .ios-service-card:hover { transform: translateY(-8px); background: rgba(255, 255, 255, 0.9); border-color: rgba(0, 200, 255, 0.4); }
         .ios-service-icon { font-size: 1.7rem; color: #00c8ff; }
+        .services-header h2 { font-size: clamp(2.5rem, 4.4vw, 3.5rem); letter-spacing: -0.045em; margin-bottom: 14px; }
+        .services-header h2::after { content: ''; display: block; width: 44px; height: 3px; margin: 16px auto 0; border-radius: 99px; background: linear-gradient(90deg, #00c8ff, #00f5a0); }
+        .services-header .section-subtitle { max-width: 520px; font-size: 1rem; }
+        .ios-service-card { border-color: rgba(10,25,41,0.08); box-shadow: 0 14px 38px rgba(10,25,41,0.07), inset 0 1px 0 rgba(255,255,255,0.95); }
+        .ios-service-card > div:first-child { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,200,255,0.12); border-radius: 14px; background: linear-gradient(145deg, rgba(0,200,255,0.10), rgba(0,245,160,0.08)); }
+        .ios-service-card:hover { border-color: rgba(0,180,170,0.28); box-shadow: 0 22px 48px rgba(10,25,41,0.11), 0 8px 24px rgba(0,200,190,0.08), inset 0 1px 0 rgba(255,255,255,0.98); }
         .ios-service-card h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: #0a1929; }
         .ios-service-card p { color: #4a5a75; font-size: 0.9rem; line-height: 1.7; }
+        #services { background: linear-gradient(145deg, #edf2ff 0%, #f5f5fb 48%, #eaf7f1 100%); }
+        .services-grid { gap: 18px; }
+        .ios-service-card { isolation: isolate; min-height: 220px; padding: 24px 24px 22px; border: 1px solid rgba(255,255,255,0.92); border-radius: 22px; backdrop-filter: blur(22px) saturate(145%); box-shadow: 0 16px 34px rgba(43,57,88,0.08), inset 0 1px 0 rgba(255,255,255,0.9); }
+        .ios-service-card::after { content: ''; position: absolute; top: 18px; right: 18px; width: 9px; height: 9px; border: 1.5px solid rgba(53,68,91,0.38); border-radius: 50%; background: rgba(255,255,255,0.35); }
+        .ios-service-card:nth-child(1) { background: linear-gradient(145deg, rgba(232,248,226,0.96), rgba(241,244,255,0.96)); }
+        .ios-service-card:nth-child(2) { background: linear-gradient(145deg, rgba(229,244,255,0.97), rgba(239,239,255,0.97)); }
+        .ios-service-card:nth-child(3) { background: linear-gradient(145deg, rgba(241,235,255,0.97), rgba(250,239,249,0.97)); }
+        .ios-service-card:nth-child(4) { background: linear-gradient(145deg, rgba(232,240,255,0.97), rgba(242,237,255,0.97)); }
+        .ios-service-card:nth-child(5) { background: linear-gradient(145deg, rgba(255,239,222,0.97), rgba(255,248,234,0.97)); }
+        .ios-service-card:nth-child(6) { background: linear-gradient(145deg, rgba(226,246,240,0.97), rgba(241,248,243,0.97)); }
+        .ios-service-card > div:first-child { margin-bottom: 17px !important; border-color: rgba(255,255,255,0.92); border-radius: 12px; background: rgba(255,255,255,0.76); box-shadow: 0 4px 12px rgba(38,52,76,0.06), inset 0 1px 0 #fff; }
+        .ios-service-card > div:first-child i { font-size: 1.2rem; }
+        .ios-service-card:nth-child(1) > div:first-child i { color: #6877c7 !important; }
+        .ios-service-card:nth-child(2) > div:first-child i { color: #4f83a9 !important; }
+        .ios-service-card:nth-child(3) > div:first-child i { color: #8772c4 !important; }
+        .ios-service-card:nth-child(4) > div:first-child i { color: #4d7caa !important; }
+        .ios-service-card:nth-child(5) > div:first-child i { color: #c47b56 !important; }
+        .ios-service-card:nth-child(6) > div:first-child i { color: #498b7c !important; }
+        .ios-service-card h3 { font-size: 1.12rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+        .ios-service-card p { max-width: 34ch; color: #667187; font-size: 0.82rem; line-height: 1.55; }
+        .ios-service-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,1); filter: saturate(1.06); box-shadow: 0 22px 42px rgba(43,57,88,0.12), inset 0 1px 0 rgba(255,255,255,0.95); }
 
         /* ===== PORTFOLIO ===== */
         #portfolio { background: #0a0a14; padding: 100px 0 120px; position: relative; overflow: hidden; }
-        .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
         .ios-project-card { position: relative; border-radius: 28px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); transition: all 0.5s; overflow: hidden; display: flex; flex-direction: column; }
         .ios-project-card:hover { transform: translateY(-10px); border-color: rgba(0, 245, 160, 0.25); }
         .ios-project-image { width: 100%; aspect-ratio: 16/9; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(13, 13, 24, 0.9), rgba(13, 13, 24, 0.6)); }
@@ -438,6 +549,23 @@
         .ios-tech span { font-family: var(--font-code); font-size: 0.65rem; font-weight: 600; padding: 5px 14px; border-radius: 100px; background: rgba(0, 245, 160, 0.08); border: 1px solid rgba(0, 245, 160, 0.15); color: #00f5a0; }
         .ios-project-links { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
         .ios-project-links a { font-size: 0.8rem; font-weight: 600; color: #00f5a0; display: inline-flex; align-items: center; gap: 8px; }
+        .portfolio-header .section-tag { background: rgba(0,245,160,0.07); border-color: rgba(0,245,160,0.16); }
+        .portfolio-header .section-title { font-size: clamp(2.6rem, 5vw, 4rem); letter-spacing: -0.05em; }
+        .portfolio-header .section-title::after { content: ''; display: block; width: 48px; height: 3px; margin: 18px auto 0; border-radius: 99px; background: linear-gradient(90deg, #00f5a0, #6c5ce7); }
+        .portfolio-header .section-subtitle { color: #aeb4c8; }
+        .ios-project-card { border-radius: 24px; background: linear-gradient(155deg, rgba(255,255,255,0.065), rgba(255,255,255,0.025)); border-color: rgba(255,255,255,0.10); box-shadow: 0 18px 48px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04); transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+        .ios-project-card:hover { transform: translateY(-6px); border-color: rgba(0,245,160,0.3); box-shadow: 0 28px 56px rgba(0,0,0,0.36), 0 8px 26px rgba(0,245,160,0.07); }
+        .ios-project-image { background: radial-gradient(ellipse at 50% 15%, rgba(0,245,160,0.09), transparent 65%), linear-gradient(145deg, #111421, #0d0d18); }
+        .ios-project-image img { padding: 14px; transition: transform 0.55s cubic-bezier(0.2,0.7,0.2,1); }
+        .ios-project-card:hover .ios-project-image img { transform: scale(1.035); }
+        .ios-project-content { padding: 24px 24px 22px; }
+        .ios-project-content h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -0.02em; }
+        .ios-project-desc { color: #b5bbce; font-size: 0.84rem; line-height: 1.7; }
+        .ios-tech { gap: 7px; }
+        .ios-tech span { padding: 5px 10px; font-size: 0.62rem; border-radius: 9px; background: rgba(255,255,255,0.045); border-color: rgba(255,255,255,0.1); color: #c6d0dd; }
+        .ios-project-links { gap: 10px; padding-top: 14px; border-color: rgba(255,255,255,0.09); }
+        .ios-project-links a { justify-content: center; flex: 1; min-height: 40px; padding: 8px 10px; border: 1px solid rgba(0,245,160,0.18); border-radius: 11px; background: rgba(0,245,160,0.055); font-size: 0.74rem; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+        .ios-project-links a:hover { background: rgba(0,245,160,0.12); border-color: rgba(0,245,160,0.34); transform: translateY(-1px); }
 
         /* ===== EXPERIENCE ===== */
         #experience { background: linear-gradient(180deg, #f0fbff 0%, #e6f7ff 50%, #eefaff 100%); padding: 120px 0; position: relative; overflow: hidden; }
@@ -476,10 +604,6 @@
         .ios-tag-cyan { color: #00c8ff; background: rgba(0, 200, 255, 0.10); border: 1px solid rgba(0, 200, 255, 0.20); }
 
         /* ===== TESTIMONIALS ===== */
-        #testimonials { background: linear-gradient(180deg, #f0fbff 0%, #e6f7ff 50%, #eefaff 100%); padding: 100px 0 120px; position: relative; overflow: hidden; }
-        .testimonial-track { display: flex; gap: 24px; animation: testimonialScroll 40s linear infinite; width: max-content; }
-        .testimonial-track:hover { animation-play-state: paused; }
-        .ios-testimonial-card { position: relative; min-width: 340px; max-width: 380px; padding: 30px 32px; border-radius: 28px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(24px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 20px 60px rgba(0, 200, 255, 0.12); }
         .ios-stars { color: #fbbf24; font-size: 0.95rem; letter-spacing: 3px; margin-bottom: 14px; }
         .ios-quote-text { font-size: 0.95rem; line-height: 1.8; color: #2a3a55; margin-bottom: 20px; font-style: italic; }
         .ios-author-row { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(0, 200, 255, 0.15); }
@@ -492,7 +616,7 @@
         .faq-list { display: flex; flex-direction: column; gap: 14px; max-width: 800px; margin: 0 auto; }
         .ios-faq-item { position: relative; border-radius: 24px; background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.5s; overflow: hidden; cursor: pointer; }
         .ios-faq-item.active { background: rgba(255, 255, 255, 0.06); border-color: rgba(0, 200, 255, 0.30); }
-        .ios-faq-question { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; font-weight: 500; font-size: 0.98rem; color: #ffffff; user-select: none; }
+        .ios-faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; background: transparent; border: 0; text-align: left; font-family: inherit; font-weight: 500; font-size: 0.98rem; color: #ffffff; cursor: pointer; user-select: none; }
         .ios-faq-content { display: flex; align-items: center; gap: 16px; padding-right: 20px; }
         .ios-faq-number { font-family: var(--font-code); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 100px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
         .ios-faq-icon { font-size: 0.8rem; transition: transform 0.5s; }
@@ -514,18 +638,11 @@
         .ios-form-group input, .ios-form-group textarea { width: 100%; padding: 13px 16px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 200, 255, 0.15); border-radius: 14px; color: #0a1929; font-family: var(--font-body); font-size: 0.9rem; outline: none; }
         .ios-form-group textarea { resize: vertical; min-height: 120px; }
         .ios-submit-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #00c8ff, #0095c7); color: #ffffff; border: none; border-radius: 100px; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .ios-donation-card { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-        .ios-donation-card h3 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0a1929; margin-bottom: 8px; }
-        .ios-donation-card > p { color: #5a6a85; font-size: 0.85rem; margin-bottom: 22px; }
-        .ios-donation-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-bottom: 18px; }
-        .ios-amount-btn { padding: 12px 0; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 200, 255, 0.20); border-radius: 14px; color: #5a6a85; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
-        .ios-amount-btn.active { background: rgba(0, 200, 255, 0.15); border-color: rgba(0, 200, 255, 0.6); color: #0095c7; }
-        .ios-donate-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #00c8ff, #0095c7); color: #ffffff; border: none; border-radius: 100px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
-        .ios-wise-info { display: none; text-align: left; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 200, 255, 0.20); border-radius: 14px; padding: 18px 20px; width: 100%; margin-bottom: 12px; }
-        .ios-wise-title { color: #0095c7 !important; font-size: 0.72rem !important; font-weight: 700 !important; margin-bottom: 12px !important; text-transform: uppercase; }
-        .ios-wise-data { color: #4a5a75; font-size: 0.72rem; line-height: 1.9; }
-        .ios-wise-data span { color: #8a9ab5; font-weight: 600; }
-        .ios-secure-text { font-size: 0.7rem !important; color: #8a9ab5 !important; margin-top: 10px !important; }
+        .ios-contact-direct h3 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0a1929; margin-bottom: 8px; }
+        .ios-contact-direct > p { color: #5a6a85; font-size: 0.9rem; margin-bottom: 22px; }
+        .ios-direct-actions { display: grid; gap: 12px; width: 100%; }
+        .ios-direct-actions a { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px 16px; border: 1px solid rgba(0, 149, 199, 0.22); border-radius: 14px; background: rgba(255,255,255,0.75); color: #0a1929; font-weight: 600; }
+        .ios-direct-actions a:hover { background: #fff; border-color: #0095c7; }
 
         /* ===== CTA FINAL ===== */
         #cta-final { background: linear-gradient(180deg, #f0fbff 0%, #e6f7ff 50%, #eefaff 100%); padding: 140px 0; text-align: center; position: relative; overflow: hidden; }
@@ -620,7 +737,7 @@
         .float-btn:hover .float-tooltip { opacity: 1; right: 65px; }
 
         /* ============================================================
-           RESPONSIVE — CORRECTIONS MOBILE UNIQUEMENT
+           RESPONSIVE - CORRECTIONS MOBILE UNIQUEMENT
            ============================================================ */
 
         @media (max-width: 1024px) {
@@ -628,7 +745,7 @@
             nav { gap: 24px; } nav a { font-size: 0.78rem; }
             .hero-grid { grid-template-columns: 1fr 1fr; align-items: flex-start; }
             .hero-center { margin-left: -40px; }
-            .hero-center img { transform: scale(1.5); }
+            .hero-center img { transform: scale(1.1); }
             .hero-left { padding-top: 40px; }
             .hero-right { padding-top: 40px; }
             .services-grid { grid-template-columns: repeat(2,1fr); }
@@ -667,12 +784,17 @@
                 margin-left: auto !important;
                 flex-shrink: 0 !important;
             }
-            nav, .header-cta { display: none !important; }
+            .header-inner > nav, .header-cta { display: none !important; }
             .mobile-nav { 
                 background: #fff !important;
-                border-top: 1px solid rgba(0,0,0,0.05) !important;
+                border-top: 1px solid rgba(10,25,41,0.06) !important;
                 padding: 16px 0 !important;
                 margin-top: 8px !important;
+            }
+            .mobile-nav .language-select {
+                min-width: 150px;
+                min-height: 42px;
+                margin: 4px auto 2px;
             }
             .mobile-nav a { 
                 padding: 6px 0 !important;
@@ -680,11 +802,17 @@
                 font-weight: 500 !important;
             }
             .mobile-nav .btn-primary {
-                display: inline-block !important;
-                padding: 8px 24px !important;
-                border-radius: 100px !important;
-                background: #0a1929 !important;
-                color: #fff !important;
+                display: inline-flex !important;
+                min-height: 48px !important;
+                height: 48px !important;
+                padding: 12px 22px !important;
+                border: 1px solid rgba(255, 255, 255, 0.52) !important;
+                border-radius: 14px !important;
+                background: linear-gradient(135deg, #00f5a0 0%, #00d8b0 58%, #00c8ff 100%) !important;
+                color: #061624 !important;
+                font-size: 0.88rem !important;
+                font-weight: 700 !important;
+                box-shadow: 0 8px 22px rgba(0, 200, 160, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
             }
 
             /* ===== HERO MOBILE ===== */
@@ -819,7 +947,6 @@
             .ios-tech-card h4 { font-size: 0.85rem; margin-bottom: 14px; }
             .ios-tech-tag { padding: 4px 10px !important; font-size: 0.6rem !important; }
             .ios-tech-icon { font-size: 1.6rem; margin-bottom: 12px; }
-            .ios-testimonial-card { min-width: 280px !important; max-width: 320px !important; padding: 24px 24px !important; border-radius: 24px; }
             .ios-quote-text { font-size: 0.88rem !important; }
             .ios-faq-item { border-radius: 20px; }
             .ios-faq-question { padding: 20px 22px; font-size: 0.92rem; }
@@ -895,8 +1022,8 @@
                 margin-top: 8px !important;
             }
             .socials a {
-                width: 36px !important;
-                height: 36px !important;
+                width: 44px !important;
+                height: 44px !important;
             }
             .footer-grid > div:last-child a {
                 margin: 8px auto 0 !important;
@@ -943,7 +1070,6 @@
             .hero-mobile-content .mobile-desc { font-size: 0.78rem !important; }
             .hero-center img { max-width: 100% !important; max-height: 55vh !important; }
             .tech-grid { grid-template-columns: 1fr !important; }
-            .ios-testimonial-card { min-width: 240px !important; max-width: 280px !important; padding: 20px 20px !important; }
             .section-title { font-size: clamp(1.8rem, 8vw, 2.6rem) !important; }
             .section-subtitle { font-size: 0.9rem !important; }
             .hero-glow-back {
@@ -968,50 +1094,341 @@
             .ios-cta-btn-mini {
                 font-size: 0.7rem !important;
                 padding: 8px 10px !important;
-                height: 40px !important;
+                height: 44px !important;
+                min-height: 44px !important;
             }
         }
 
         @media (min-width: 1400px) {
             .container { max-width: 1300px; padding: 0 40px; }
         }
+
+        /* Premium button system */
+        .btn-primary,
+        .hero-btn-green,
+        .btn-green,
+        .ios-submit-btn,
+        .ios-cta-btn-primary,
+        .footer-cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            border-radius: 14px;
+            background: linear-gradient(135deg, #00f5a0 0%, #00d8b0 58%, #00c8ff 100%);
+            color: #061624;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(0, 200, 160, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+            cursor: pointer;
+        }
+        .footer-grid .footer-cta-button { display: inline-flex; width: fit-content; margin-top: 8px; }
+        .btn-primary:hover,
+        .hero-btn-green:hover,
+        .btn-green:hover,
+        .ios-submit-btn:hover,
+        .ios-cta-btn-primary:hover,
+        .footer-cta-button:hover {
+            color: #061624;
+            filter: brightness(1.04);
+            transform: translateY(-2px);
+            box-shadow: 0 13px 28px rgba(0, 200, 160, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .btn-primary:active,
+        .hero-btn-green:active,
+        .btn-green:active,
+        .ios-submit-btn:active,
+        .ios-cta-btn-mini:active,
+        .footer-cta-button:active { transform: translateY(0) scale(0.98); }
+        .hero-btn-white,
+        .btn-white {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f4f7fb;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 650;
+            text-decoration: none;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+        }
+        .hero-btn-white:hover,
+        .btn-white:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(0, 245, 160, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), 0 0 18px rgba(0, 245, 160, 0.1);
+        }
+        .hero-btn-white:active,
+        .btn-white:active,
+        .ios-cta-btn-secondary:active,
+        .ios-cta-cv-fr:active,
+        .ios-cta-cv-en:active,
+        .ios-project-links a:active,
+        .ios-direct-actions a:active,
+        .socials a:active,
+        .float-btn:active { transform: translateY(0) scale(0.98); }
+        .btn-white { color: #0a1929; background: rgba(255, 255, 255, 0.92); border-color: rgba(10, 25, 41, 0.12); }
+        .btn-white:hover { color: #0a1929; background: #ffffff; border-color: rgba(0, 149, 199, 0.45); }
+        .ios-cta-btn-mini {
+            min-height: 48px;
+            height: 48px;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.005em;
+            transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, border-color 220ms ease;
+        }
+        .ios-cta-btn-secondary,
+        .ios-cta-cv-fr,
+        .ios-cta-cv-en {
+            background: rgba(255, 255, 255, 0.82);
+            color: #0a1929;
+            border: 1px solid rgba(10, 25, 41, 0.12);
+            box-shadow: 0 6px 18px rgba(10, 25, 41, 0.08), inset 0 1px 0 #ffffff;
+        }
+        .ios-cta-btn-secondary:hover,
+        .ios-cta-cv-fr:hover,
+        .ios-cta-cv-en:hover {
+            color: #0a1929;
+            background: #ffffff;
+            border-color: rgba(0, 149, 199, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 11px 24px rgba(10, 25, 41, 0.12);
+        }
+        .ios-project-links { gap: 10px; }
+        .ios-project-links a,
+        .ios-direct-actions a {
+            min-height: 44px;
+            padding: 10px 15px;
+            border: 1px solid rgba(0, 245, 160, 0.22);
+            border-radius: 12px;
+            background: rgba(0, 245, 160, 0.055);
+            color: #00e49a;
+            text-decoration: none;
+            transition: transform 200ms ease, color 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+        }
+        .ios-project-links a:hover,
+        .ios-direct-actions a:hover {
+            color: #061624;
+            background: #00f5a0;
+            border-color: #00f5a0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 245, 160, 0.2);
+        }
+        .ios-direct-actions a { color: #0a1929; background: rgba(255, 255, 255, 0.82); border-color: rgba(0, 149, 199, 0.2); }
+        .ios-direct-actions a:hover { color: #0a1929; background: #ffffff; border-color: #00c8ff; }
+        .ios-faq-question {
+            min-height: 72px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+            transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+        }
+        .ios-faq-question:hover,
+        .ios-faq-item.active .ios-faq-question {
+            background: linear-gradient(135deg, rgba(0, 245, 160, 0.09), rgba(108, 92, 231, 0.06));
+            border-color: rgba(0, 245, 160, 0.28);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+        }
+        .ios-submit-btn { min-height: 50px; border-radius: 14px; }
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.045);
+            color: #c7d2df;
+            text-decoration: none;
+            transition: transform 200ms ease, color 200ms ease, background 200ms ease, border-color 200ms ease;
+        }
+        .socials a:hover { color: #061624; background: #00f5a0; border-color: #00f5a0; transform: translateY(-2px); }
+        .mobile-menu-btn {
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(10, 25, 41, 0.12);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 5px 16px rgba(10, 25, 41, 0.08);
+            transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
+        }
+        .mobile-menu-btn:hover { opacity: 1; background: #ffffff; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(10, 25, 41, 0.12); }
+        .mobile-menu-btn:active { transform: scale(0.96); }
+        .float-btn {
+            width: 52px;
+            height: 52px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+        }
+        .float-btn:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.05); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+        :is(.btn-primary, .hero-btn-white, .hero-btn-green, .btn-white, .btn-green, .ios-submit-btn, .ios-cta-btn-mini, .ios-project-links a, .ios-direct-actions a, .socials a, .float-btn, .mobile-menu-btn, .ios-faq-question):focus-visible {
+            outline: 3px solid #00c8ff;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn-primary, .hero-btn-white, .hero-btn-green, .btn-white, .btn-green, .ios-submit-btn, .ios-cta-btn-mini, .ios-project-links a, .ios-direct-actions a, .socials a, .float-btn, .mobile-menu-btn, .ios-faq-question {
+                transition-duration: 0.01ms;
+            }
+        }
+    </style>
+    <style id="portfolio-reference-style">
+        #portfolio { background: radial-gradient(ellipse at 12% 18%, rgba(0,245,160,0.10), transparent 42%), radial-gradient(ellipse at 88% 82%, rgba(108,92,231,0.13), transparent 40%), linear-gradient(135deg, #080b13 0%, #0b1020 54%, #080a12 100%); padding: 92px 0 104px; }
+        #portfolio > .container { max-width: 1220px; }
+        .portfolio-header { margin-bottom: 28px !important; }
+        .portfolio-eyebrow { margin: 0 0 8px; color: #00f5a0; font-family: var(--font-code); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; }
+        .portfolio-header .section-title { color: #f4f5f8; font-size: clamp(2.5rem, 5vw, 3.4rem); letter-spacing: -0.045em; margin-bottom: 10px; }
+        .portfolio-header .section-title span { color: #6555b8; }
+        .portfolio-header .section-title::after { content: none; }
+        .portfolio-header .section-subtitle { color: #b8b8cc; font-size: 0.98rem; }
+        .portfolio-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 auto 30px; }
+        .portfolio-filter { min-height: 38px; padding: 8px 16px; border: 1px solid rgba(255,255,255,0.95); border-radius: 999px; background: rgba(255,255,255,0.82); color: #525b6d; font: 600 0.73rem var(--font-body); box-shadow: 0 3px 10px rgba(27,35,57,0.045); cursor: pointer; transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+        .portfolio-filter:hover { transform: translateY(-1px); border-color: #d7d2f2; box-shadow: 0 6px 14px rgba(40,35,74,0.08); }
+        .portfolio-filter.is-active { border-color: #6555b8; background: #6555b8; color: #fff; box-shadow: 0 6px 16px rgba(101,85,184,0.2); }
+        .portfolio-filter:focus-visible { outline: 3px solid rgba(101,85,184,0.35); outline-offset: 3px; }
+        .portfolio-grid { gap: 22px; }
+        .portfolio-grid .ios-project-card { border: 1px solid rgba(234,235,241,0.95); border-radius: 19px; background: #fff; box-shadow: 0 10px 28px rgba(24,30,49,0.07), 0 2px 6px rgba(24,30,49,0.025); }
+        .portfolio-grid .ios-project-card:hover { transform: translateY(-5px); border-color: #d9d4f0; box-shadow: 0 20px 42px rgba(24,30,49,0.13), 0 5px 14px rgba(101,85,184,0.08); }
+        .portfolio-grid .ios-project-image { aspect-ratio: 1.9 / 1; background: linear-gradient(145deg, #111827, #202a3b); }
+        .portfolio-grid .ios-project-image img { width: 100%; height: 100%; padding: 10px; border-radius: 12px; object-fit: contain; object-position: center; filter: drop-shadow(0 7px 14px rgba(0,0,0,0.18)); transition: transform 400ms ease, filter 400ms ease; }
+        .portfolio-grid .ios-project-card:hover .ios-project-image img { transform: scale(1.02); filter: drop-shadow(0 11px 18px rgba(0,0,0,0.24)); }
+        .portfolio-grid .ios-project-content { padding: 18px 20px 19px; }
+        .portfolio-grid .ios-project-tag { align-self: auto; display: block; margin: 0 0 5px; padding: 0; border: 0; border-radius: 0; background: none; color: #747d90; font: 600 0.66rem var(--font-body); letter-spacing: 0.01em; text-transform: none; }
+        .portfolio-grid .ios-project-content h3 { margin: 0 0 8px; color: #171b29; font-size: 1rem; line-height: 1.4; letter-spacing: -0.018em; }
+        .portfolio-grid .ios-project-desc { margin: 0 0 13px; color: #747c8d; font-size: 0.77rem; line-height: 1.55; }
+        .portfolio-grid .ios-tech { gap: 6px; margin: auto 0 13px; }
+        .portfolio-grid .ios-tech span { padding: 4px 8px; border: 1px solid #eceef3 !important; border-radius: 7px; background: #f5f6f9 !important; color: #687184 !important; font: 500 0.61rem var(--font-body); }
+        .portfolio-grid .ios-project-links { justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px solid #f0f1f4; }
+        .portfolio-grid .ios-project-links a { position: relative; display: inline-flex; flex: 0 0 36px; align-items: center; justify-content: center; width: 36px; min-height: 36px; height: 36px; padding: 0; border: 1px solid #eeedf6; border-radius: 50%; background: #f7f7fb; color: #6254b2; font-size: 0.85rem; box-shadow: none; }
+        .portfolio-grid .ios-project-links a:first-child { border-color: #6555b8; background: #6555b8; color: #fff; }
+        .portfolio-grid .ios-project-links a:hover { transform: translateY(-1px); border-color: #4f4399; background: #4f4399; color: #fff; box-shadow: 0 5px 12px rgba(101,85,184,0.2); }
+        .project-action-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .portfolio-grid .ios-project-card[hidden] { display: none !important; }
+        #experience { background: linear-gradient(145deg, #edf2ff 0%, #f5f5fb 48%, #eaf7f1 100%); padding: 100px 0 120px; }
+        .experience-header { margin-bottom: 56px !important; }
+        .experience-header .section-title { font-size: clamp(2.5rem, 4.4vw, 3.5rem); letter-spacing: -0.045em; margin-bottom: 14px; }
+        .experience-header .section-title::after { content: ''; display: block; width: 44px; height: 3px; margin: 16px auto 0; border-radius: 99px; background: linear-gradient(90deg, #00c8ff, #00f5a0); }
+        .experience-header .section-subtitle { max-width: 520px; color: #667187 !important; font-size: 1rem; }
+        .experience-wrapper { gap: 18px; }
+        .ios-experience-block { isolation: isolate; padding: 24px; border: 1px solid rgba(255,255,255,0.92); border-radius: 22px; box-shadow: 0 16px 34px rgba(43,57,88,0.08), inset 0 1px 0 rgba(255,255,255,0.9); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .ios-experience-block:first-child { background: linear-gradient(145deg, rgba(229,244,255,0.97), rgba(239,239,255,0.97)); }
+        .ios-experience-block:last-child { background: linear-gradient(145deg, rgba(241,235,255,0.97), rgba(250,239,249,0.97)); }
+        .ios-experience-block::after { content: ''; position: absolute; top: 18px; right: 18px; width: 9px; height: 9px; border: 1.5px solid rgba(53,68,91,0.38); border-radius: 50%; background: rgba(255,255,255,0.35); }
+        .ios-experience-block:hover { transform: translateY(-5px); border-color: #fff; box-shadow: 0 22px 42px rgba(43,57,88,0.12), inset 0 1px 0 rgba(255,255,255,0.95); }
+        .ios-block-header { gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-color: rgba(75,91,123,0.12); }
+        .ios-block-icon, .ios-block-icon-purple { width: 48px; height: 48px; border: 1px solid rgba(255,255,255,0.92); border-radius: 12px; background: rgba(255,255,255,0.76); color: #4f83a9; box-shadow: 0 4px 12px rgba(38,52,76,0.06), inset 0 1px 0 #fff; }
+        .ios-block-icon-purple { color: #8772c4; }
+        .ios-block-header h3 { color: #0a1929; font-size: 1.12rem; }
+        .ios-block-header p { color: #667187; }
+        .ios-timeline-list { gap: 10px; }
+        .ios-timeline-item, .ios-timeline-item-purple { padding: 14px 16px; border: 1px solid rgba(255,255,255,0.88); border-radius: 14px; background: rgba(255,255,255,0.7); box-shadow: 0 4px 12px rgba(38,52,76,0.035); }
+        .ios-year-badge, .ios-year-badge-purple { margin-bottom: 7px; padding: 4px 9px; border: 1px solid rgba(92,106,133,0.10); border-radius: 7px; background: rgba(255,255,255,0.75); color: #67738a; font-size: 0.63rem; }
+        .ios-timeline-item h4 { color: #182236; font-size: 0.9rem; line-height: 1.45; }
+        .ios-timeline-item p { color: #6d778c; font-size: 0.77rem; }
+        .ios-experience-block, .ios-timeline-item { backdrop-filter: blur(18px) saturate(145%); }
+        .ios-experience-block { backdrop-filter: blur(22px) saturate(145%); }
+        .ios-timeline-item-purple { border-color: rgba(255,255,255,0.88); }
+        .ios-year-badge-purple { color: #67738a; }
+        .tech-header .section-title { font-size: clamp(2.5rem, 4.4vw, 3.5rem); letter-spacing: -0.045em; margin-bottom: 14px; }
+        .tech-header .section-title::after { content: ''; display: block; width: 44px; height: 3px; margin: 16px auto 0; border-radius: 99px; background: linear-gradient(90deg, #6c5ce7, #00f5a0); }
+        .tech-header .section-subtitle { color: #b8b8cc; font-size: 1rem; }
+        #techstack { padding: 76px 0 84px; }
+        .tech-header { margin-bottom: 38px !important; }
+        .tech-grid .ios-tech-card { min-height: 0; padding: 22px 20px; }
+        .tech-grid .ios-tech-icon { margin-bottom: 14px; }
+        .tech-grid .ios-tech-card h4 { margin-bottom: 12px; }
+        .tech-grid .ios-tech-tags { margin-top: 0; }
+        #techstack { background: radial-gradient(ellipse at 8% 10%, rgba(108,92,231,0.12), transparent 38%), radial-gradient(ellipse at 92% 90%, rgba(0,245,160,0.08), transparent 36%), linear-gradient(145deg, #080b13 0%, #0b1020 55%, #080a12 100%); }
+        .tech-grid { max-width: 1120px; margin: 0 auto; gap: 18px; }
+        .tech-grid .ios-tech-card { min-height: 252px; display: flex; flex-direction: column; align-items: flex-start; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.065), rgba(255,255,255,0.025)); box-shadow: 0 16px 36px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.045); text-align: left; transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+        .tech-grid .ios-tech-card::before { content: ''; position: absolute; top: 0; left: 18px; right: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent); pointer-events: none; }
+        .tech-grid .ios-tech-card:hover { transform: translateY(-5px); background: linear-gradient(145deg, rgba(255,255,255,0.085), rgba(255,255,255,0.035)); border-color: rgba(255,255,255,0.16); box-shadow: 0 24px 44px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.07); }
+        .tech-grid .ios-tech-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 0 20px; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: rgba(255,255,255,0.055); font-size: 1.2rem; }
+        .tech-grid .ios-icon-green { color: #00e7a0; background: rgba(0,245,160,0.08); border-color: rgba(0,245,160,0.16); }
+        .tech-grid .ios-icon-purple { color: #a294ff; background: rgba(108,92,231,0.12); border-color: rgba(143,126,255,0.2); }
+        .tech-grid .ios-icon-pink { color: #ff9bc0; background: rgba(255,107,157,0.09); border-color: rgba(255,107,157,0.18); }
+        .tech-grid .ios-icon-cyan { color: #79dcff; background: rgba(0,200,255,0.09); border-color: rgba(0,200,255,0.18); }
+        .tech-grid .ios-tech-card h4 { margin: 0 0 16px; color: #f4f6fb; font-size: 1.02rem; letter-spacing: -0.015em; }
+        .tech-grid .ios-tech-tags { justify-content: flex-start; gap: 7px; margin-top: auto; }
+        .tech-grid .ios-tech-tag { padding: 6px 10px; border: 1px solid rgba(255,255,255,0.10); border-radius: 9px; background: rgba(255,255,255,0.045); color: #c7cfdd; font: 500 0.65rem var(--font-body); transition: border-color 0.2s ease, background 0.2s ease; }
+        .tech-grid .ios-tech-card:hover .ios-tech-tag { border-color: rgba(255,255,255,0.14); background: rgba(255,255,255,0.065); }
+        @media (max-width: 768px) {
+            #portfolio { padding: 76px 0 84px; }
+            #experience { padding: 76px 0 84px; }
+            .tech-grid .ios-tech-card { min-height: 0; padding: 22px 18px; }
+            .tech-grid .ios-tech-card h4 { font-size: 0.98rem; }
+            .portfolio-header { margin-bottom: 24px !important; }
+            .portfolio-filters { gap: 8px; margin-bottom: 24px; }
+            .portfolio-filter { padding: 7px 12px; font-size: 0.68rem; }
+            .portfolio-grid { gap: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-filter, .portfolio-grid .ios-project-card, .portfolio-grid .ios-project-image img { transition-duration: 0.01ms; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===== HEADER ===== -->
     <header>
         <div class="container header-inner">
-            <a href="#" class="logo">
+            <a href="#hero" class="logo" aria-label="NicoLabs.space home">
                 <img src="logo.png" alt="NicoLabs" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                 <span style="display:none; align-items:center; gap:2px;">
-                    <span class="logo-icon">&lt;/&gt;</span>Nico<span>Labs</span>.dev<span class="cursor"></span>
+                    <span class="logo-icon">&lt;/&gt;</span>Nico<span>Labs</span>.space<span class="cursor"></span>
                 </span>
             </a>
-            <nav>
+            <nav aria-label="Main navigation">
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#portfolio">Work</a>
                 <a href="#experience">Experience</a>
-                <a href="#testimonials">Testimonials</a>
                 <a href="#faq">FAQ</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <div class="header-cta"><a href="#cta-final" class="btn-primary">Let's Talk →</a></div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <div class="header-cta">
+                <label class="language-control"><i class="fas fa-globe" aria-hidden="true"></i><select class="language-select" data-language-select aria-label="Choose language"><option value="en">EN</option><option value="fr">FR</option><option value="ht">HT</option></select></label>
+                <a href="#cta-final" class="btn-primary">Let's Talk →</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><i class="fas fa-bars" aria-hidden="true"></i></button>
         </div>
-        <div class="container mobile-nav" id="mobileNav">
+        <nav class="container mobile-nav" id="mobileNav" aria-label="Mobile navigation">
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#portfolio">Work</a>
             <a href="#experience">Experience</a>
-            <a href="#testimonials">Testimonials</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
-            <a href="#cta-final" class="btn-primary" style="display:inline-block;padding:8px 24px;border-radius:100px;">Let's Talk →</a>
-        </div>
+            <label class="language-control"><i class="fas fa-globe" aria-hidden="true"></i><select class="language-select" data-language-select aria-label="Choose language"><option value="en">EN</option><option value="fr">FR</option><option value="ht">HT</option></select></label>
+            <a href="#cta-final" class="btn-primary">Let's Talk →</a>
+        </nav>
     </header>
 
+    <main id="main-content">
     <!-- ===== HERO ===== -->
     <section id="hero" style="position: relative; width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 80px 0 0 0; background: #07070d;">
         <canvas id="binaryCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block;"></canvas>
@@ -1040,24 +1457,25 @@
             <div class="hero-left" style="display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding-right: 10px; padding-left: 50px; height: 100%; padding-top: 60px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; opacity: 0; animation: textReveal 0.7s ease forwards 0.1s;">
                     <span style="width: 8px; height: 8px; background: #00f5a0; border-radius: 50%; animation: glowPulse 2s infinite; box-shadow: 0 0 12px rgba(0,245,160,0.6);"></span>
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500; color: #00f5a0; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border: 1px solid rgba(0,245,160,0.10); border-radius: 100px; background: rgba(0,245,160,0.03);">🟢 Available for Freelance</span>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500; color: #00f5a0; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border: 1px solid rgba(0,245,160,0.10); border-radius: 100px; background: rgba(0,245,160,0.03);">Available for Freelance</span>
                 </div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: rgba(255,255,255,0.50); margin-bottom: 6px; opacity: 0; animation: textReveal 0.7s ease forwards 0.3s;">// Hello, I'm</div>
                 <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(3.2rem, 5.5vw, 4.8rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 12px; opacity: 0; animation: textReveal 0.9s ease forwards 0.5s; text-shadow: 0 2px 40px rgba(0,245,160,0.1);">
                     <span class="highlight">Nicolas Abraham Nicolson</span><span style="display: inline-block; width: 5px; height: 0.9em; background: #00f5a0; animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 6px;"></span>
                 </h1>
-                <p style="color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.8; max-width: 480px; opacity: 0; animation: textReveal 0.7s ease forwards 0.7s;">
-                    Full-Stack Developer · UI/UX Designer · Prompt Engineer · Content Creator
+                <p style="color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.8; max-width: 480px; opacity: 0; animation: textReveal 0.7s ease forwards 0.7s; position: relative; top: -8px;">
+                    Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,
+                    <span style="display: block;">and Content Creator</span>
                 </p>
-                <div style="margin-top: 28px; opacity: 0; animation: textReveal 0.7s ease forwards 0.9s; display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="#portfolio" class="hero-btn-white" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; background: #ffffff; color: #0a1929; border-radius: 100px; font-weight: 600; font-size: 0.85rem; text-decoration: none;">
+                <div style="margin-top: 4px; opacity: 0; animation: textReveal 0.7s ease forwards 0.9s; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="#portfolio" class="hero-btn-white">
                         <span>View My Work</span>
                         <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
                     </a>
                 </div>
             </div>
 
-            <!-- COLONNE CENTRALE — PHOTO -->
+            <!-- COLONNE CENTRALE - PHOTO -->
             <div class="hero-center" style="display: flex; align-items: flex-end; justify-content: center; opacity: 0; animation: textReveal 0.9s ease forwards 0.8s; height: 100%; position: relative; margin-left: -60px;">
                 <div class="hero-glow-back"></div>
                 <img src="111.png" alt="Nicolas Abraham Nicolson" class="hero-photo" onerror="this.src='https://via.placeholder.com/400x600/0a0a14/00f5a0?text=Nicolas'">
@@ -1081,23 +1499,30 @@
                         <div class="badge-float badge-white" style="background: rgba(13,13,24,0.8); backdrop-filter: blur(10px); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.15);"><i class="fab fa-github" style="font-size: 1.3rem; color: #ffffff;"></i></div>
                         <div class="badge-float badge-wp" style="background: rgba(13,13,24,0.8); backdrop-filter: blur(10px); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(33,117,155,0.15);"><i class="fab fa-wordpress" style="font-size: 1.3rem; color: #21759b;"></i></div>
                     </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="badge-float badge-red" title="HTML5" aria-label="HTML5" style="background: rgba(13,13,24,0.8); backdrop-filter: blur(10px); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(227,79,38,0.28);"><i class="fab fa-html5" aria-hidden="true" style="font-size: 1.35rem; color: #e34f26;"></i></div>
+                        <div class="badge-float badge-blue" title="CSS3" aria-label="CSS3" style="background: rgba(13,13,24,0.8); backdrop-filter: blur(10px); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(38,77,228,0.28);"><i class="fab fa-css3-alt" aria-hidden="true" style="font-size: 1.35rem; color: #2965f1;"></i></div>
+                        <div class="badge-float badge-cyan" title="TypeScript" aria-label="TypeScript" style="background: rgba(13,13,24,0.8); backdrop-filter: blur(10px); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(49,120,198,0.28);"><span aria-hidden="true" style="font-family: var(--font-code); font-size: 0.88rem; font-weight: 800; color: #3178c6;">TS</span></div>
+                    </div>
                 </div>
             </div>
 
             <!-- COLONNE DROITE -->
             <div class="hero-right" style="display: flex; flex-direction: column; justify-content: flex-start; text-align: right; padding-left: 30px; padding-right: 60px; height: 100%; padding-top: 60px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; opacity: 0; animation: textReveal 0.7s ease forwards 0.1s; margin-left: auto;">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500; color: #6c5ce7; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border: 1px solid rgba(108,92,231,0.10); border-radius: 100px; background: rgba(108,92,231,0.03); white-space: nowrap;">✦ Full-Stack · UI/UX · AI</span>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500; color: #6c5ce7; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border: 1px solid rgba(108,92,231,0.10); border-radius: 100px; background: rgba(108,92,231,0.03); white-space: nowrap;">Full-Stack and AI</span>
                 </div>
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: rgba(255,255,255,0.50); margin-bottom: 6px; opacity: 0; animation: textReveal 0.7s ease forwards 0.3s;">// What I do</div>
                 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; opacity: 0; animation: textReveal 0.9s ease forwards 0.5s; text-shadow: 0 2px 30px rgba(0,245,160,0.1);">
                     <span style="color: #00f5a0;">Digital solution</span><br><span style="color: #f0f0f5;">provider</span>
                 </h2>
                 <p style="color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.8; max-width: 440px; margin-left: auto; opacity: 0; animation: textReveal 0.7s ease forwards 0.7s;">
-                    I design and build <span style="color: #00f5a0; font-weight: 600;">premium</span> digital experiences that blend <span style="color: #f0f0f5; font-weight: 600;">elegance</span> with performance. From concept to deployment, I craft <span style="color: #6c5ce7; font-weight: 600;">scalable</span> solutions with clean code.
+                    <span style="display: block;">I build <span style="color: #00f5a0; font-weight: 600;">premium</span> experiences with clean</span>
+                    <span style="display: block;">and scalable code from concept to launch,</span>
+                    <span style="display: block;">shaped around your goals at every step.</span>
                 </p>
                 <div style="margin-top: 8px; opacity: 0; animation: textReveal 0.7s ease forwards 0.9s; display: flex; gap: 10px; justify-content: flex-end;">
-                    <a href="#cta-final" class="hero-btn-green" style="display: inline-flex; align-items: center; padding: 12px 28px; background: #00f5a0; color: #0a1929; border-radius: 100px; font-weight: 600; font-size: 0.85rem; text-decoration: none;">Book a Call</a>
+                    <a href="#cta-final" class="hero-btn-green">Book a Call</a>
                 </div>
             </div>
 
@@ -1112,19 +1537,19 @@
                     <span style="color: #00f5a0;">Digital solution</span><br><span style="color: #f0f0f5;">provider</span>
                 </h2>
                 <div class="mobile-skills" style="color: rgba(255,255,255,0.85); font-size: 0.85rem; line-height: 1.8; max-width: 560px; margin: 0 auto 12px; font-weight: 500;">
-                    <div>Full-Stack Developer · UI/UX Designer</div>
-                    <div>Prompt Engineer · Content Creator</div>
+                    <div>Software Engineer, Full-Stack Developer</div>
+                    <div>UX Designer, Prompt Engineer</div>
+                    <div>and Content Creator</div>
                 </div>
                 <div class="mobile-desc" style="color: rgba(255,255,255,0.75); font-size: 0.85rem; line-height: 1.6; max-width: 560px; margin: 0 auto 8px;">
-                    <div>I design and build <span style="color: #00f5a0; font-weight: 600;">premium</span> digital experiences</div>
-                    <div>that blend <span style="color: #f0f0f5; font-weight: 600;">elegance</span> with performance.</div>
+                    <div>I build <span style="color: #00f5a0; font-weight: 600;">premium</span> digital experiences.</div>
                 </div>
-                <div class="mobile-buttons" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px;">
-                    <a href="#portfolio" class="btn-white" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 100px; font-weight: 600; font-size: 0.8rem; background: #ffffff; color: #0a1929; text-decoration: none; border: 1px solid rgba(0,0,0,0.08);">
+                <div class="mobile-buttons" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px;">
+                    <a href="#portfolio" class="btn-white">
                         <span>View My Work</span>
                         <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
                     </a>
-                    <a href="#cta-final" class="btn-green" style="display: inline-flex; align-items: center; padding: 10px 22px; border-radius: 100px; font-weight: 600; font-size: 0.8rem; background: #00f5a0; color: #0a1929; text-decoration: none; border: none;">Book a Call</a>
+                    <a href="#cta-final" class="btn-green">Book a Call</a>
                 </div>
             </div>
 
@@ -1207,32 +1632,22 @@
         <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 70%; height: 1px; background: linear-gradient(90deg, transparent, rgba(108,92,231,0.12), rgba(0,245,160,0.12), transparent);"></div>
     </div>
     <section id="about">
-        <div style="position: absolute; inset: 0; pointer-events: none;">
-            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(0,245,160,0.12) 1.5px, transparent 1.5px); background-size: 50px 50px;"></div>
-            <div style="position: absolute; top: 15%; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,245,160,0.20), rgba(108,92,231,0.15), transparent);"></div>
-            <div style="position: absolute; top: 85%; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg, transparent, rgba(108,92,231,0.15), rgba(0,245,160,0.20), transparent);"></div>
-            <div style="position: absolute; top: -60px; left: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(0,245,160,0.10), transparent 70%); border-radius: 50%;"></div>
-            <div style="position: absolute; bottom: -60px; right: -60px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(108,92,231,0.08), transparent 70%); border-radius: 50%;"></div>
-        </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="about-header" style="text-align: center; margin-bottom: 48px;">
-                <span class="section-tag">About</span>
                 <h2 class="section-title">Who's behind <span>NicoLabs</span>?</h2>
                 <p class="section-subtitle">One simple mission: turning ideas into impactful products.</p>
             </div>
 
             <div class="about-wrapper">
                 <div class="about-text">
-                    <p>I'm <span class="highlight-text">Nicolas Abraham Nicolson</span>, a Full-Stack Developer, UI/UX Designer, and Prompt Engineer passionate about creating impactful digital solutions. I combine the power of code, design precision, and artificial intelligence to bring unique experiences to life.</p>
-                    <p>With <span class="highlight-text">3 years of experience</span>, I support startups, nonprofits, and businesses in bringing their web, mobile, and AI projects to life — from showcase websites to complex SaaS applications.</p>
-                    <p>My philosophy: <span class="highlight-text">code is a tool, design is an emotion, AI is an evolution</span>. Every project is designed to deliver a <span class="highlight-text">user experience</span> that's smooth, memorable, and innovative.</p>
-                    <p>Founder of <span class="highlight-text">NicoLabs.space</span>, I put my expertise at the service of those who want to <span class="highlight-text">bring their ideas to life</span> on the web, using modern, sustainable, and intelligent technologies.</p>
-                    <p>My approach is simple: understand your needs, propose tailored solutions, and deliver a product that exceeds your expectations. <span class="highlight-text">Your success is my priority</span>.</p>
-                    <p>Beyond code, I'm deeply passionate about <span class="highlight-text">mentoring young developers</span> in Haiti and across the diaspora. I believe technology is one of the most powerful tools for <span class="highlight-text">social transformation</span>, and I actively contribute to projects that empower the next generation.</p>
-                    <p>I stay at the forefront of emerging technologies — <span class="highlight-text">AI integration, edge computing, and sustainable web development</span> — to ensure every solution I build is not only beautiful and functional, but also future-proof and environmentally responsible.</p>
-                    <p>When I'm not coding, you'll find me exploring <span class="highlight-text">open-source contributions</span>, writing technical content, or designing immersive digital experiences that push the boundaries of what's possible on the web.</p>
-                    <p><span class="highlight-text">📍 Remote — Available worldwide</span> · Freelance & international missions</p>
-                    <div class="about-stats" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.04);">
+                    <p>I'm <span class="highlight-text">Nicolas Abraham Nicolson</span>, a full-stack developer, UI/UX designer, and prompt engineer. I combine code, design, and AI to create digital experiences that are useful and engaging.</p>
+                    <p>With <span class="highlight-text">3 years of experience</span>, I work with startups, nonprofits, and businesses on web, mobile, and AI projects, from showcase websites to SaaS applications.</p>
+                    <p>As the founder of <span class="highlight-text">NicoLabs.space</span>, I help bring ideas to the web with modern technologies. My process starts by understanding the need, then shaping a solution and building it with care.</p>
+                    <p>I care about mentoring young developers in Haiti and across the diaspora. I believe technology can support communities and create opportunities for the next generation.</p>
+                    <p>I keep learning about AI integration, edge computing, and sustainable web development, and I enjoy contributing to open-source projects and writing about technology.</p>
+                    <p>Outside of coding, I enjoy designing digital experiences and exploring new ideas in technology.</p>
+                    <p><span class="highlight-text">Remote and available worldwide.</span> Open to freelance and international projects.</p>
+                    <div class="about-stats" style="display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.04);">
                         <div class="stat-item" style="text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; padding: 18px 12px;">
                             <div class="number" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: #00f5a0;">12+</div>
                             <div class="label" style="font-size: 0.7rem; color: #8888aa; text-transform: uppercase;">Projects Delivered</div>
@@ -1240,10 +1655,6 @@
                         <div class="stat-item" style="text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; padding: 18px 12px;">
                             <div class="number" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: #00f5a0;">3+</div>
                             <div class="label" style="font-size: 0.7rem; color: #8888aa; text-transform: uppercase;">Years of Exp.</div>
-                        </div>
-                        <div class="stat-item" style="text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; padding: 18px 12px;">
-                            <div class="number" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: #00f5a0;">100%</div>
-                            <div class="label" style="font-size: 0.7rem; color: #8888aa; text-transform: uppercase;">Satisfaction</div>
                         </div>
                     </div>
                 </div>
@@ -1271,7 +1682,6 @@
         </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="services-header" style="text-align: center; margin-bottom: 56px;">
-                <span class="section-tag" style="background: rgba(0,200,255,0.10); color: #0095c7; border: 1px solid rgba(0,200,255,0.20);">Services</span>
                 <h2 class="section-title" style="color: #0a1929;">What I <span style="color: #00c8ff;">Do</span></h2>
                 <p class="section-subtitle" style="color: #4a5a75;">Tailored solutions for every need.</p>
             </div>
@@ -1312,58 +1722,73 @@
 
     <!-- ===== PORTFOLIO ===== -->
     <section id="portfolio">
-        <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 70%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,245,160,0.12), rgba(108,92,231,0.12), transparent);"></div>
-        <div style="position: absolute; inset: 0; pointer-events: none;">
-            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle, rgba(0,245,160,0.10) 1.5px, transparent 1.5px); background-size: 50px 50px;"></div>
-            <div style="position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(0,245,160,0.08), transparent 70%); border-radius: 50%;"></div>
-            <div style="position: absolute; bottom: -60px; left: -60px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(108,92,231,0.06), transparent 70%); border-radius: 50%;"></div>
-        </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="portfolio-header" style="text-align: center; margin-bottom: 48px;">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title">Recent <span>Projects</span></h2>
-                <p class="section-subtitle">Work that speaks for itself.</p>
+                <p class="portfolio-eyebrow">NicoLabs.space</p>
+                <h2 class="section-title">My <span>Projects</span></h2>
+                <p class="section-subtitle">Selected work, built with care.</p>
+            </div>
+            <div class="portfolio-filters" role="group" aria-label="Filter projects">
+                <button type="button" class="portfolio-filter is-active" data-project-filter="all" aria-pressed="true">All Projects</button>
+                <button type="button" class="portfolio-filter" data-project-filter="e-learning" aria-pressed="false">E-learning</button>
+                <button type="button" class="portfolio-filter" data-project-filter="saas" aria-pressed="false">SaaS</button>
+                <button type="button" class="portfolio-filter" data-project-filter="non-profit" aria-pressed="false">Non-Profit</button>
+                <button type="button" class="portfolio-filter" data-project-filter="personal-brand" aria-pressed="false">Personal Brand</button>
             </div>
             <div class="portfolio-grid">
                 <!-- GROW -->
-                <div class="ios-project-card">
+                <div class="ios-project-card" data-category="e-learning">
                     <div class="ios-project-image"><img src="GROW.png" alt="GROW" onerror="this.style.display='none'"></div>
                     <div class="ios-project-content">
                         <span class="ios-project-tag ios-tag-green">E-learning</span>
-                        <h3>GROW — E-learning Platform</h3>
+                        <h3>GROW: E-learning Platform</h3>
                         <p class="ios-project-desc">Complete learning ecosystem. 18 pages, 25+ API endpoints, dashboard, certificates.</p>
                         <div class="ios-tech"><span>React</span><span>Flask</span><span>PostgreSQL</span><span>Stripe</span></div>
                         <div class="ios-project-links">
-                            <a href="https://grow-platform-pink.vercel.app" target="_blank"><i class="fas fa-globe"></i> Live Demo</a>
-                            <a href="https://github.com/abrahamnicolas772-cloud/grow-platform" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://grow-platform-pink.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open GROW live demo"><i class="fas fa-arrow-right" aria-hidden="true"></i><span class="project-action-text">Live Demo</span></a>
+                            <a href="https://github.com/abrahamnicolas772-cloud/grow-platform" target="_blank" rel="noopener noreferrer" aria-label="Open GROW GitHub repository"><i class="fab fa-github" aria-hidden="true"></i><span class="project-action-text">GitHub</span></a>
                         </div>
                     </div>
                 </div>
                 <!-- LIMBIZ -->
-                <div class="ios-project-card">
+                <div class="ios-project-card" data-category="saas">
                     <div class="ios-project-image"><img src="limbiz.png" alt="LIMBIZ" onerror="this.style.display='none'"></div>
                     <div class="ios-project-content">
                         <span class="ios-project-tag ios-tag-cyan">SaaS</span>
-                        <h3>LIMBIZ — Business Formation</h3>
+                        <h3>LIMBIZ: Business Formation</h3>
                         <p class="ios-project-desc">Complete platform to create, fund, and protect your business across all 50 US states. 64+ pages.</p>
                         <div class="ios-tech"><span style="color: #00c8ff; border-color: rgba(0,200,255,0.20); background: rgba(0,200,255,0.08);">Next.js</span><span style="color: #00c8ff; border-color: rgba(0,200,255,0.20); background: rgba(0,200,255,0.08);">TypeScript</span><span style="color: #00c8ff; border-color: rgba(0,200,255,0.20); background: rgba(0,200,255,0.08);">Supabase</span><span style="color: #00c8ff; border-color: rgba(0,200,255,0.20); background: rgba(0,200,255,0.08);">Stripe</span></div>
                         <div class="ios-project-links">
-                            <a href="https://limbiz-test.vercel.app" target="_blank" style="color: #00c8ff;"><i class="fas fa-globe"></i> Live Demo</a>
-                            <a href="https://github.com/abrahamnicolas772-cloud/limbiz-test" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://limbiz-test.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open LIMBIZ live demo"><i class="fas fa-arrow-right" aria-hidden="true"></i><span class="project-action-text">Live Demo</span></a>
+                            <a href="https://github.com/abrahamnicolas772-cloud/limbiz-test" target="_blank" rel="noopener noreferrer" aria-label="Open LIMBIZ GitHub repository"><i class="fab fa-github" aria-hidden="true"></i><span class="project-action-text">GitHub</span></a>
                         </div>
                     </div>
                 </div>
                 <!-- A77Booster -->
-                <div class="ios-project-card" style="border-color: rgba(247,151,30,0.20);">
+                <div class="ios-project-card" data-category="non-profit">
                     <div class="ios-project-image"><img src="a77booster.png" alt="A77Booster" onerror="this.style.display='none'"></div>
                     <div class="ios-project-content">
                         <span class="ios-project-tag ios-tag-orange">Non-Profit</span>
-                        <h3>A77Booster — Jeunesse Haïtienne</h3>
+                        <h3>A77Booster: Jeunesse Haïtienne</h3>
                         <p class="ios-project-desc">Plateforme web développée pour une organisation à but non lucratif dédiée à l'autonomisation de la jeunesse haïtienne.</p>
                         <div class="ios-tech"><span style="color: #f7971e; border-color: rgba(247,151,30,0.20); background: rgba(247,151,30,0.08);">Next.js</span><span style="color: #f7971e; border-color: rgba(247,151,30,0.20); background: rgba(247,151,30,0.08);">TypeScript</span><span style="color: #f7971e; border-color: rgba(247,151,30,0.20); background: rgba(247,151,30,0.08);">Tailwind</span><span style="color: #f7971e; border-color: rgba(247,151,30,0.20); background: rgba(247,151,30,0.08);">Supabase</span></div>
                         <div class="ios-project-links">
-                            <a href="https://a77booster.vercel.app/" target="_blank" style="color: #f7971e;"><i class="fas fa-globe"></i> Live Demo</a>
-                            <a href="https://github.com/abrahamnicolas772-cloud/a77booster" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://a77booster.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open A77Booster live demo"><i class="fas fa-arrow-right" aria-hidden="true"></i><span class="project-action-text">Live Demo</span></a>
+                            <a href="https://github.com/abrahamnicolas772-cloud/a77booster" target="_blank" rel="noopener noreferrer" aria-label="Open A77Booster GitHub repository"><i class="fab fa-github" aria-hidden="true"></i><span class="project-action-text">GitHub</span></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Speak With Jovany -->
+                <div class="ios-project-card" data-category="personal-brand">
+                    <div class="ios-project-image"><img src="Jovany.png" alt="Portfolio website for the founder of LIMBIZ" onerror="this.style.display='none'"></div>
+                    <div class="ios-project-content">
+                        <span class="ios-project-tag ios-tag-cyan">Personal Brand</span>
+                        <h3>Speak With Jovany</h3>
+                        <p class="ios-project-desc">A personal portfolio website for the founder of LIMBIZ, showcasing his story, work, and professional vision.</p>
+                        <div class="ios-tech"><span>Next.js</span><span>Portfolio</span><span>Personal Brand</span></div>
+                        <div class="ios-project-links">
+                            <a href="https://speakwithjovany.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Speak With Jovany"><i class="fas fa-arrow-right" aria-hidden="true"></i><span class="project-action-text">Visit project</span></a>
+                            <a href="https://github.com/abrahamnicolas772-cloud/Jovany_Estinvil/stargazers" target="_blank" rel="noopener noreferrer" aria-label="Open Speak With Jovany GitHub repository"><i class="fab fa-github" aria-hidden="true"></i><span class="project-action-text">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -1380,7 +1805,6 @@
         </div>
         <div class="container" style="position: relative; z-index: 1;">
             <div class="experience-header" style="text-align: center; margin-bottom: 56px;">
-                <span class="section-tag" style="background: rgba(0,200,255,0.10); color: #0095c7; border: 1px solid rgba(0,200,255,0.20);">Experience</span>
                 <h2 class="section-title" style="color: #0a1929;">Background & <span style="color: #00c8ff;">Education</span></h2>
                 <p class="section-subtitle" style="color: #4a5a75;">A journey shaped by projects and continuous learning.</p>
             </div>
@@ -1392,7 +1816,7 @@
                     </div>
                     <div class="ios-timeline-list">
                         <div class="ios-timeline-item">
-                            <span class="ios-year-badge">2022 – 2025</span>
+                            <span class="ios-year-badge">2022-2025</span>
                             <h4>Associate Degree in Computer Science</h4>
                             <p>Episcopal University of Haiti, Les Cayes</p>
                         </div>
@@ -1414,10 +1838,10 @@
                         <div><h3>Certifications</h3><p>Professional credentials</p></div>
                     </div>
                     <div class="ios-timeline-list">
-                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Web & Mobile Development — D-CLIC (OIF)</h4></div>
-                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Full Stack Web Development — FreeCodeCamp</h4></div>
-                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Frontend Development — Coursera</h4></div>
-                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">In Progress</span><h4>Cybersecurity — (ISC)²</h4></div>
+                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Web & Mobile Development: D-CLIC (OIF)</h4></div>
+                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Full Stack Web Development: FreeCodeCamp</h4></div>
+                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">2025</span><h4>Frontend Development: Coursera</h4></div>
+                        <div class="ios-timeline-item ios-timeline-item-purple"><span class="ios-year-badge ios-year-badge-purple">In Progress</span><h4>Cybersecurity: (ISC)²</h4></div>
                     </div>
                 </div>
             </div>
@@ -1431,7 +1855,6 @@
     <section id="techstack">
         <div class="container" style="position: relative; z-index: 1;">
             <div class="tech-header" style="text-align: center; margin-bottom: 60px;">
-                <span class="section-tag">Tech Stack</span>
                 <h2 class="section-title">Tools &amp; <span>Technologies</span></h2>
                 <p class="section-subtitle">The technologies I use every day.</p>
             </div>
@@ -1445,6 +1868,8 @@
                         <span class="ios-tech-tag ios-tag-green">TypeScript</span>
                         <span class="ios-tech-tag ios-tag-green">Tailwind</span>
                         <span class="ios-tech-tag ios-tag-green">HTML/CSS</span>
+                        <span class="ios-tech-tag ios-tag-green">JavaScript</span>
+                        <span class="ios-tech-tag ios-tag-green">Responsive Design</span>
                     </div>
                 </div>
                 <div class="ios-tech-card">
@@ -1457,6 +1882,11 @@
                         <span class="ios-tech-tag ios-tag-purple">Flask</span>
                         <span class="ios-tech-tag ios-tag-purple">PHP</span>
                         <span class="ios-tech-tag ios-tag-purple">MySQL</span>
+                        <span class="ios-tech-tag ios-tag-purple">PostgreSQL</span>
+                        <span class="ios-tech-tag ios-tag-purple">Supabase</span>
+                        <span class="ios-tech-tag ios-tag-purple">REST APIs</span>
+                        <span class="ios-tech-tag ios-tag-purple">Stripe</span>
+                        <span class="ios-tech-tag ios-tag-purple">WordPress</span>
                     </div>
                 </div>
                 <div class="ios-tech-card">
@@ -1466,6 +1896,11 @@
                         <span class="ios-tech-tag ios-tag-pink">Figma</span>
                         <span class="ios-tech-tag ios-tag-pink">Adobe XD</span>
                         <span class="ios-tech-tag ios-tag-pink">Photoshop</span>
+                        <span class="ios-tech-tag ios-tag-pink">Canva</span>
+                        <span class="ios-tech-tag ios-tag-pink">UI/UX Design</span>
+                        <span class="ios-tech-tag ios-tag-pink">Wireframing</span>
+                        <span class="ios-tech-tag ios-tag-pink">Prototyping</span>
+                        <span class="ios-tech-tag ios-tag-pink">Brand Identity</span>
                     </div>
                 </div>
                 <div class="ios-tech-card">
@@ -1476,66 +1911,16 @@
                         <span class="ios-tech-tag ios-tag-cyan">LangChain</span>
                         <span class="ios-tech-tag ios-tag-cyan">TensorFlow</span>
                         <span class="ios-tech-tag ios-tag-cyan">Prompt Eng.</span>
+                        <span class="ios-tech-tag ios-tag-cyan">AI Integration</span>
+                        <span class="ios-tech-tag ios-tag-cyan">Chatbots</span>
+                        <span class="ios-tech-tag ios-tag-cyan">Automation</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== TESTIMONIALS ===== -->
-    <section id="testimonials">
-        <div class="container" style="position: relative; z-index: 1;">
-            <div class="testimonial-header" style="text-align: center; margin-bottom: 56px;">
-                <span class="section-tag" style="background: rgba(0,200,255,0.10); color: #0095c7; border: 1px solid rgba(0,200,255,0.20);">Testimonials</span>
-                <h2 class="section-title" style="color: #0a1929;">What People <span style="color: #00c8ff;">Say</span></h2>
-                <p class="section-subtitle" style="color: #4a5a75;">Feedback from clients and partners.</p>
-            </div>
-            <div style="overflow: hidden; padding: 20px 0; position: relative;">
-                <div class="testimonial-track">
-                    <div class="ios-testimonial-card">
-                        <div class="ios-stars">★★★★★</div>
-                        <p class="ios-quote-text">"Nicolas delivered a complete redesign of our website. Professionalism, creativity, and responsiveness."</p>
-                        <div class="ios-author-row">
-                            <div class="ios-author-avatar">MC</div>
-                            <div class="ios-author-info"><div class="name">Marie C.</div><div class="role">Creative Director</div></div>
-                        </div>
-                    </div>
-                    <div class="ios-testimonial-card">
-                        <div class="ios-stars">★★★★★</div>
-                        <p class="ios-quote-text">"Intuitive and high-performance project management app. A trusted partner."</p>
-                        <div class="ios-author-row">
-                            <div class="ios-author-avatar">JB</div>
-                            <div class="ios-author-info"><div class="name">Jean-Paul B.</div><div class="role">CEO TechCorp</div></div>
-                        </div>
-                    </div>
-                    <div class="ios-testimonial-card">
-                        <div class="ios-stars">★★★★★</div>
-                        <p class="ios-quote-text">"Modern design, clean code. Nicolas is a true full-stack expert."</p>
-                        <div class="ios-author-row">
-                            <div class="ios-author-avatar">SL</div>
-                            <div class="ios-author-info"><div class="name">Sophie L.</div><div class="role">Founder Studio Kreyol</div></div>
-                        </div>
-                    </div>
-                    <div class="ios-testimonial-card">
-                        <div class="ios-stars">★★★★★</div>
-                        <p class="ios-quote-text">"A developer who truly understands client needs and anticipates them."</p>
-                        <div class="ios-author-row">
-                            <div class="ios-author-avatar">AL</div>
-                            <div class="ios-author-info"><div class="name">Aurélie L.</div><div class="role">GrowthHub</div></div>
-                        </div>
-                    </div>
-                    <div class="ios-testimonial-card">
-                        <div class="ios-stars">★★★★★</div>
-                        <p class="ios-quote-text">"Nicolas delivered a complete redesign of our website. Professionalism, creativity, and responsiveness."</p>
-                        <div class="ios-author-row">
-                            <div class="ios-author-avatar">MC</div>
-                            <div class="ios-author-info"><div class="name">Marie C.</div><div class="role">Creative Director</div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- ===== FAQ ===== -->
     <div style="background: #080810; height: 1px; position: relative;">
@@ -1550,39 +1935,29 @@
             </div>
             <div class="faq-list">
                 <div class="ios-faq-item">
-                    <div class="ios-faq-question">
-                        <span class="ios-faq-content"><span class="ios-faq-number" style="color: #00c8ff;">01</span><span>What are your delivery timelines?</span></span>
-                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #00c8ff;"></i>
-                    </div>
-                    <div class="ios-faq-answer"><p>I work in 2-week sprints. A showcase website is delivered in 2-3 weeks, a full web application in 4-8 weeks depending on complexity. Each project includes a revision phase to ensure your satisfaction.</p></div>
+                    <button class="ios-faq-question" id="faq-question-01" type="button" aria-expanded="false" aria-controls="faq-answer-01"><span class="ios-faq-content"><span class="ios-faq-number" style="color: #00c8ff;">01</span><span>What are your delivery timelines?</span></span>
+                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #00c8ff;"></i></button>
+                    <div class="ios-faq-answer" id="faq-answer-01" role="region" aria-labelledby="faq-question-01" aria-hidden="true"><p>I work in 2-week sprints. A showcase website is delivered in 2-3 weeks, a full web application in 4-8 weeks depending on complexity. Each project includes a revision phase to ensure your satisfaction.</p></div>
                 </div>
                 <div class="ios-faq-item">
-                    <div class="ios-faq-question">
-                        <span class="ios-faq-content"><span class="ios-faq-number" style="color: #6c5ce7;">02</span><span>What types of projects do you take on?</span></span>
-                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #6c5ce7;"></i>
-                    </div>
-                    <div class="ios-faq-answer"><p>I handle showcase websites, web applications (SaaS, dashboards), e-commerce, custom platforms, website redesigns, and AI integrations.</p></div>
+                    <button class="ios-faq-question" id="faq-question-02" type="button" aria-expanded="false" aria-controls="faq-answer-02"><span class="ios-faq-content"><span class="ios-faq-number" style="color: #6c5ce7;">02</span><span>What types of projects do you take on?</span></span>
+                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #6c5ce7;"></i></button>
+                    <div class="ios-faq-answer" id="faq-answer-02" role="region" aria-labelledby="faq-question-02" aria-hidden="true"><p>I handle showcase websites, web applications (SaaS, dashboards), e-commerce, custom platforms, website redesigns, and AI integrations.</p></div>
                 </div>
                 <div class="ios-faq-item">
-                    <div class="ios-faq-question">
-                        <span class="ios-faq-content"><span class="ios-faq-number" style="color: #ff6b9d;">03</span><span>How does the collaboration process work?</span></span>
-                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #ff6b9d;"></i>
-                    </div>
-                    <div class="ios-faq-answer"><p>1) Initial discussion to understand your needs — 2) Detailed proposal with quote and timeline — 3) Design & validation — 4) Sprint-based development — 5) Testing & approval — 6) Launch and follow-up.</p></div>
+                    <button class="ios-faq-question" id="faq-question-03" type="button" aria-expanded="false" aria-controls="faq-answer-03"><span class="ios-faq-content"><span class="ios-faq-number" style="color: #ff6b9d;">03</span><span>How does the collaboration process work?</span></span>
+                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #ff6b9d;"></i></button>
+                    <div class="ios-faq-answer" id="faq-answer-03" role="region" aria-labelledby="faq-question-03" aria-hidden="true"><p>We start with a discussion about your needs, then agree on a proposal and timeline. Next come design and review, development, testing, launch, and follow-up.</p></div>
                 </div>
                 <div class="ios-faq-item">
-                    <div class="ios-faq-question">
-                        <span class="ios-faq-content"><span class="ios-faq-number" style="color: #00c8ff;">04</span><span>Do you offer maintenance after launch?</span></span>
-                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #00c8ff;"></i>
-                    </div>
-                    <div class="ios-faq-answer"><p>Yes, I offer monthly maintenance plans including: security updates, backups, bug fixes, minor enhancements, and responsive technical support within 24 hours.</p></div>
+                    <button class="ios-faq-question" id="faq-question-04" type="button" aria-expanded="false" aria-controls="faq-answer-04"><span class="ios-faq-content"><span class="ios-faq-number" style="color: #00c8ff;">04</span><span>Do you offer maintenance after launch?</span></span>
+                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #00c8ff;"></i></button>
+                    <div class="ios-faq-answer" id="faq-answer-04" role="region" aria-labelledby="faq-question-04" aria-hidden="true"><p>Yes, I offer monthly maintenance plans including: security updates, backups, bug fixes, minor enhancements, and responsive technical support within 24 hours.</p></div>
                 </div>
                 <div class="ios-faq-item">
-                    <div class="ios-faq-question">
-                        <span class="ios-faq-content"><span class="ios-faq-number" style="color: #f59e0b;">05</span><span>Do you work with international clients?</span></span>
-                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #f59e0b;"></i>
-                    </div>
-                    <div class="ios-faq-answer"><p>Absolutely! I work with clients worldwide. Communication can be in French or English, via video call, email, or instant messaging.</p></div>
+                    <button class="ios-faq-question" id="faq-question-05" type="button" aria-expanded="false" aria-controls="faq-answer-05"><span class="ios-faq-content"><span class="ios-faq-number" style="color: #f59e0b;">05</span><span>Do you work with international clients?</span></span>
+                        <i class="fas fa-chevron-down ios-faq-icon" style="color: #f59e0b;"></i></button>
+                    <div class="ios-faq-answer" id="faq-answer-05" role="region" aria-labelledby="faq-question-05" aria-hidden="true"><p>Absolutely! I work with clients worldwide. Communication can be in French or English, via video call, email, or instant messaging.</p></div>
                 </div>
             </div>
         </div>
@@ -1598,11 +1973,18 @@
                         const isOpen = item.classList.contains('active');
                         faqItems.forEach(function(otherItem) {
                             otherItem.classList.remove('active');
+                            const otherQuestion = otherItem.querySelector('.ios-faq-question');
+                            if (otherQuestion) otherQuestion.setAttribute('aria-expanded', 'false');
                             const otherAnswer = otherItem.querySelector('.ios-faq-answer');
-                            if (otherAnswer) otherAnswer.style.maxHeight = '0';
+                            if (otherAnswer) {
+                                otherAnswer.style.maxHeight = '0';
+                                otherAnswer.setAttribute('aria-hidden', 'true');
+                            }
                         });
                         if (!isOpen) {
                             item.classList.add('active');
+                            question.setAttribute('aria-expanded', 'true');
+                            answer.setAttribute('aria-hidden', 'false');
                             answer.style.maxHeight = answer.scrollHeight + 100 + 'px';
                         }
                     });
@@ -1615,7 +1997,7 @@
             }
         })();
         </script>
-    </section>
+        </section>
 
     <!-- ===== CONTACT ===== -->
     <div style="background: #080810; height: 1px; position: relative;">
@@ -1637,25 +2019,23 @@
                     <form action="https://formspree.io/f/xykgyege" method="POST">
                         <input type="hidden" name="_next" value="https://nicolabs.space/?sent=true">
                         <div class="ios-form-row">
-                            <div class="ios-form-group"><label>Full Name</label><input type="text" name="name" placeholder="Your name" required></div>
-                            <div class="ios-form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>
+                            <div class="ios-form-group"><label for="contact-name">Full Name</label><input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Your name" required></div>
+                            <div class="ios-form-group"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>
                         </div>
-                        <div class="ios-form-group"><label>Subject</label><input type="text" name="subject" placeholder="What's this about?"></div>
-                        <div class="ios-form-group"><label>Message</label><textarea name="message" placeholder="Describe your project, goals..." required></textarea></div>
+                        <div class="ios-form-group"><label for="contact-subject">Subject</label><input id="contact-subject" type="text" name="subject" placeholder="What's this about?"></div>
+                        <div class="ios-form-group"><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Describe your project, goals..." required></textarea></div>
                         <button type="submit" class="ios-submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
                     </form>
                 </div>
-                <div class="ios-contact-card ios-donation-card">
-                    <div style="margin-bottom: 16px; opacity: 0.7;"><i class="fas fa-heart" style="font-size: 2.5rem; color: #00c8ff;"></i></div>
-                    <h3>Support the Project</h3>
-                    <p>Your contribution helps fund open-source tools and community projects.</p>
-                    <div class="ios-donation-amounts">
-                        <button type="button" class="ios-amount-btn">$5</button>
-                        <button type="button" class="ios-amount-btn active">$10</button>
-                        <button type="button" class="ios-amount-btn">$25</button>
+                <div class="ios-contact-card ios-contact-direct">
+                    <div style="margin-bottom: 16px; opacity: 0.7;"><i class="fas fa-comments" aria-hidden="true" style="font-size: 2.5rem; color: #00c8ff;"></i></div>
+                    <h3>Prefer a direct conversation?</h3>
+                    <p>Choose the channel that works best for you. I’m available for project questions and an introductory call.</p>
+                    <div class="ios-direct-actions">
+                        <a href="mailto:abrahamnicolas772@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>Email me</a>
+                        <a href="https://wa.me/50941310497" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>Message on WhatsApp</a>
+                        <a href="https://calendly.com/abrahamnicolas772" target="_blank" rel="noopener noreferrer"><i class="fas fa-calendar-check" aria-hidden="true"></i>Book an intro call</a>
                     </div>
-                    <button type="button" class="ios-donate-btn"><i class="fas fa-gift"></i> Make a Donation</button>
-                    <p class="ios-secure-text">🔒 Secure payment via Wise — 100% of donations distributed</p>
                 </div>
             </div>
         </div>
@@ -1712,7 +2092,7 @@
                     Start a Project
                     <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i>
                 </a>
-                <a href="https://calendly.com/abrahamnicolas772" target="_blank" class="ios-cta-btn-mini ios-cta-btn-secondary">
+                <a href="https://calendly.com/abrahamnicolas772" target="_blank" rel="noopener noreferrer" class="ios-cta-btn-mini ios-cta-btn-secondary">
                     <i class="fas fa-calendar-check" style="color: #00c8ff;"></i>
                     Schedule a Call
                 </a>
@@ -1728,25 +2108,27 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== FOOTER ===== -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <a href="#" style="font-family: var(--font-code); font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 2px; text-decoration: none; margin-bottom: 16px;">
+                    <a href="#hero" aria-label="NicoLabs.space home" style="font-family: var(--font-code); font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 2px; text-decoration: none; margin-bottom: 16px;">
                         <span style="color: #fff;">&lt;/&gt;</span><span style="color: #fff;">Nico</span><span style="color: #00f5a0;">Labs</span><span style="color: #fff;">.space</span>
                     </a>
                     <p style="color: #777; font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; max-width: 300px;">
                         Digital experiences that make a difference. Full-Stack Developer & UI/UX Designer available for your projects.
                     </p>
                     <div class="socials">
-                        <a href="https://linkedin.com/in/nicolson-abraham-nicolas-32397822b" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/abrahamnicolas772-cloud" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://twitter.com/nbauthentic77" target="_blank"><i class="fab fa-twitter"></i></a>
-                        <a href="https://wa.me/50941310497" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://www.instagram.com/nicobrown_authentic77/" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@nicobrown_authentic77" target="_blank"><i class="fab fa-tiktok"></i></a>
-                        <a href="mailto:abrahamnicolas772@gmail.com"><i class="fas fa-envelope"></i></a>
+                        <a href="https://linkedin.com/in/nicolson-abraham-nicolas-32397822b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="https://github.com/abrahamnicolas772-cloud" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <a href="https://twitter.com/nbauthentic77" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/50941310497" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/nicobrown_authentic77/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.tiktok.com/@nicobrown_authentic77" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                        <a href="mailto:abrahamnicolas772@gmail.com" aria-label="Email Nicolas"><i class="fas fa-envelope" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div>
@@ -1762,25 +2144,25 @@
                     <a href="mailto:abrahamnicolas772@gmail.com"><i class="fas fa-envelope" style="margin-right:8px;"></i> abrahamnicolas772@gmail.com</a>
                     <a href="tel:+50931672038"><i class="fas fa-phone" style="margin-right:8px;"></i> +509 3167-2038</a>
                     <a href="tel:+50942310497"><i class="fas fa-phone" style="margin-right:8px;"></i> +509 4131-0497</a>
-                    <a href="#"><i class="fas fa-map-pin" style="margin-right:8px;"></i> Remote, Worldwide</a>
+                    <p><i class="fas fa-map-pin" aria-hidden="true" style="margin-right:8px;"></i> Remote, worldwide</p>
                 </div>
                 <div>
                     <h4>Let's Talk</h4>
                     <p>A 30-minute slot to discuss your project.</p>
-                    <a href="https://calendly.com/abrahamnicolas772" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #00f5a0; color: #030308; padding: 10px 22px; border-radius: 100px; font-weight: 600; font-size: 0.8rem; text-decoration: none; margin-top: 8px;">
+                    <a href="https://calendly.com/abrahamnicolas772" target="_blank" rel="noopener noreferrer" class="footer-cta-button">
                         Book a Call
                         <i class="fas fa-arrow-right" style="font-size: 0.7rem;"></i>
                     </a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 NicoLabs.space — All rights reserved.</p>
+                <p>&copy; 2026 NicoLabs.space. All rights reserved.</p>
                 <p>Made with <i class="fas fa-heart" style="color: #00f5a0;"></i> from Remote, Worldwide</p>
             </div>
         </div>
     </footer>
 
-    <!-- ===== BOUTONS FLOTTANTS — WhatsApp + Calendly ===== -->
+    <!-- ===== BOUTONS FLOTTANTS: WhatsApp + Calendly ===== -->
     <div class="floating-buttons-wrapper">
         <a href="https://calendly.com/abrahamnicolas772" class="float-btn float-calendly" target="_blank" rel="noopener noreferrer" aria-label="Book a call on Calendly">
             <i class="fas fa-calendar-check"></i>
@@ -1799,13 +2181,17 @@
         const mobileNav = document.getElementById('mobileNav');
         if (mobileBtn && mobileNav) {
             mobileBtn.addEventListener('click', () => {
-                mobileNav.classList.toggle('open');
+                const isOpen = mobileNav.classList.toggle('open');
+                mobileBtn.setAttribute('aria-expanded', String(isOpen));
+                mobileBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
                 const icon = mobileBtn.querySelector('i');
                 icon.className = mobileNav.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
             });
             document.querySelectorAll('.mobile-nav a').forEach(link => {
                 link.addEventListener('click', () => {
                     mobileNav.classList.remove('open');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                    mobileBtn.setAttribute('aria-label', 'Open navigation menu');
                     mobileBtn.querySelector('i').className = 'fas fa-bars';
                 });
             });
@@ -1819,7 +2205,102 @@
             }
         })();
 
-        console.log('%c🚀 NicoLabs.space — Mobile optimisé !', 'color: #00f5a0; font-size: 16px;');
+        console.log('NicoLabs.space | Mobile optimized');
+    </script>
+    <script>
+        (function () {
+            const copy = {
+                fr: {
+                    'Skip to main content': 'Aller au contenu principal', 'About': 'À propos', 'Services': 'Services', 'Work': 'Projets', 'Experience': 'Parcours', 'FAQ': 'FAQ', 'Contact': 'Contact', 'Navigation': 'Navigation', 'Portfolio': 'Portfolio', 'Tech Stack': 'Technologies', 'Education': 'Formation', 'Certifications': 'Certifications', 'Let's Talk →': 'Parlons de votre projet →', 'Available for Freelance': 'Disponible pour des missions freelance', '// Hello, I\'m': '// Bonjour, je suis', 'Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,': 'Ingénieur logiciel, développeur full-stack, designer UX, ingénieur de prompts,', 'and Content Creator': 'et créateur de contenu', 'View My Work': 'Voir mes projets', 'Full-Stack and AI': 'Full-stack et IA', '// What I do': '// Ce que je fais', 'What I': 'Ce que je', 'Do': 'fais', 'Digital solution': 'Solutions numériques', 'provider': 'sur mesure', 'I build': 'Je crée', ' experiences with clean': ' des expériences haut de gamme avec un code', 'and scalable code from concept to launch,': 'évolutif, de la conception au lancement,', 'shaped around your goals at every step.': 'en fonction de vos objectifs à chaque étape.', 'Book a Call': 'Réserver un appel', 'Who's behind': 'Qui est derrière', 'One simple mission: turning ideas into impactful products.': 'Une mission simple : transformer les idées en produits utiles.', 'Services': 'Services', 'Tailored solutions for every need.': 'Des solutions adaptées à chaque besoin.', 'What I ': 'Ce que je ', 'Recent ': 'Projets récents', 'Projects': 'Projets', 'Work that speaks for itself.': 'Des réalisations qui parlent d’elles-mêmes.', 'Background & ': 'Parcours et ', 'Education': 'formation', 'A journey shaped by projects and continuous learning.': 'Un parcours construit grâce aux projets et à l’apprentissage continu.', 'Academic background': 'Parcours académique', 'Professional credentials': 'Certifications professionnelles', 'The technologies I use every day.': 'Les technologies que j’utilise au quotidien.', 'Tools & ': 'Outils et ', 'Technologies': 'technologies', 'Frequently Asked ': 'Questions fréquentes', 'Questions': 'Questions', 'Everything you want to know.': 'Tout ce que vous souhaitez savoir.', 'What are your delivery timelines?': 'Quels sont vos délais de livraison ?', 'What types of projects do you take on?': 'Quels types de projets acceptez-vous ?', 'How does the collaboration process work?': 'Comment se déroule la collaboration ?', 'Do you offer maintenance after launch?': 'Proposez-vous une maintenance après le lancement ?', 'Do you work with international clients?': 'Travaillez-vous avec des clients à l’international ?', 'Let\'s Talk About ': 'Parlons de ', 'Your Project': 'votre projet', 'Got an idea? A need? I\'m all ears.': 'Une idée ou un besoin ? Je vous écoute.', 'Send Me a Message': 'Envoyez-moi un message', 'Response within 24h': 'Réponse sous 24 h', 'Full Name': 'Nom complet', 'Your name': 'Votre nom', 'Subject': 'Sujet', 'What\'s this about?': 'Quel est l’objet de votre message ?', 'Message': 'Message', 'Describe your project, goals...': 'Décrivez votre projet et vos objectifs…', 'Send Message': 'Envoyer le message', 'Prefer a direct conversation?': 'Vous préférez en parler directement ?', 'Email me': 'M’écrire', 'Message on WhatsApp': 'Écrire sur WhatsApp', 'Book an intro call': 'Réserver un appel découverte', 'Ready to Start ?': 'Prêt à commencer ?', 'Amazing': 'Extraordinaire', ' Together.': ' ensemble.', 'Ready to bring your project to life? Let\'s talk over a virtual coffee.': 'Prêt à donner vie à votre projet ? Parlons-en autour d’un café virtuel.', 'Start a Project': 'Démarrer un projet', 'Schedule a Call': 'Planifier un appel', 'Navigation': 'Navigation', 'Remote, worldwide': 'À distance, partout dans le monde', 'A 30-minute slot to discuss your project.': 'Un créneau de 30 minutes pour parler de votre projet.', 'Made with ': 'Créé avec ', ' from Remote, Worldwide': ' à distance, partout dans le monde', 'Choose language': 'Choisir la langue'
+                },
+                ht: {
+                    'Skip to main content': 'Ale nan kontni prensipal', 'About': 'Sou mwen', 'Services': 'Sèvis', 'Work': 'Travay', 'Experience': 'Eksperyans', 'FAQ': 'Kesyon', 'Contact': 'Kontak', 'Navigation': 'Navigasyon', 'Portfolio': 'Pwojè', 'Tech Stack': 'Teknoloji', 'Education': 'Edikasyon', 'Certifications': 'Sètifikasyon', 'Let\'s Talk →': 'Ann pale sou pwojè a →', 'Available for Freelance': 'M disponib pou travay endepandan', '// Hello, I\'m': '// Bonjou, mwen se', 'Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,': 'Enjenyè lojisyèl, devlopè full-stack, designer UX, enjenyè prompt,', 'and Content Creator': 'ak kreyatè kontni', 'View My Work': 'Gade travay mwen', 'Full-Stack and AI': 'Full-stack ak entèlijans atifisyèl', '// What I do': '// Sa m fè', 'What I': 'Sa m', 'Do': 'fè', 'Digital solution': 'Solisyon dijital', 'provider': 'pou biznis ou', 'I build': 'Mwen kreye', ' experiences with clean': ' eksperyans kalite siperyè ak kòd pwòp', 'and scalable code from concept to launch,': 'ak kòd ki ka grandi, depi lide rive lansman,', 'shaped around your goals at every step.': 'dapre objektif ou nan chak etap.', 'Book a Call': 'Pran randevou', 'Who\'s behind': 'Ki moun ki dèyè', 'One simple mission: turning ideas into impactful products.': 'Yon sèl misyon: transfòme lide an pwodwi ki itil.', 'Tailored solutions for every need.': 'Solisyon ki adapte ak chak bezwen.', 'Recent ': 'Dènye', 'Projects': 'Pwojè', 'Work that speaks for itself.': 'Travay ki montre sa li kapab fè.', 'Background & ': 'Eksperyans ak ', 'A journey shaped by projects and continuous learning.': 'Yon chemen ki bati ak pwojè ak aprantisaj san rete.', 'Academic background': 'Fòmasyon akademik', 'Professional credentials': 'Sètifikasyon pwofesyonèl', 'The technologies I use every day.': 'Teknoloji mwen itilize chak jou.', 'Tools & ': 'Zouti ak ', 'Technologies': 'Teknoloji', 'Frequently Asked ': 'Kesyon yo poze souvan', 'Questions': 'Kesyon', 'Everything you want to know.': 'Tout sa ou ta renmen konnen.', 'What are your delivery timelines?': 'Konbyen tan sa pran pou fini yon pwojè?', 'What types of projects do you take on?': 'Ki kalite pwojè ou travay sou yo?', 'How does the collaboration process work?': 'Kijan travay ansanm lan fèt?', 'Do you offer maintenance after launch?': 'Èske ou ofri antretyen apre lansman?', 'Do you work with international clients?': 'Èske ou travay ak kliyan entènasyonal?', 'Let\'s Talk About ': 'Ann pale sou ', 'Your Project': 'pwojè ou a', 'Got an idea? A need? I\'m all ears.': 'Ou gen yon lide oswa yon bezwen? M ap koute w.', 'Send Me a Message': 'Voye yon mesaj ban mwen', 'Response within 24h': 'M ap reponn nan 24 èdtan', 'Full Name': 'Non konplè', 'Your name': 'Non ou', 'Subject': 'Sijè', 'What\'s this about?': 'Ki sijè mesaj la?', 'Message': 'Mesaj', 'Describe your project, goals...': 'Dekri pwojè w la ak objektif ou…', 'Send Message': 'Voye mesaj la', 'Prefer a direct conversation?': 'Ou pito pale dirèkteman?', 'Email me': 'Voye imèl ban mwen', 'Message on WhatsApp': 'Ekri m sou WhatsApp', 'Book an intro call': 'Pran yon randevou pou n fè konesans', 'Ready to Start ?': 'Ou pare pou kòmanse?', 'Amazing': 'Bèl bagay', ' Together.': ' ansanm.', 'Ready to bring your project to life? Let\'s talk over a virtual coffee.': 'Ou pare pou bay pwojè w la lavi? Ann pale pandan yon ti kafe vityèl.', 'Start a Project': 'Kòmanse yon pwojè', 'Schedule a Call': 'Planifye yon apèl', 'Remote, worldwide': 'A distans, nenpòt kote nan mond lan', 'A 30-minute slot to discuss your project.': 'Yon randevou 30 minit pou n pale de pwojè w la.', 'Made with ': 'Fèt ak ', ' from Remote, Worldwide': ' a distans, nenpòt kote nan mond lan', 'Choose language': 'Chwazi lang lan'
+                }
+            };
+            Object.assign(copy.fr, {
+                'Full-Stack Development': 'Développement full-stack', 'Robust architectures, business applications, dashboards, and secure APIs.': 'Architectures solides, applications métier, tableaux de bord et API sécurisées.', 'Premium UI/UX Design': 'Design UI/UX haut de gamme', 'Immersive interfaces, from Figma strategy to high-fidelity prototyping.': 'Des interfaces immersives, de la stratégie Figma au prototypage haute fidélité.', 'Mobile & Web Apps': 'Applications mobiles et web', 'Ultra-smooth, installable experiences optimized for all platforms.': 'Des expériences fluides et installables, optimisées pour toutes les plateformes.', 'Prompt Engineering & AI': 'Ingénierie de prompts et IA', 'AI integration, intelligent chatbots, and advanced automation.': 'Intégration de l’IA, chatbots intelligents et automatisation avancée.', 'Performance & Security': 'Performance et sécurité', 'Audits, blazing speed, advanced SEO to boost your visibility.': 'Audits, rapidité et référencement avancé pour accroître votre visibilité.', 'Brand Identity': 'Identité de marque', 'Coherent and memorable visual identity to leave a lasting impression.': 'Une identité visuelle cohérente et mémorable pour marquer les esprits.'
+            });
+            Object.assign(copy.ht, {
+                'Full-Stack Development': 'Devlopman full-stack', 'Robust architectures, business applications, dashboards, and secure APIs.': 'Achitekti solid, aplikasyon biznis, tablo done ak API ki an sekirite.', 'Premium UI/UX Design': 'Konsepsyon UI/UX kalite siperyè', 'Immersive interfaces, from Figma strategy to high-fidelity prototyping.': 'Entèfas ki kaptivan, depi estrateji Figma rive nan pwototip detaye.', 'Mobile & Web Apps': 'Aplikasyon mobil ak entènèt', 'Ultra-smooth, installable experiences optimized for all platforms.': 'Eksperyans ki mache byen, enstale fasil epi adapte ak tout platfòm.', 'Prompt Engineering & AI': 'Enjenyè prompt ak entèlijans atifisyèl', 'AI integration, intelligent chatbots, and advanced automation.': 'Entegrasyon IA, chatbot entelijan ak automatisation avanse.', 'Performance & Security': 'Vitès ak sekirite', 'Audits, blazing speed, advanced SEO to boost your visibility.': 'Verifikasyon, gwo vitès ak bon SEO pou plis moun jwenn ou.', 'Brand Identity': 'Idantite mak', 'Coherent and memorable visual identity to leave a lasting impression.': 'Yon idantite vizyèl ki byen mache ansanm epi ki rete nan lespri moun.'
+            });
+            Object.assign(copy.fr, {
+                'Recent': 'Projets récents', 'Background &': 'Parcours et', 'Frequently Asked': 'Questions fréquentes', 'Let\'s Talk About': 'Parlons de', 'Tools &': 'Outils et', 'Made with': 'Créé avec', 'from Remote, Worldwide': 'à distance, partout dans le monde', 'experiences with clean': 'des expériences haut de gamme avec un code', 'I\'m': 'Je suis', 'With': 'Avec', '3 years of experience': '3 ans d’expérience', 'As the founder of': 'En tant que fondateur de', 'I care about mentoring young developers in Haiti and across the diaspora. I believe technology can support communities and create opportunities for the next generation.': 'J’accompagne de jeunes développeurs en Haïti et dans la diaspora. Je crois que la technologie peut soutenir les communautés et ouvrir des possibilités aux nouvelles générations.', 'I keep learning about AI integration, edge computing, and sustainable web development, and I enjoy contributing to open-source projects and writing about technology.': 'Je continue d’apprendre sur l’IA, l’edge computing et le développement web durable. J’aime aussi contribuer aux projets open source et écrire sur la technologie.', 'Outside of coding, I enjoy designing digital experiences and exploring new ideas in technology.': 'En dehors du code, j’aime concevoir des expériences numériques et découvrir de nouvelles idées technologiques.', 'Remote and available worldwide.': 'Disponible à distance partout dans le monde.', 'Open to freelance and international projects.': 'Ouvert aux missions freelance et aux projets internationaux.', 'Complete learning ecosystem. 18 pages, 25+ API endpoints, dashboard, certificates.': 'Écosystème complet de formation : 18 pages, plus de 25 points d’API, tableau de bord et certificats.', 'Complete platform to create, fund, and protect your business across all 50 US states. 64+ pages.': 'Une plateforme complète pour créer, financer et protéger votre entreprise dans les 50 États américains. Plus de 64 pages.', 'I work in 2-week sprints. A showcase website is delivered in 2-3 weeks, a full web application in 4-8 weeks depending on complexity. Each project includes a revision phase to ensure your satisfaction.': 'Je travaille par cycles de deux semaines. Un site vitrine prend 2 à 3 semaines et une application web complète 4 à 8 semaines selon sa complexité. Chaque projet comprend une phase de révision.', 'I handle showcase websites, web applications (SaaS, dashboards), e-commerce, custom platforms, website redesigns, and AI integrations.': 'Je réalise des sites vitrines, applications web, boutiques en ligne, plateformes sur mesure, refontes et intégrations IA.', 'We start with a discussion about your needs, then agree on a proposal and timeline. Next come design and review, development, testing, launch, and follow-up.': 'Nous commençons par discuter de vos besoins, puis définissons une proposition et un calendrier. Viennent ensuite le design, le développement, les tests, le lancement et le suivi.', 'Yes, I offer monthly maintenance plans including: security updates, backups, bug fixes, minor enhancements, and responsive technical support within 24 hours.': 'Oui, je propose des forfaits mensuels avec mises à jour de sécurité, sauvegardes, corrections, petites améliorations et assistance sous 24 heures.', 'Absolutely! I work with clients worldwide. Communication can be in French or English, via video call, email, or instant messaging.': 'Oui, je travaille avec des clients partout dans le monde. Nous pouvons échanger en français ou en anglais par appel vidéo, e-mail ou messagerie.'
+            });
+            Object.assign(copy.ht, {
+                'Recent': 'Dènye pwojè yo', 'Background &': 'Eksperyans ak', 'Frequently Asked': 'Kesyon yo poze souvan', 'Let\'s Talk About': 'Ann pale sou', 'Tools &': 'Zouti ak', 'Made with': 'Fèt ak', 'from Remote, Worldwide': 'a distans, nenpòt kote nan mond lan', 'experiences with clean': 'eksperyans kalite siperyè ak kòd pwòp', 'I\'m': 'Mwen se', 'With': 'Avèk', '3 years of experience': '3 ane eksperyans', 'As the founder of': 'Antanke fondatè', 'I care about mentoring young developers in Haiti and across the diaspora. I believe technology can support communities and create opportunities for the next generation.': 'Mwen renmen akonpaye jèn devlopè ann Ayiti ak nan dyaspora a. Teknoloji ka soutni kominote yo epi kreye opòtinite pou jenerasyon k ap vini an.', 'I keep learning about AI integration, edge computing, and sustainable web development, and I enjoy contributing to open-source projects and writing about technology.': 'M ap kontinye aprann sou entegrasyon IA, edge computing ak devlopman entènèt ki dirab. Mwen renmen kontribye nan pwojè open source epi ekri sou teknoloji.', 'Outside of coding, I enjoy designing digital experiences and exploring new ideas in technology.': 'Lè m pa ap kode, mwen renmen konsevwa eksperyans dijital epi dekouvri nouvo lide nan teknoloji.', 'Remote and available worldwide.': 'M disponib a distans nenpòt kote nan mond lan.', 'Open to freelance and international projects.': 'M disponib pou travay endepandan ak pwojè entènasyonal.', 'Complete learning ecosystem. 18 pages, 25+ API endpoints, dashboard, certificates.': 'Yon sistèm aprantisaj konplè: 18 paj, plis pase 25 pwen API, tablo kontwòl ak sètifika.', 'Complete platform to create, fund, and protect your business across all 50 US states. 64+ pages.': 'Yon platfòm konplè pou kreye, finanse ak pwoteje biznis ou nan tout 50 eta Etazini. Plis pase 64 paj.', 'I work in 2-week sprints. A showcase website is delivered in 2-3 weeks, a full web application in 4-8 weeks depending on complexity. Each project includes a revision phase to ensure your satisfaction.': 'Mwen travay nan etap de semèn. Yon sit prezantasyon pran 2 a 3 semèn; yon aplikasyon konplè pran 4 a 8 semèn selon konpleksite li. Chak pwojè gen yon etap koreksyon.', 'I handle showcase websites, web applications (SaaS, dashboards), e-commerce, custom platforms, website redesigns, and AI integrations.': 'Mwen kreye sit prezantasyon, aplikasyon entènèt, boutik sou entènèt, platfòm pèsonalize, refè sit ak entegrasyon IA.', 'We start with a discussion about your needs, then agree on a proposal and timeline. Next come design and review, development, testing, launch, and follow-up.': 'Nou kòmanse pale sou bezwen ou yo, epi nou dakò sou plan ak delè a. Apre sa vini konsepsyon, devlopman, tès, lansman ak swivi.', 'Yes, I offer monthly maintenance plans including: security updates, backups, bug fixes, minor enhancements, and responsive technical support within 24 hours.': 'Wi, mwen ofri plan antretyen chak mwa ki gen mizajou sekirite, sovgad, koreksyon pwoblèm, ti amelyorasyon ak sipò nan 24 èdtan.', 'Absolutely! I work with clients worldwide. Communication can be in French or English, via video call, email, or instant messaging.': 'Wi, mwen travay ak kliyan tout kote. Nou ka pale an franse oswa anglè nan apèl videyo, imèl oswa mesaj.'
+            });
+            Object.assign(copy.fr, {
+                'Recent': 'Derniers', 'Projects': 'projets', 'Frequently Asked': 'Questions', 'Questions': 'fréquentes', 'Let\'s Build Something': 'Construisons quelque chose d’', '3 years of experience': '3 ans d’expérience', ', a full-stack developer, UI/UX designer, and prompt engineer. I combine code, design, and AI to create digital experiences that are useful and engaging.': ', développeur full-stack, designer UI/UX et ingénieur de prompts. J’associe code, design et IA pour créer des expériences numériques utiles et agréables.', ', I work with startups, nonprofits, and businesses on web, mobile, and AI projects, from showcase websites to SaaS applications.': ', je travaille avec des startups, des organisations à but non lucratif et des entreprises sur des projets web, mobiles et IA.', ', I help bring ideas to the web with modern technologies. My process starts by understanding the need, then shaping a solution and building it with care.': ', je donne vie aux idées sur le web avec des technologies modernes, en commençant par comprendre les besoins.'
+            });
+            Object.assign(copy.ht, {
+                'Recent': 'Dènye', 'Projects': 'pwojè', 'Frequently Asked': 'Kesyon', 'Questions': 'yo poze souvan', 'Let\'s Build Something': 'Ann bati yon bagay ', '3 years of experience': '3 ane eksperyans', ', a full-stack developer, UI/UX designer, and prompt engineer. I combine code, design, and AI to create digital experiences that are useful and engaging.': ', yon devlopè full-stack, designer UI/UX ak enjenyè prompt. Mwen konbine kòd, konsepsyon ak IA pou kreye eksperyans dijital ki itil.', ', I work with startups, nonprofits, and businesses on web, mobile, and AI projects, from showcase websites to SaaS applications.': ', mwen travay sou pwojè entènèt, mobil ak IA pou biznis, òganizasyon san bi likratif ak jèn antrepriz.', ', I help bring ideas to the web with modern technologies. My process starts by understanding the need, then shaping a solution and building it with care.': ', mwen pote lide sou entènèt ak teknoloji modèn, pandan m kòmanse ak bezwen moun yo.'
+            });
+            Object.assign(copy.fr, { 'My': 'Mes', 'Projects': 'projets', 'Selected work, built with care.': 'Une sélection de projets réalisés avec soin.', 'All Projects': 'Tous les projets', 'E-learning': 'Formation en ligne', 'Non-Profit': 'À but non lucratif', 'Personal Brand': 'Marque personnelle', 'Filter projects': 'Filtrer les projets', 'Speak With Jovany': 'Speak With Jovany', 'A personal portfolio website for the founder of LIMBIZ, showcasing his story, work, and professional vision.': 'Un site portfolio personnel pour le fondateur de LIMBIZ, présentant son parcours, son travail et sa vision professionnelle.', 'Portfolio': 'Portfolio', 'Web Design': 'Design web', 'Visit project': 'Visiter le projet' });
+            Object.assign(copy.ht, { 'My': 'Pwojè', 'Projects': 'mwen', 'Selected work, built with care.': 'Men kèk pwojè mwen reyalize ak anpil swen.', 'All Projects': 'Tout pwojè yo', 'E-learning': 'Aprantisaj sou entènèt', 'Non-Profit': 'San bi likratif', 'Personal Brand': 'Mak pèsonèl', 'Filter projects': 'Filtre pwojè yo', 'Speak With Jovany': 'Speak With Jovany', 'A personal portfolio website for the founder of LIMBIZ, showcasing his story, work, and professional vision.': 'Yon pòtfolyo pèsonèl pou fondatè LIMBIZ la, ki prezante istwa li, travay li ak vizyon pwofesyonèl li.', 'Portfolio': 'Pòtfolyo', 'Web Design': 'Konsepsyon sit entènèt', 'Visit project': 'Vizite pwojè a' });
+            const sourceTitle = document.title;
+            const sourceDescription = document.querySelector('meta[name="description"]')?.content || '';
+            const textNodes = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (!node.parentElement.closest('script, style, option, textarea')) textNodes.push({ node: node, source: node.nodeValue });
+            }
+            const placeholders = Array.from(document.querySelectorAll('[placeholder]')).map(function (el) {
+                return { el: el, text: el.getAttribute('placeholder') };
+            });
+            function setLanguage(language) {
+                const table = copy[language] || {};
+                document.documentElement.lang = language;
+                textNodes.forEach(function (item) {
+                    const raw = item.source;
+                    const key = raw.replace(/\u00a0/g, ' ').trim().replace(/\s+/g, ' ');
+                    if (language === 'en' || !Object.prototype.hasOwnProperty.call(table, key)) {
+                        item.node.nodeValue = raw;
+                        return;
+                    }
+                    const leading = raw.match(/^\s*/)[0];
+                    const trailing = raw.match(/\s*$/)[0];
+                    item.node.nodeValue = leading + table[key] + trailing;
+                });
+                placeholders.forEach(function (item) {
+                    const translated = table[item.text];
+                    item.el.setAttribute('placeholder', translated || item.text);
+                });
+                document.querySelectorAll('[data-language-select]').forEach(function (select) {
+                    select.value = language;
+                    select.setAttribute('aria-label', table['Choose language'] || 'Choose language');
+                });
+                document.title = language === 'fr' ? 'NicoLabs.space | Nicolas Abraham Nicolson — Portfolio' : language === 'ht' ? 'NicoLabs.space | Pòtfolyo Nicolas Abraham Nicolson' : sourceTitle;
+                const description = document.querySelector('meta[name="description"]');
+                if (description) description.content = language === 'fr' ? 'Nicolas Abraham Nicolson conçoit des sites web, des applications et des expériences numériques.' : language === 'ht' ? 'Nicolas Abraham Nicolson kreye sit entènèt, aplikasyon ak eksperyans dijital.' : sourceDescription;
+                try { localStorage.setItem('nicolabs-language', language); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+            }
+            document.querySelectorAll('[data-language-select]').forEach(function (select) {
+                select.addEventListener('change', function () { setLanguage(select.value); });
+            });
+            let savedLanguage = 'en';
+            try { savedLanguage = localStorage.getItem('nicolabs-language') || 'en'; } catch (error) { /* Use English when storage is unavailable. */ }
+            setLanguage(copy[savedLanguage] ? savedLanguage : 'en');
+        })();
+    </script>
+    <script>
+        (function () {
+            const filters = Array.from(document.querySelectorAll('[data-project-filter]'));
+            const cards = Array.from(document.querySelectorAll('.ios-project-card[data-category]'));
+            filters.forEach(function (filter) {
+                filter.addEventListener('click', function () {
+                    const selectedCategory = filter.getAttribute('data-project-filter');
+                    filters.forEach(function (button) {
+                        const isActive = button === filter;
+                        button.classList.toggle('is-active', isActive);
+                        button.setAttribute('aria-pressed', String(isActive));
+                    });
+                    cards.forEach(function (card) {
+                        card.hidden = selectedCategory !== 'all' && card.getAttribute('data-category') !== selectedCategory;
+                    });
+                });
+            });
+        })();
     </script>
 </body>
 </html>
