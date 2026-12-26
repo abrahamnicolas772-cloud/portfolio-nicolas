@@ -1360,6 +1360,49 @@
         .portfolio-grid .ios-project-links a:hover { transform: translateY(-1px); border-color: #4f4399; background: #4f4399; color: #fff; box-shadow: 0 5px 12px rgba(101,85,184,0.2); }
         .project-action-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
         .portfolio-grid .ios-project-card[hidden] { display: none !important; }
+        #ebook { position: relative; overflow: hidden; padding: 96px 0 0; background: #fff; color: #10213f; }
+        .ebook-hero { position: relative; min-height: 480px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px; padding: 64px max(32px, calc((100vw - 1120px) / 2)); background: radial-gradient(ellipse at 80% 20%, rgba(0,245,160,.17), transparent 35%), linear-gradient(135deg,#0b1831,#142b50 58%,#0b1b35); color: #fff; }
+        .ebook-hero-copy { max-width: 610px; position: relative; z-index: 1; }
+        .ebook-kicker { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; color: #9cf5ce; font: 600 .74rem var(--font-code); letter-spacing: .12em; text-transform: uppercase; }
+        .ebook-kicker i { font-size: 1rem; }
+        .ebook-hero h2 { max-width: 650px; margin: 0 0 16px; font: 800 clamp(2.6rem,5vw,4.8rem)/.98 var(--font-heading); letter-spacing: -.055em; }
+        .ebook-hero h2 span { color: #37d98c; }
+        .ebook-subtitle { max-width: 560px; color: rgba(255,255,255,.78); font-size: 1.05rem; line-height: 1.65; }
+        .ebook-highlights { display: grid; gap: 10px; margin: 24px 0; padding: 0; list-style: none; }
+        .ebook-highlights li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.88); font-size: .9rem; }
+        .ebook-highlights i { color: #42e39b; }
+        .ebook-purchase { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .ebook-price { color: #fff; font: 700 1.4rem var(--font-heading); }
+        .ebook-price small { display: block; color: rgba(255,255,255,.6); font: 500 .68rem var(--font-body); }
+        .ebook-buy-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #20cf81; color: #06251a; font: 700 .88rem var(--font-body); box-shadow: 0 10px 28px rgba(32,207,129,.22); transition: transform .2s ease, background .2s ease; }
+        .ebook-buy-button:hover { transform: translateY(-2px); background: #48e39e; }
+        .ebook-buy-button[aria-disabled="true"] { opacity: .72; cursor: default; }
+        .ebook-cover-stage { position: relative; min-height: 370px; display: flex; align-items: center; justify-content: center; }
+        .ebook-cover-glow { position: absolute; width: 270px; height: 270px; border-radius: 50%; background: rgba(48,220,145,.23); filter: blur(58px); }
+        .ebook-cover { position: relative; width: min(270px,72%); aspect-ratio: .72; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 5px 14px 14px 5px; background: radial-gradient(circle at 80% 80%,rgba(56,224,151,.35),transparent 36%), linear-gradient(145deg,#f5f8ff,#dce8f5 56%,#a9bdd7); color: #10213f; box-shadow: 18px 24px 55px rgba(0,0,0,.35), inset 7px 0 8px rgba(12,30,56,.14); transform: perspective(900px) rotateY(-10deg) rotateZ(2deg); }
+        .ebook-cover::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 10px; background: linear-gradient(90deg,rgba(4,20,43,.34),rgba(255,255,255,.35)); }
+        .ebook-cover-top { color: #17795a; font: 700 .64rem var(--font-code); letter-spacing: .15em; text-transform: uppercase; }
+        .ebook-cover-title { position: relative; z-index: 1; font: 800 clamp(2rem,4vw,3.2rem)/.9 var(--font-heading); letter-spacing: -.06em; }
+        .ebook-cover-title span { display: block; color: #08a66f; }
+        .ebook-cover-bottom { color: #354767; font-size: .67rem; font-weight: 600; letter-spacing: .05em; }
+        .ebook-content { max-width: 1120px; margin: 0 auto; padding: 68px 32px 82px; }
+        .ebook-content-heading { margin-bottom: 30px; text-align: center; }
+        .ebook-content-heading h3 { margin-bottom: 8px; color: #111b30; font: 700 clamp(1.7rem,3vw,2.3rem) var(--font-heading); letter-spacing: -.04em; }
+        .ebook-content-heading p { color: #6c7890; }
+        .ebook-chapters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+        .ebook-chapter { padding: 22px 20px; border: 1px solid #e8edf3; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px rgba(15,34,64,.045); }
+        .ebook-chapter-number { display: block; margin-bottom: 15px; color: #10a974; font: 700 1.5rem var(--font-heading); }
+        .ebook-chapter h4 { margin-bottom: 7px; color: #18243b; font: 700 .95rem var(--font-heading); }
+        .ebook-chapter p { color: #758096; font-size: .78rem; line-height: 1.6; }
+        .ebook-cta { display: flex; justify-content: space-between; align-items: center; gap: 22px; margin-top: 34px; padding: 26px 30px; border-radius: 16px; background: linear-gradient(120deg,#101d37,#19375b); color: #fff; }
+        .ebook-cta h3 { margin-bottom: 4px; font: 700 1.2rem var(--font-heading); }
+        .ebook-cta p { color: rgba(255,255,255,.68); font-size: .82rem; }
+        .ebook-author { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: 34px; max-width: 850px; margin: 62px auto 0; padding: 34px; border-radius: 20px; background: #f2f7fc; }
+        .ebook-author-mark { width: 118px; height: 118px; display: grid; place-items: center; justify-self: center; border: 1px solid #d7e7e5; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#d8fff0,#bed9e7 68%,#adc1db); color: #0c8b61; font: 800 2rem var(--font-heading); }
+        .ebook-author-copy .ebook-kicker { margin-bottom: 8px; color: #0c9a68; }
+        .ebook-author-copy h3 { margin-bottom: 9px; color: #17223a; font: 700 1.4rem var(--font-heading); }
+        .ebook-author-copy p { color: #65728a; font-size: .87rem; }
+        @media (max-width: 760px) { #ebook { padding-top: 70px; } .ebook-hero { min-height: auto; grid-template-columns: 1fr; gap: 8px; padding: 52px 24px 30px; } .ebook-hero h2 { font-size: clamp(2.7rem,12vw,4rem); } .ebook-cover-stage { min-height: 310px; } .ebook-cover { width: 205px; } .ebook-content { padding: 50px 22px 60px; } .ebook-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; } .ebook-chapter { padding: 17px 15px; } .ebook-cta { align-items: flex-start; flex-direction: column; padding: 23px; } .ebook-author { grid-template-columns: 1fr; gap: 18px; margin-top: 44px; padding: 25px; text-align: center; } }
         #experience { background: linear-gradient(145deg, #edf2ff 0%, #f5f5fb 48%, #eaf7f1 100%); padding: 100px 0 120px; }
         .experience-header { margin-bottom: 56px !important; }
         .experience-header .section-title { font-size: clamp(2.5rem, 4.4vw, 3.5rem); letter-spacing: -0.045em; margin-bottom: 14px; }
@@ -1439,6 +1482,7 @@
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#portfolio">Work</a>
+                <a href="#ebook">Ebook</a>
                 <a href="#experience">Experience</a>
                 <a href="#faq">FAQ</a>
                 <a href="#contact">Contact</a>
@@ -1453,6 +1497,7 @@
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#portfolio">Work</a>
+            <a href="#ebook">Ebook</a>
             <a href="#experience">Experience</a>
             <a href="#faq">FAQ</a>
             <a href="#contact">Contact</a>
@@ -1839,6 +1884,54 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EBOOK ===== -->
+    <section id="ebook" aria-labelledby="ebook-title">
+        <div class="ebook-hero">
+            <div class="ebook-hero-copy">
+                <p class="ebook-kicker"><i class="fas fa-book-open" aria-hidden="true"></i> The beginner’s coding guide</p>
+                <h2 id="ebook-title">Coding <span>from Zero</span></h2>
+                <p class="ebook-subtitle">The Complete Beginner’s Guide to Programming and Web Development. Learn the foundations, practice with clear examples, and build your first web projects.</p>
+                <ul class="ebook-highlights">
+                    <li><i class="fas fa-circle-check" aria-hidden="true"></i> Start learning with no coding experience</li>
+                    <li><i class="fas fa-circle-check" aria-hidden="true"></i> Practice HTML, CSS, JavaScript, Git, and GitHub</li>
+                    <li><i class="fas fa-circle-check" aria-hidden="true"></i> Follow four guided beginner projects</li>
+                </ul>
+                <div class="ebook-purchase">
+                    <div class="ebook-price">Price coming soon<small>Digital PDF edition</small></div>
+                    <a class="ebook-buy-button" href="#ebook" aria-disabled="true" onclick="return false"><i class="fas fa-lock" aria-hidden="true"></i> Get the ebook soon</a>
+                </div>
+            </div>
+            <div class="ebook-cover-stage" aria-label="Preview of the Coding from Zero ebook cover">
+                <div class="ebook-cover-glow" aria-hidden="true"></div>
+                <div class="ebook-cover" role="img" aria-label="Coding from Zero, the complete beginner’s guide to programming and web development">
+                    <span class="ebook-cover-top">A practical guide</span>
+                    <span class="ebook-cover-title">CODING<span>FROM ZERO</span></span>
+                    <span class="ebook-cover-bottom">PROGRAMMING · WEB DEVELOPMENT</span>
+                </div>
+            </div>
+        </div>
+        <div class="ebook-content">
+            <div class="ebook-content-heading">
+                <h3>Build your skills, one step at a time</h3>
+                <p>A clear path from your first line of code to your first working web projects.</p>
+            </div>
+            <div class="ebook-chapters">
+                <article class="ebook-chapter"><span class="ebook-chapter-number">01</span><h4>Understand the basics</h4><p>Learn how computers, the Internet, programming, and developer tools fit together.</p></article>
+                <article class="ebook-chapter"><span class="ebook-chapter-number">02</span><h4>Think like a programmer</h4><p>Practice logic, algorithms, variables, conditions, loops, functions, and data.</p></article>
+                <article class="ebook-chapter"><span class="ebook-chapter-number">03</span><h4>Create for the web</h4><p>Build page structure with HTML, style it with CSS, and add interactions with JavaScript.</p></article>
+                <article class="ebook-chapter"><span class="ebook-chapter-number">04</span><h4>Build real projects</h4><p>Apply what you learn with a profile page, landing page, calculator, and to-do app.</p></article>
+            </div>
+            <div class="ebook-cta">
+                <div><h3>Your first step into coding starts here.</h3><p>Book details, price, and purchase options will appear here when available.</p></div>
+                <a class="ebook-buy-button" href="#ebook" aria-disabled="true" onclick="return false">Purchase link coming soon</a>
+            </div>
+            <div class="ebook-author">
+                <div class="ebook-author-mark" aria-hidden="true">NA</div>
+                <div class="ebook-author-copy"><p class="ebook-kicker">About the author</p><h3>Nicolas Abraham Nicolson</h3><p>Software engineer and full-stack developer sharing a practical path into programming and web development for people starting from zero.</p></div>
             </div>
         </div>
     </section>
