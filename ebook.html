@@ -29,6 +29,7 @@
         .book-nav a::after { content: ''; position: absolute; right: 0; bottom: -7px; left: 0; height: 2px; background: #14b77a; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
         .book-nav a:hover { color: #0b9b68; }
         .book-nav a:hover::after { transform: scaleX(1); }
+        .mobile-menu-toggle { display: none; }
         .cart-link { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(10,25,41,.12); border-radius: 14px; background: #fff; color: #0a1929; font-size: 1rem; box-shadow: 0 3px 10px rgba(10,25,41,.05); transition: color .2s ease, transform .2s ease, box-shadow .2s ease; }
         .cart-link:hover { transform: translateY(-2px); color: #0b9b68; box-shadow: 0 7px 18px rgba(10,25,41,.12); }
         .nav-tools { display: flex; align-items: center; gap: 10px; }
@@ -187,17 +188,20 @@
         @media (max-width:760px) {
             .announcement { height: 24px; }
             .announcement-track { font-size: .62rem; line-height: 24px; }
-            .topbar { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; min-height: 0; padding: 6px 13px 5px; border-bottom-color: rgba(24,43,67,.08); background: rgba(250,252,255,.88); box-shadow: 0 9px 25px rgba(13,35,60,.08); backdrop-filter: blur(22px) saturate(150%); }
+            .topbar { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; min-height: 0; padding: 6px 13px; border-bottom-color: rgba(24,43,67,.08); background: rgba(250,252,255,.88); box-shadow: 0 9px 25px rgba(13,35,60,.08); backdrop-filter: blur(22px) saturate(150%); }
             .brand { min-width: 0; }
+            .brand { grid-column: 1; grid-row: 1; }
             .brand img { height: 38px; }
-            .nav-tools { margin-left: auto; gap: 7px; }
+            .nav-tools { grid-column: 2; grid-row: 1; justify-self: end; margin-left: 0; gap: 6px; }
             .language-control { min-height: 32px; padding: 0 8px; border-color: rgba(16,33,63,.1); border-radius: 10px; background: rgba(255,255,255,.82); box-shadow: 0 2px 7px rgba(15,35,60,.04); }
             .language-control i { font-size: .7rem; }
             .language-control select { font-size: .59rem; }
             .cart-link { width: 33px; height: 33px; border-color: rgba(8,128,84,.2); border-radius: 10px; background: linear-gradient(145deg,#effff7,#fff); color: #08764e; box-shadow: 0 3px 9px rgba(9,87,61,.08); font-size: .85rem; }
-            .book-nav { grid-column: 1 / -1; order: 3; justify-content: flex-start; gap: 3px; min-width: 0; margin: 0; padding: 3px; overflow-x: auto; border: 1px solid rgba(17,42,70,.07); border-radius: 13px; background: linear-gradient(120deg,rgba(239,244,249,.94),rgba(247,250,253,.82)); box-shadow: inset 0 1px 2px rgba(18,38,62,.03); overscroll-behavior-inline: contain; scrollbar-width: none; }
-            .book-nav::-webkit-scrollbar { display: none; }
-            .book-nav a { flex: 0 0 auto; padding: 6px 9px; border: 1px solid transparent; border-radius: 9px; color: #66758a; background: transparent; font-size: .61rem; transition: color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
+            .mobile-menu-toggle { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 33px; height: 33px; padding: 0; border: 1px solid rgba(16,33,63,.1); border-radius: 10px; color: #10213f; background: linear-gradient(145deg,#fff,#f1f5f9); box-shadow: 0 3px 9px rgba(15,35,60,.07); font-size: .9rem; cursor: pointer; }
+            .mobile-menu-toggle[aria-expanded="true"] { border-color: rgba(8,128,84,.22); color: #08764e; background: #effff7; }
+            .book-nav { position: absolute; top: calc(100% + 7px); right: 12px; z-index: 22; display: none; grid-template-columns: 1fr; gap: 3px; width: min(238px,calc(100vw - 24px)); min-width: 0; margin: 0; padding: 7px; border: 1px solid rgba(17,42,70,.1); border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: 0 16px 38px rgba(13,35,60,.18); backdrop-filter: blur(20px); }
+            .topbar.menu-open .book-nav { display: grid; }
+            .book-nav a { display: flex; align-items: center; min-height: 37px; padding: 7px 10px; border: 1px solid transparent; border-radius: 10px; color: #66758a; background: transparent; font-size: .68rem; transition: color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
             .book-nav a[aria-current="location"] { border-color: rgba(255,255,255,.9); color: #10213f; background: #fff; box-shadow: 0 2px 8px rgba(16,37,64,.1); }
             .book-nav a[href="#packages-title"] { color: #08764e; font-weight: 800; }
             .book-nav a[href="#packages-title"][aria-current="location"] { color: #fff; border-color: #102b47; background: linear-gradient(120deg,#10233f,#17415a); box-shadow: 0 3px 10px rgba(13,38,61,.17); }
@@ -307,8 +311,9 @@
     <div class="announcement" aria-hidden="true"><div class="announcement-track"><div class="announcement-group"><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span></div><div class="announcement-group"><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span></div></div></div>
     <header class="topbar">
         <a class="brand" href="/" aria-label="NicoLabs portfolio home"><img src="logo.png" alt="NicoLabs"></a>
-        <nav class="book-nav" aria-label="Ebook navigation"><a href="#ebook-title" aria-current="location">Overview</a><a href="#what-you-learn">What you’ll learn</a><a href="#path-title">Curriculum</a><a href="#projects-title">Projects</a><a href="#packages-title">Pricing</a><a href="#author-name">Author</a></nav>
+        <nav class="book-nav" id="ebook-navigation" aria-label="Ebook navigation"><a href="#ebook-title" aria-current="location">Overview</a><a href="#what-you-learn">What you’ll learn</a><a href="#path-title">Curriculum</a><a href="#projects-title">Projects</a><a href="#packages-title">Pricing</a><a href="#author-name">Author</a></nav>
         <div class="nav-tools"><label class="language-control"><i class="fas fa-globe" aria-hidden="true"></i><select aria-label="Choose language" id="ebookLanguage"><option value="en">EN</option><option value="fr">FR</option><option value="ht">HT</option></select></label><a class="cart-link" href="#packages-title" aria-label="View ebook packages"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></div>
+        <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="ebook-navigation" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
     </header>
     <main>
         <section class="hero" aria-labelledby="ebook-title">
@@ -356,6 +361,23 @@
                 document.documentElement.lang = selector.value;
                 try { localStorage.setItem('nicolabs-language', selector.value); } catch (error) { /* Keep the selected language for this page view. */ }
             });
+            const topbar = document.querySelector('.topbar');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const nav = document.getElementById('ebook-navigation');
+            function closeMenu() {
+                topbar.classList.remove('menu-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Open navigation menu');
+            }
+            menuToggle.addEventListener('click', function () {
+                const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                topbar.classList.toggle('menu-open', !expanded);
+                menuToggle.setAttribute('aria-expanded', String(!expanded));
+                menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+            });
+            nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMenu); });
+            document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
+            document.addEventListener('click', function (event) { if (!topbar.contains(event.target)) closeMenu(); });
             const dialog = document.getElementById('checkout-dialog');
             const form = document.getElementById('checkout-form');
             const message = document.getElementById('checkout-message');
