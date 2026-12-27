@@ -183,7 +183,108 @@
         .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 17px; border-top: 1px solid rgba(224,237,250,.13); color: rgba(224,237,250,.56); font-size: .68rem; }
         .footer-bottom a { color: #79e9b8; }
         @media (max-width:900px) { .topbar { grid-template-columns: 1fr auto; gap: 4px 16px; min-height: 72px; padding: 4px 20px 8px; } .brand img { height: 54px; } .book-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 22px; overflow-x: auto; padding: 6px 0 8px; scrollbar-width: none; } .book-nav::-webkit-scrollbar { display: none; } .nav-tools { grid-column: 2; grid-row: 1; } }
-        @media (max-width:760px) { .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .footer-brand { grid-column: 1 / -1; } .footer-bottom { align-items: flex-start; flex-direction: column; } .hero { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 38px 23px 16px; background: radial-gradient(ellipse at 50% 70%,rgba(48,220,145,.15),transparent 38%),linear-gradient(160deg,#10233f,#172e50 70%,#102441); } .hero::after { width: 260px; height: 260px; right: -8%; top: 44%; } .hero-copy { padding-bottom: 0; } h1 { font-size: clamp(2.7rem,12vw,4rem); } .cover-stage { position: relative; top: auto; right: auto; width: calc(100% + 46px); height: auto; min-height: 0; margin: 0 -23px -20px; padding: 0; place-items: center; } .product-mockup { width: 100%; max-width: 560px; } .content { padding: 36px 20px 58px; } .partner-row { gap: 18px; padding-bottom: 34px; font-size: .7rem; } .chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .chapter { padding: 11px 5px; } .chapter-number { font-size: 2.5rem; } .chapter p { font-size: .61rem; } .learning-path { margin-top: 58px; padding: 52px 22px; } .path-heading { margin-bottom: 28px; } .path-heading p { font-size: .86rem; } .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .path-item { min-height: 125px; padding: 17px; } .path-item h3 { font-size: .87rem; } .projects { margin-top: 54px; padding: 46px 22px 50px; } .project-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } .project-item { min-height: 135px; padding: 14px; } .included { grid-template-columns: 1fr; gap: 20px; padding: 24px; } .included-list { gap: 10px; font-size: .71rem; } .packages { margin-top: 58px; padding-top: 38px; } .package-grid { grid-template-columns: 1fr; gap: 22px; } .package-card { padding: 24px; } .purchase-card { align-items: flex-start; flex-direction: column; padding: 23px; } .purchase-card-actions { width: 100%; flex-direction: column; } .purchase-card-actions .buy { width: 100%; } .cta { align-items: flex-start; flex-direction: column; padding: 22px; } .author { grid-template-columns: 1fr; gap: 17px; margin-top: 42px; padding: 24px; text-align: center; } .checkout-form { padding: 19px; } .checkout-head { padding: 21px 19px 17px; } .checkout-methods { grid-template-columns: 1fr; } }
+        @media (max-width:760px) {
+            .announcement { height: 24px; }
+            .announcement-track { font-size: .62rem; line-height: 24px; }
+            .topbar { display: flex; flex-wrap: wrap; gap: 0 12px; min-height: 0; padding: 8px 16px 5px; }
+            .brand img { height: 43px; }
+            .nav-tools { margin-left: auto; gap: 7px; }
+            .language-control { min-height: 38px; padding: 0 9px; border-radius: 12px; }
+            .cart-link { width: 38px; height: 38px; border-radius: 12px; }
+            .book-nav { order: 3; flex: 0 0 100%; gap: 7px; margin: 0; padding: 5px 0 7px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
+            .book-nav::-webkit-scrollbar { display: none; }
+            .book-nav a { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(16,33,63,.09); border-radius: 999px; background: #f5f8fb; font-size: .68rem; }
+            .book-nav a::after { display: none; }
+            .hero { min-height: 0; grid-template-columns: minmax(0,1fr); gap: 0; padding: 33px 20px 12px; background: radial-gradient(ellipse at 50% 68%,rgba(48,220,145,.15),transparent 38%),linear-gradient(160deg,#10233f,#172e50 70%,#102441); }
+            .hero::after { width: 235px; height: 235px; right: -105px; top: 42%; }
+            .hero-copy { position: relative; z-index: 1; padding-bottom: 0; }
+            .kicker { font-size: .62rem; letter-spacing: .1em; }
+            h1 { max-width: 10ch; margin: 12px 0 10px; font-size: clamp(2.7rem,12vw,3.7rem); line-height: .98; }
+            .subtitle { max-width: 34ch; font-size: .94rem; line-height: 1.5; }
+            .rating { margin: 16px 0 12px; font-size: .72rem; }
+            .highlights { gap: 8px; margin: 13px 0 20px; font-size: .78rem; }
+            .purchase { gap: 13px; }
+            .purchase .buy { min-height: 44px; padding: 0 15px; font-size: .72rem; }
+            .cover-stage { position: relative; top: auto; right: auto; width: calc(100% + 32px); height: auto; min-height: 0; margin: -1px -16px -16px; padding: 0; place-items: center; }
+            .product-mockup { width: 100%; max-width: 500px; filter: drop-shadow(0 18px 20px rgba(0,0,0,.25)); }
+            .content { padding: 28px 16px 48px; }
+            .partner-row { justify-content: flex-start; flex-wrap: wrap; gap: 9px; padding: 0 0 30px; }
+            .partner-row span { padding: 7px 10px; border: 1px solid #e8edf2; border-radius: 999px; background: #fff; font-size: .7rem; }
+            .partner-row span:nth-child(2) { font-size: .78rem; }
+            .content-heading { margin-bottom: 22px; }
+            .content-heading h2,.path-heading h2,.packages-heading h2 { font-size: clamp(1.55rem,7vw,2.1rem); line-height: 1.08; }
+            .chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+            .chapter { padding: 14px 10px; border-radius: 14px; }
+            .chapter:last-child { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+            .chapter-number { font-size: 2.5rem; }
+            .chapter h3 { font-size: .72rem; }
+            .chapter p { font-size: .66rem; line-height: 1.45; }
+            .learning-path { margin-top: 42px; padding: 36px 16px; border-radius: 22px; }
+            .path-heading { margin-bottom: 21px; }
+            .path-heading p { font-size: .8rem; }
+            .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+            .path-item { min-height: 117px; padding: 14px 12px; border-radius: 14px; }
+            .path-item span { font-size: .55rem; }
+            .path-item h3 { font-size: .77rem; line-height: 1.28; }
+            .projects { margin-top: 40px; padding: 34px 16px 38px; border-radius: 22px; }
+            .project-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+            .project-item { min-height: 142px; padding: 13px 11px; border-radius: 14px; }
+            .project-item i { margin-bottom: 10px; font-size: 1.05rem; }
+            .project-item h3 { font-size: .78rem; line-height: 1.25; }
+            .project-item p { font-size: .65rem; line-height: 1.4; }
+            .included { grid-template-columns: 1fr; gap: 14px; padding: 21px 17px; border-radius: 18px; }
+            .included h2 { font-size: 1.25rem; }
+            .included p { font-size: .78rem; }
+            .included-list { grid-template-columns: 1fr 1fr; gap: 10px 8px; font-size: .67rem; }
+            .packages { margin-top: 42px; padding-top: 30px; }
+            .packages-heading { margin-bottom: 19px; }
+            .packages-heading p { font-size: .8rem; }
+            .package-grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
+            .package-card { padding: 21px 18px; border-radius: 19px; }
+            .package-card.featured { transform: none; }
+            .package-name { font-size: 1.1rem; }
+            .package-description { min-height: 0; font-size: .76rem; }
+            .package-price { font-size: 2rem; }
+            .package-features { gap: 10px; font-size: .75rem; }
+            .package-button { min-height: 47px; }
+            .purchase-card { align-items: stretch; flex-direction: column; gap: 17px; margin-top: 17px; padding: 20px 17px; border-radius: 17px; }
+            .purchase-card-copy h3 { font-size: 1.05rem; }
+            .purchase-card-copy p { font-size: .73rem; }
+            .purchase-card-actions { width: 100%; flex-direction: column; gap: 8px; }
+            .purchase-card-actions .buy { width: 100%; }
+            .author { grid-template-columns: 1fr; gap: 13px; margin-top: 35px; padding: 21px; border-radius: 18px; text-align: center; }
+            .author-photo { width: 116px; height: 116px; }
+            .author h2 { font-size: 1.2rem; }
+            .author p:last-child { font-size: .77rem; }
+            .site-footer { margin-top: 12px; padding: 36px 20px 18px; }
+            .footer-main { grid-template-columns: 1fr 1fr; gap: 22px 15px; padding-bottom: 25px; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-brand img { height: 48px; }
+            .footer-brand p { font-size: .74rem; }
+            .footer-heading { font-size: .58rem; }
+            .footer-links { gap: 8px; }
+            .footer-links a { font-size: .7rem; }
+            .footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; font-size: .63rem; }
+            .checkout-dialog { width: 100%; max-width: none; max-height: min(92dvh,780px); margin: auto 0 0; border-radius: 23px 23px 0 0; }
+            .checkout-head { padding: 20px 19px 17px; }
+            .checkout-form { gap: 13px; padding: 18px 19px calc(22px + env(safe-area-inset-bottom)); }
+            .checkout-form input,.checkout-form select { min-height: 48px; font-size: 16px; }
+            .checkout-submit { min-height: 49px; }
+            .checkout-note { line-height: 1.45; }
+        }
+        @media (max-width:390px) {
+            .topbar { padding-right: 13px; padding-left: 13px; }
+            .book-nav { gap: 5px; }
+            .book-nav a { padding: 7px 8px; font-size: .64rem; }
+            .hero { padding-right: 17px; padding-left: 17px; }
+            .content { padding-right: 13px; padding-left: 13px; }
+            .path-grid { grid-template-columns: 1fr 1fr; }
+            .path-item { min-height: 110px; padding: 12px 10px; }
+            .project-item { min-height: 150px; padding: 12px 9px; }
+            .included-list { grid-template-columns: 1fr; }
+            .package-card { padding-right: 16px; padding-left: 16px; }
+            .checkout-head h2 { font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
