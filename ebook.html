@@ -54,14 +54,14 @@
         .chapter-number { display: inline-block; margin-bottom: 5px; color: #13bd7a; font: 700 3.2rem/.95 'Space Grotesk',sans-serif; text-shadow: 2px 2px 0 #10213f; }
         h3 { margin: 4px 0 7px; color: #18243b; font: 700 .74rem 'Space Grotesk',sans-serif; text-transform: uppercase; }
         .chapter p { max-width: 220px; margin: auto; color: #758096; font-size: .68rem; }
-        .learning-path { margin-top: 58px; padding: 38px 30px 32px; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: linear-gradient(145deg,#0d1c35,#142c4c); box-shadow: 0 18px 42px rgba(12,28,52,.13); }
-        .path-heading { margin-bottom: 24px; text-align: center; }
-        .path-heading h2 { color: #fff; }
-        .path-heading p { margin: 0; color: rgba(235,242,252,.68); font-size: .88rem; }
-        .path-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
-        .path-item { min-height: 120px; padding: 18px; border: 1px solid rgba(208,225,248,.14); border-radius: 13px; background: rgba(255,255,255,.055); }
-        .path-item span { display: block; margin-bottom: 9px; color: #16a875; font: 700 .65rem 'JetBrains Mono',monospace; letter-spacing: .07em; }
-        .path-item h3 { margin: 0; color: #f2f6fc; font-size: .83rem; text-transform: none; }
+        .learning-path { width: 100vw; margin: 76px calc(50% - 50vw) 0; padding: 72px max(32px,calc((100vw - 1120px)/2)) 68px; border: 0; border-radius: 0; background: linear-gradient(145deg,#0a1830,#102849 58%,#0b1c37); box-shadow: 0 18px 42px rgba(12,28,52,.13); }
+        .path-heading { margin-bottom: 38px; text-align: center; }
+        .path-heading h2 { color: #fff; font-size: clamp(2rem,4vw,3rem); }
+        .path-heading p { margin: 0; color: rgba(235,242,252,.72); font-size: 1rem; }
+        .path-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+        .path-item { min-height: 150px; padding: 24px; border: 1px solid rgba(208,225,248,.17); border-radius: 16px; background: rgba(255,255,255,.06); }
+        .path-item span { display: block; margin-bottom: 14px; color: #3de09a; font: 700 .74rem 'JetBrains Mono',monospace; letter-spacing: .08em; }
+        .path-item h3 { margin: 0; color: #f2f6fc; font-size: 1rem; line-height: 1.45; text-transform: none; }
         .projects { margin-top: 55px; padding: 40px 0 4px; border-top: 1px solid #e9edf2; }
         .project-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-top: 22px; }
         .project-item { padding: 18px; border-radius: 13px; background: #f3f7fb; }
@@ -82,7 +82,7 @@
         .author h2 { font-size: 1.4rem; }
         .author p:last-child { margin-bottom: 0; color: #65728a; font-size: .87rem; }
         footer { padding: 20px; border-top: 1px solid #e9edf3; color: #778198; text-align: center; font-size: .75rem; }
-        @media (max-width:760px) { .topbar { min-height: 58px; } .hero { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 38px 23px 16px; } .hero-copy { padding-bottom: 0; } h1 { font-size: clamp(2.7rem,12vw,4rem); } .cover-stage { min-height: 270px; margin: 0 0 -78px; } .cover { width: 190px; } .content { padding: 36px 20px 58px; } .partner-row { gap: 18px; padding-bottom: 34px; font-size: .7rem; } .chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .chapter { padding: 11px 5px; } .chapter-number { font-size: 2.5rem; } .chapter p { font-size: .61rem; } .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } .path-item { min-height: 105px; padding: 14px; } .project-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } .project-item { padding: 14px; } .included { grid-template-columns: 1fr; gap: 20px; padding: 24px; } .included-list { gap: 10px; font-size: .71rem; } .cta { align-items: flex-start; flex-direction: column; padding: 22px; } .author { grid-template-columns: 1fr; gap: 17px; margin-top: 42px; padding: 24px; text-align: center; } }
+        @media (max-width:760px) { .topbar { min-height: 58px; } .hero { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 38px 23px 16px; } .hero-copy { padding-bottom: 0; } h1 { font-size: clamp(2.7rem,12vw,4rem); } .cover-stage { min-height: 270px; margin: 0 0 -78px; } .cover { width: 190px; } .content { padding: 36px 20px 58px; } .partner-row { gap: 18px; padding-bottom: 34px; font-size: .7rem; } .chapters { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .chapter { padding: 11px 5px; } .chapter-number { font-size: 2.5rem; } .chapter p { font-size: .61rem; } .learning-path { margin-top: 58px; padding: 52px 22px; } .path-heading { margin-bottom: 28px; } .path-heading p { font-size: .86rem; } .path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .path-item { min-height: 125px; padding: 17px; } .path-item h3 { font-size: .87rem; } .project-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } .project-item { padding: 14px; } .included { grid-template-columns: 1fr; gap: 20px; padding: 24px; } .included-list { gap: 10px; font-size: .71rem; } .cta { align-items: flex-start; flex-direction: column; padding: 22px; } .author { grid-template-columns: 1fr; gap: 17px; margin-top: 42px; padding: 24px; text-align: center; } }
     </style>
 </head>
 <body>
