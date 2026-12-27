@@ -187,14 +187,20 @@
         @media (max-width:760px) {
             .announcement { height: 24px; }
             .announcement-track { font-size: .62rem; line-height: 24px; }
-            .topbar { display: flex; flex-wrap: wrap; gap: 0 12px; min-height: 0; padding: 8px 16px 5px; }
+            .topbar { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; min-height: 0; padding: 8px 14px 7px; border-bottom-color: rgba(24,43,67,.08); background: rgba(250,252,255,.88); box-shadow: 0 9px 25px rgba(13,35,60,.08); backdrop-filter: blur(22px) saturate(150%); }
+            .brand { min-width: 0; }
             .brand img { height: 43px; }
             .nav-tools { margin-left: auto; gap: 7px; }
-            .language-control { min-height: 38px; padding: 0 9px; border-radius: 12px; }
-            .cart-link { width: 38px; height: 38px; border-radius: 12px; }
-            .book-nav { order: 3; flex: 0 0 100%; gap: 7px; margin: 0; padding: 5px 0 7px; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
+            .language-control { min-height: 36px; padding: 0 9px; border-color: rgba(16,33,63,.1); border-radius: 12px; background: rgba(255,255,255,.82); box-shadow: 0 2px 7px rgba(15,35,60,.04); }
+            .language-control i { font-size: .78rem; }
+            .language-control select { font-size: .64rem; }
+            .cart-link { width: 37px; height: 37px; border-color: rgba(8,128,84,.2); border-radius: 12px; background: linear-gradient(145deg,#effff7,#fff); color: #08764e; box-shadow: 0 3px 9px rgba(9,87,61,.08); }
+            .book-nav { grid-column: 1 / -1; order: 3; justify-content: flex-start; gap: 4px; min-width: 0; margin: 0; padding: 4px; overflow-x: auto; border: 1px solid rgba(17,42,70,.07); border-radius: 15px; background: linear-gradient(120deg,rgba(239,244,249,.94),rgba(247,250,253,.82)); box-shadow: inset 0 1px 2px rgba(18,38,62,.03); overscroll-behavior-inline: contain; scrollbar-width: none; }
             .book-nav::-webkit-scrollbar { display: none; }
-            .book-nav a { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(16,33,63,.09); border-radius: 999px; background: #f5f8fb; font-size: .68rem; }
+            .book-nav a { flex: 0 0 auto; padding: 7px 11px; border: 1px solid transparent; border-radius: 11px; color: #66758a; background: transparent; font-size: .67rem; transition: color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
+            .book-nav a[aria-current="location"] { border-color: rgba(255,255,255,.9); color: #10213f; background: #fff; box-shadow: 0 2px 8px rgba(16,37,64,.1); }
+            .book-nav a[href="#packages-title"] { color: #08764e; font-weight: 800; }
+            .book-nav a[href="#packages-title"][aria-current="location"] { color: #fff; border-color: #102b47; background: linear-gradient(120deg,#10233f,#17415a); box-shadow: 0 3px 10px rgba(13,38,61,.17); }
             .book-nav a::after { display: none; }
             .hero { min-height: 0; grid-template-columns: minmax(0,1fr); gap: 0; padding: 33px 20px 12px; background: radial-gradient(ellipse at 50% 68%,rgba(48,220,145,.15),transparent 38%),linear-gradient(160deg,#10233f,#172e50 70%,#102441); }
             .hero::after { width: 235px; height: 235px; right: -105px; top: 42%; }
@@ -301,7 +307,7 @@
     <div class="announcement" aria-hidden="true"><div class="announcement-track"><div class="announcement-group"><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span></div><div class="announcement-group"><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span><span>GET THE EBOOK ↗</span></div></div></div>
     <header class="topbar">
         <a class="brand" href="/" aria-label="NicoLabs portfolio home"><img src="logo.png" alt="NicoLabs"></a>
-        <nav class="book-nav" aria-label="Ebook navigation"><a href="#ebook-title">Overview</a><a href="#what-you-learn">What you’ll learn</a><a href="#path-title">Curriculum</a><a href="#projects-title">Projects</a><a href="#packages-title">Pricing</a><a href="#author-name">Author</a></nav>
+        <nav class="book-nav" aria-label="Ebook navigation"><a href="#ebook-title" aria-current="location">Overview</a><a href="#what-you-learn">What you’ll learn</a><a href="#path-title">Curriculum</a><a href="#projects-title">Projects</a><a href="#packages-title">Pricing</a><a href="#author-name">Author</a></nav>
         <div class="nav-tools"><label class="language-control"><i class="fas fa-globe" aria-hidden="true"></i><select aria-label="Choose language" id="ebookLanguage"><option value="en">EN</option><option value="fr">FR</option><option value="ht">HT</option></select></label><a class="cart-link" href="#packages-title" aria-label="View ebook packages"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></div>
     </header>
     <main>
@@ -380,6 +386,20 @@
                 }, { threshold: 0.08 });
                 visibilityObserver.observe(document.querySelector('.hero'));
                 visibilityObserver.observe(document.querySelector('.packages'));
+            }
+            if ('IntersectionObserver' in window) {
+                const navLinks = Array.from(document.querySelectorAll('.book-nav a[href^="#"]'));
+                const navTargets = navLinks.map(function (link) { return document.querySelector(link.getAttribute('href')); }).filter(Boolean);
+                const sectionObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        navLinks.forEach(function (link) {
+                            if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+                            else link.removeAttribute('aria-current');
+                        });
+                    });
+                }, { rootMargin: '-112px 0px -62% 0px', threshold: 0 });
+                navTargets.forEach(function (target) { sectionObserver.observe(target); });
             }
             form.addEventListener('submit', async function (event) {
                 event.preventDefault();
