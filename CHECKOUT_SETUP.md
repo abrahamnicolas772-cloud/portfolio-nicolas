@@ -14,14 +14,8 @@ Set these in the Vercel project settings for Production and Preview. Do not plac
 | `EMAIL_FROM` | Verified sender, for example `NicoLabs <ebook@nicolabs.space>` |
 | `EBOOK_PDF_URL` | Download URL for the finished Kreyòl PDF |
 | `COMPLETE_BUNDLE_URL` | Download URL for the finished complete ZIP bundle |
-| `DASHBOARD_USER` | Private username for `ebook-sales.html` |
-| `DASHBOARD_PASSWORD` | Long, unique private password for the sales dashboard |
 
 Checkout returns an unavailable message until all required payment and delivery variables exist. The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before it sends an email.
-
-## Private sales dashboard
-
-Open `https://nicolabs.space/ebook-sales.html` and sign in with `DASHBOARD_USER` and `DASHBOARD_PASSWORD`. The Vercel API at `https://api.nicolabs.space/api/admin-dashboard` checks those credentials and reads completed payments from Tranzak. It only returns orders whose references begin with `CFZ-` and whose package metadata matches this ebook. The page does not save the credentials in browser storage.
 
 ## Tranzak dashboard
 
