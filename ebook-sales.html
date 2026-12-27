@@ -56,6 +56,17 @@
         .stat-label { margin:0 0 15px; color:var(--muted); font-size:.71rem; }
         .stat-value { margin:0; font:700 clamp(1.45rem,3vw,2rem)/1 'Space Grotesk',sans-serif; letter-spacing:-.05em; }
         .stat-meta { margin:9px 0 0; color:#72879d; font-size:.67rem; }
+        .connections-section { margin:0 0 22px; }
+        .connections-title { margin:0 0 12px; color:#dce8f2; font:600 .92rem 'Space Grotesk',sans-serif; }
+        .connection-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+        .connection-card { min-height:118px; padding:15px; border:1px solid rgba(188,208,228,.13); border-radius:14px; background:#0c1a2a; }
+        .connection-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:11px; }
+        .connection-name { color:#eef5fb; font:600 .78rem 'Space Grotesk',sans-serif; }
+        .connection-state { display:inline-flex; align-items:center; gap:5px; color:#91a2b3; font-size:.61rem; }
+        .connection-state::before { content:""; width:6px; height:6px; border-radius:50%; background:#8192a3; }
+        .connection-state.ready { color:#7fe5b5; }
+        .connection-state.ready::before { background:#71dfa9; }
+        .connection-details { margin:0; color:#8093a7; font-size:.66rem; line-height:1.5; }
         .panel { overflow:hidden; border:1px solid rgba(188,208,228,.13); border-radius:17px; background:#0c1a2a; box-shadow:0 16px 42px rgba(0,0,0,.13); }
         .panel-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:17px 19px; border-bottom:1px solid rgba(202,224,245,.08); }
         .panel-head h2 { margin:0; font:600 .95rem 'Space Grotesk',sans-serif; }
@@ -69,7 +80,8 @@
         .pill { display:inline-flex; align-items:center; padding:4px 8px; border:1px solid rgba(102,232,176,.17); border-radius:99px; color:#87edbd; background:rgba(40,155,111,.12); font-size:.65rem; }
         .empty { padding:38px 18px; color:var(--muted); text-align:center; }
         .foot { margin:16px 0 0; color:#6f8297; font-size:.68rem; }
-        @media(max-width:760px) { .shell { width:min(100% - 28px,600px); padding:0 0 40px; } .top { top:16px; } #login-view { min-height:100svh; padding:88px 0; } #login-view > h1 { font-size:clamp(2.1rem,10vw,2.8rem); } #login-view > .intro { max-width:40ch; font-size:.83rem; } .login-card { padding:22px; border-radius:15px; } .dashboard.is-visible { padding-top:88px; } .dashboard.is-visible::before { inset:68px -6vw 0; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .stat { min-height:116px; padding:14px; border-radius:14px; } .stat::before { right:14px; left:14px; } .stat-label { margin-bottom:13px; font-size:.66rem; } .dash-heading { align-items:flex-start; flex-direction:column; } .panel-head { padding:15px; } th,td { padding:12px; } }
+        @media(max-width:900px) { .connection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        @media(max-width:760px) { .shell { width:min(100% - 28px,600px); padding:0 0 40px; } .top { top:16px; } #login-view { min-height:100svh; padding:88px 0; } #login-view > h1 { font-size:clamp(2.1rem,10vw,2.8rem); } #login-view > .intro { max-width:40ch; font-size:.83rem; } .login-card { padding:22px; border-radius:15px; } .dashboard.is-visible { padding-top:88px; } .dashboard.is-visible::before { inset:68px -6vw 0; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .stat { min-height:116px; padding:14px; border-radius:14px; } .stat::before { right:14px; left:14px; } .stat-label { margin-bottom:13px; font-size:.66rem; } .dash-heading { align-items:flex-start; flex-direction:column; } .connections-section { margin-bottom:18px; } .connection-grid { gap:8px; } .connection-card { min-height:110px; padding:12px; } .connection-head { align-items:flex-start; flex-direction:column; gap:4px; } .panel-head { padding:15px; } th,td { padding:12px; } }
         @media(max-width:390px) { .cards { grid-template-columns:1fr 1fr; } .stat-value { font-size:1.45rem; } }
     </style>
 </head>
@@ -84,6 +96,7 @@
             <div class="dash-heading"><div><p class="eyebrow">Coding from Zero · Tranzak</p><h1>Rezilta lavant</h1></div><button class="refresh" id="refresh-button" type="button"><i class="fas fa-rotate" aria-hidden="true"></i> Rafrechi</button></div>
             <p class="notice" id="dashboard-notice" role="status"></p>
             <div class="cards"><article class="stat"><p class="stat-label">Acha konfime</p><p class="stat-value" id="total-sales">—</p><p class="stat-meta">Tout acha ebook yo</p></article><article class="stat"><p class="stat-label">Revni brit</p><p class="stat-value" id="total-revenue">—</p><p class="stat-meta">Sou tranzaksyon USD yo</p></article><article class="stat"><p class="stat-label">Pakè PDF</p><p class="stat-value" id="pdf-sales">—</p><p class="stat-meta">Pakè $15</p></article><article class="stat"><p class="stat-label">Pakè Konplè</p><p class="stat-value" id="complete-sales">—</p><p class="stat-meta">Pakè $30</p></article></div>
+            <section class="connections-section" aria-labelledby="connections-title"><h2 class="connections-title" id="connections-title">Koneksyon</h2><div class="connection-grid"><article class="connection-card"><div class="connection-head"><span class="connection-name">Tranzak</span><span class="connection-state" id="connection-tranzak-state">Ap tann</span></div><p class="connection-details" id="connection-tranzak-details">API ak webhook</p></article><article class="connection-card"><div class="connection-head"><span class="connection-name">Imel livrezon</span><span class="connection-state" id="connection-email-state">Ap tann</span></div><p class="connection-details" id="connection-email-details">Resend ak adrès verifye</p></article><article class="connection-card"><div class="connection-head"><span class="connection-name">Fichye ebook</span><span class="connection-state" id="connection-files-state">Ap tann</span></div><p class="connection-details" id="connection-files-details">PDF ak ZIP</p></article><article class="connection-card"><div class="connection-head"><span class="connection-name">PayPal</span><span class="connection-state" id="connection-paypal-state">Pa konekte</span></div><p class="connection-details" id="connection-paypal-details">Bezwen entegrasyon pa li</p></article></div></section>
             <section class="panel"><div class="panel-head"><h2>Dènye tranzaksyon</h2><span id="order-count">0 acha</span></div><div class="table-wrap"><table><thead><tr><th>Dat</th><th>Achtè</th><th>Pakè</th><th>Metòd</th><th>Kantite</th><th>Referans</th></tr></thead><tbody id="orders-body"></tbody></table><div class="empty" id="empty-state" hidden>Poko gen okenn acha ebook konfime.</div></div></section>
             <p class="foot">Done yo soti nan peman ki gen estati konfime nan Tranzak. Paj sa a pa sove modpas la nan navigatè a.</p>
         </section>
@@ -100,6 +113,18 @@
             function escapeHtml(value) { return String(value).replace(/[&<>"']/g, function (char) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[char]; }); }
             function render(data) {
                 const stats = data.stats || {};
+                const connections = data.connections || {};
+                function setConnection(id, ready, detailReady, detailMissing) {
+                    const state = document.getElementById(`connection-${id}-state`);
+                    const details = document.getElementById(`connection-${id}-details`);
+                    state.textContent = ready ? 'Pare' : 'Manke paramèt';
+                    state.classList.toggle('ready', Boolean(ready));
+                    details.textContent = ready ? detailReady : detailMissing;
+                }
+                setConnection('tranzak', Boolean(connections.tranzak?.apiKey && connections.tranzak?.webhook), 'API ak webhook pare', 'Mete API key ak webhook secret');
+                setConnection('email', Boolean(connections.email?.ready), 'Resend pare pou voye liv la', 'Mete Resend API key ak EMAIL_FROM');
+                setConnection('files', Boolean(connections.files?.pdf && connections.files?.complete), 'PDF ak ZIP disponib', 'Mete lyen PDF ak ZIP yo');
+                setConnection('paypal', Boolean(connections.paypal?.ready), 'PayPal pare', 'Bezwen entegrasyon pa li');
                 document.getElementById('total-sales').textContent = Number(stats.sales || 0).toLocaleString();
                 document.getElementById('total-revenue').textContent = money.format(Number(stats.revenue || 0));
                 document.getElementById('pdf-sales').textContent = Number(stats.pdf || 0).toLocaleString();
@@ -112,7 +137,8 @@
                     return `<tr><td class="subtle">${escapeHtml(date)}</td><td>${escapeHtml(order.customerName)}<br><span class="subtle">${escapeHtml(order.customerEmail)}</span></td><td><span class="pill">${order.package === 'complete' ? 'Konplè' : 'PDF'}</span></td><td class="subtle">${escapeHtml(order.method)}</td><td>${money.format(Number(order.amount) || 0)}</td><td class="subtle">${escapeHtml(order.reference)}</td></tr>`;
                 }).join('');
                 document.getElementById('empty-state').hidden = orders.length > 0;
-                if (data.truncated) dashboardNotice.textContent = 'Lis Tranzak la depase limit paj dashboard la. Gen kèk ansyen peman ki ka pa parèt.';
+                if (data.sourceUnavailable) dashboardNotice.textContent = 'Mete TRANZAK_API_KEY pou chaje kantite lavant yo. Estati lòt koneksyon yo disponib anba a.';
+                else if (data.truncated) dashboardNotice.textContent = 'Lis Tranzak la depase limit paj dashboard la. Gen kèk ansyen peman ki ka pa parèt.';
                 else dashboardNotice.textContent = '';
             }
             async function loadDashboard() {

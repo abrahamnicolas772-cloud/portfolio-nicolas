@@ -54,7 +54,20 @@ module.exports = async function adminDashboard(req, res) {
     res.setHeader('WWW-Authenticate', 'Basic realm="NicoLabs Ebook Dashboard", charset="UTF-8"');
     return res.status(401).json({ error: 'Aksè refize. Tcheke non itilizatè ak modpas la.' });
   }
-  if (!process.env.TRANZAK_API_KEY) return res.status(503).json({ error: 'Ajoute TRANZAK_API_KEY nan Vercel pou wè lavant yo.' });
+  const connections = {
+    tranzak: { apiKey: Boolean(process.env.TRANZAK_API_KEY), webhook: Boolean(process.env.TRANZAK_WEBHOOK_SECRET) },
+    email: { ready: Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM) },
+    files: { pdf: Boolean(process.env.EBOOK_PDF_URL), complete: Boolean(process.env.COMPLETE_BUNDLE_URL) },
+    paypal: { ready: Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET) },
+  };
+  if (!process.env.TRANZAK_API_KEY) {
+    return res.status(200).json({
+      stats: { sales: 0, revenue: 0, pdf: 0, complete: 0, methods: {} },
+      orders: [],
+      connections,
+      sourceUnavailable: true,
+    });
+  }
 
   try {
     const first = await fetchPage(1);
@@ -95,6 +108,7 @@ module.exports = async function adminDashboard(req, res) {
     return res.status(200).json({
       stats,
       orders,
+      connections,
       truncated: Number(first.pagination?.last_page || 1) > 25,
       completedPaymentPages: Number(first.pagination?.last_page || 1),
     });
