@@ -21,14 +21,14 @@ Checkout returns an unavailable message until all required payment and delivery 
 
 ## Private sales dashboard
 
-Open `https://nicolabs.space/ebook-sales.html` and sign in with `DASHBOARD_USER` and `DASHBOARD_PASSWORD`. The Vercel API checks those credentials and reads completed payments from Tranzak. It only returns orders whose references begin with `CFZ-` and whose package metadata matches this ebook. The page does not save the credentials in browser storage.
+Open `https://nicolabs.space/ebook-sales.html` and sign in with `DASHBOARD_USER` and `DASHBOARD_PASSWORD`. The Vercel API at `https://api.nicolabs.space/api/admin-dashboard` checks those credentials and reads completed payments from Tranzak. It only returns orders whose references begin with `CFZ-` and whose package metadata matches this ebook. The page does not save the credentials in browser storage.
 
 ## Tranzak dashboard
 
-In Developer → Websites, configure the webhook URL as `https://<the-Vercel-project-domain>/api/tranzak-webhook` and copy the matching webhook secret to Vercel. Set the return URL to `https://nicolabs.space/ebook.html`. Start with Tranzak sandbox credentials and test transactions. Switch to live credentials only after Tranzak enables live payments and both download files and email delivery are ready.
+In Developer → Websites, configure the webhook URL as `https://api.nicolabs.space/api/tranzak-webhook` and copy the matching webhook secret to Vercel. Set the return URL to `https://nicolabs.space/ebook.html`. Start with Tranzak sandbox credentials and test transactions. Switch to live credentials only after Tranzak enables live payments and both download files and email delivery are ready.
 
 ## Site checkout endpoint
 
-The public ebook page calls `https://nicolabs-checkout.vercel.app/api/checkout`. This is the production alias assigned to the Vercel project.
+The public ebook page calls `https://api.nicolabs.space/api/checkout`. The Vercel project uses this verified custom API domain so the website can reach the backend while Vercel SSO stays enabled on deployment URLs.
 
 Payment methods are `moncash`, `natcash`, and `card`. Prices are selected and enforced on the server: USD 15 for the PDF and USD 30 for the complete bundle.

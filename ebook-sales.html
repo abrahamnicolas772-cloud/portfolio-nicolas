@@ -145,7 +145,7 @@
                 dashboardNotice.textContent = 'N ap chaje done lavant yo…';
                 dashboardNotice.classList.remove('error');
                 try {
-                    const response = await fetch('https://nicolabs-checkout.vercel.app/api/admin-dashboard', { headers: { Authorization: authHeader } });
+                    const response = await fetch('https://api.nicolabs.space/api/admin-dashboard', { headers: { Authorization: authHeader } });
                     const data = await response.json().catch(function () { return {}; });
                     if (response.status === 401) throw new Error('Non itilizatè oswa modpas la pa kòrèk.');
                     if (!response.ok) throw new Error(data.error || 'Nou pa kapab chaje dashboard la.');

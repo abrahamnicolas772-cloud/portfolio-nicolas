@@ -431,7 +431,7 @@
                 message.dataset.state = '';
                 message.textContent = 'N ap prepare peman an…';
                 try {
-                    const response = await fetch('https://nicolabs-checkout.vercel.app/api/checkout', {
+                    const response = await fetch('https://api.nicolabs.space/api/checkout', {
                         method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ package: packageId, name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'), method: fields.get('method') })
                     });
