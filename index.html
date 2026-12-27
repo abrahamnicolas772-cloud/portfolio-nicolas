@@ -433,12 +433,12 @@
         #trust-bar { 
             position: relative; 
             z-index: 5; 
-            background: #ffffff; 
-            border-top: 1px solid rgba(0, 200, 255, 0.10); 
-            border-bottom: 1px solid rgba(0, 200, 255, 0.10); 
+            background: linear-gradient(105deg, #073b2b 0%, #08794f 48%, #07533d 100%); 
+            border-top: 1px solid rgba(139, 255, 199, 0.3); 
+            border-bottom: 1px solid rgba(139, 255, 199, 0.22); 
             padding: 18px 0; 
             overflow: hidden; 
-            box-shadow: 0 4px 20px rgba(0, 200, 255, 0.05); 
+            box-shadow: 0 10px 30px rgba(2, 32, 22, 0.2), inset 0 1px 0 rgba(255,255,255,.1); 
         }
         .trust-track { 
             display: flex; 
@@ -455,34 +455,34 @@
             align-items: center; 
             gap: 12px; 
             font-size: 0.9rem; 
-            color: #4a5a75; 
+            color: #e4fff2; 
             white-space: nowrap; 
             padding: 8px 16px;
             border-radius: 100px;
-            background: rgba(0, 200, 255, 0.04);
-            border: 1px solid rgba(0, 200, 255, 0.12);
+            background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
+            border: 1px solid rgba(218,255,237,.2);
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
         }
         .trust-item:hover {
-            background: rgba(0, 200, 255, 0.10);
-            border-color: rgba(0, 200, 255, 0.25);
+            background: linear-gradient(135deg, rgba(170,255,213,.22), rgba(255,255,255,.1));
+            border-color: rgba(188,255,218,.48);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 200, 255, 0.12);
+            box-shadow: 0 8px 22px rgba(1, 30, 18, 0.2);
         }
         .trust-item i { 
             font-size: 1.2rem; 
-            color: #00c8ff; 
+            color: #72ffc0; 
             opacity: 0.85; 
         }
         .trust-item .logo-text { 
             font-weight: 600; 
             font-size: 0.88rem; 
-            color: #0a1929;
+            color: #f2fff8;
             font-family: 'Space Grotesk', sans-serif;
         }
         .trust-item .logo-text span { 
-            color: #0095c7; 
+            color: #9bffd0;
         }
 
         /* ===== ABOUT ===== */
@@ -1637,9 +1637,9 @@
     </section>
 
     <!-- ===== TRUST BAR ===== -->
-    <section id="trust-bar" style="position: relative; z-index: 5; background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-top: 1px solid rgba(255, 255, 255, 0.48); border-bottom: 1px solid rgba(0, 200, 255, 0.10); padding: 18px 0; overflow: hidden; box-shadow: 0 8px 28px rgba(8, 18, 36, 0.12);">
-        <div style="position: absolute; top: 0; bottom: 0; left: 0; width: 80px; background: linear-gradient(to right, rgba(255,255,255,0.78), transparent); z-index: 2; pointer-events: none;"></div>
-        <div style="position: absolute; top: 0; bottom: 0; right: 0; width: 80px; background: linear-gradient(to left, rgba(255,255,255,0.78), transparent); z-index: 2; pointer-events: none;"></div>
+    <section id="trust-bar" style="position: relative; z-index: 5; background: linear-gradient(105deg, rgba(5,58,40,.94), rgba(8,119,77,.94) 48%, rgba(5,79,57,.94)); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-top: 1px solid rgba(167,255,205,.32); border-bottom: 1px solid rgba(167,255,205,.22); padding: 18px 0; overflow: hidden; box-shadow: 0 10px 30px rgba(2,32,22,.2), inset 0 1px 0 rgba(255,255,255,.1);">
+        <div style="position: absolute; top: 0; bottom: 0; left: 0; width: 80px; background: linear-gradient(to right, rgba(5,58,40,.96), transparent); z-index: 2; pointer-events: none;"></div>
+        <div style="position: absolute; top: 0; bottom: 0; right: 0; width: 80px; background: linear-gradient(to left, rgba(5,79,57,.96), transparent); z-index: 2; pointer-events: none;"></div>
         <div class="container" style="overflow: hidden; position: relative;">
             <div class="trust-track">
                 <div class="trust-item"><i class="fas fa-rocket"></i><span class="logo-text"><span>Tech</span>Start</span></div>
