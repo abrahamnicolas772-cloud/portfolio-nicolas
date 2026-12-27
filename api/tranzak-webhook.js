@@ -1,0 +1,94 @@
+const crypto = require('node:crypto');
+
+function readRawBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > 1024 * 64) {
+        reject(new Error('Webhook body is too large.'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+function sendEmail({ email, packageId, transactionId }) {
+  const complete = packageId === 'complete';
+  const links = [
+    { name: 'Ebook Coding from Zero (PDF)', url: process.env.EBOOK_PDF_URL },
+    ...(complete ? [{ name: 'Pakè Konplè (ZIP ak bonus)', url: process.env.COMPLETE_BUNDLE_URL }] : []),
+  ];
+  const htmlLinks = links.map((link) => `<li style="margin:12px 0"><a href="${link.url}" style="color:#08764e;font-weight:700">Telechaje ${link.name}</a></li>`).join('');
+  return fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': `coding-from-zero-${transactionId}`,
+    },
+    body: JSON.stringify({
+      from: process.env.EMAIL_FROM,
+      to: [email],
+      subject: 'Acha Coding from Zero ou konfime',
+      html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Peman ou konfime. Men resous ou yo:</p><ul>${htmlLinks}</ul><p>Kenbe imel sa a pou w jwenn lyen telechajman yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${transactionId}</p></div>`,
+    }),
+    signal: AbortSignal.timeout(12000),
+  });
+}
+
+module.exports = async function tranzakWebhook(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
+  const secret = process.env.TRANZAK_WEBHOOK_SECRET;
+  if (!secret) return res.status(503).json({ error: 'Webhook is not configured.' });
+
+  let raw;
+  try { raw = await readRawBody(req); } catch { return res.status(413).json({ error: 'Invalid webhook body.' }); }
+  const signature = String(req.headers['x-tranzak-signature'] || '');
+  const expected = crypto.createHmac('sha256', secret).update(raw).digest('hex');
+  const receivedBuffer = Buffer.from(signature, 'hex');
+  const expectedBuffer = Buffer.from(expected, 'hex');
+  if (receivedBuffer.length !== expectedBuffer.length || !crypto.timingSafeEqual(receivedBuffer, expectedBuffer)) {
+    return res.status(403).json({ error: 'Invalid signature.' });
+  }
+
+  let event;
+  try { event = JSON.parse(raw.toString('utf8')); } catch { return res.status(400).json({ error: 'Invalid JSON.' }); }
+  if (event.event !== 'payment.success') return res.status(200).json({ received: true });
+
+  const payment = event.data || {};
+  const meta = payment.metadata || {};
+  const email = String(meta.delivery_email || payment.customer?.email || '').trim().toLowerCase();
+  const packageId = meta.product_package;
+  const expectedAmount = packageId === 'pdf' ? '15.00' : packageId === 'complete' ? '30.00' : null;
+  if (payment.status !== 'completed' || payment.currency !== 'USD' || String(payment.amount) !== expectedAmount ||
+      !payment.transaction_id || !email || !expectedAmount) {
+    console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
+    return res.status(400).json({ error: 'Payment event is missing delivery details.' });
+  }
+  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !process.env.EBOOK_PDF_URL ||
+      (packageId === 'complete' && !process.env.COMPLETE_BUNDLE_URL)) {
+    console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
+    return res.status(503).json({ error: 'Delivery is not configured yet.' });
+  }
+
+  try {
+    const sent = await sendEmail({ email, packageId, transactionId: payment.transaction_id });
+    if (!sent.ok) {
+      console.error('Resend delivery failed', { status: sent.status, transactionId: payment.transaction_id });
+      return res.status(502).json({ error: 'Email delivery failed.' });
+    }
+    return res.status(200).json({ received: true });
+  } catch (error) {
+    console.error('Email delivery request failed', { transactionId: payment.transaction_id, message: error.message });
+    return res.status(502).json({ error: 'Email delivery failed.' });
+  }
+};
+
+module.exports.config = { api: { bodyParser: false } };
