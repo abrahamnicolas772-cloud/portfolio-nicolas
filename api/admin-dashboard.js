@@ -1,6 +1,6 @@
 const crypto = require('node:crypto');
 
-const ALLOWED_ORIGIN = 'https://nicolabs.space';
+const ALLOWED_ORIGINS = new Set(['https://nicolabs.space', 'https://www.nicolabs.space']);
 
 function safeEqual(left, right) {
   const a = Buffer.from(String(left));
@@ -40,8 +40,8 @@ async function fetchPage(page) {
 
 module.exports = async function adminDashboard(req, res) {
   const origin = req.headers.origin;
-  if (origin === ALLOWED_ORIGIN) {
-    res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  if (ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
