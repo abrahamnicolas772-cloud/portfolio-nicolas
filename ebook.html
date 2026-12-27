@@ -163,6 +163,7 @@
         .checkout-message { min-height: 1.2em; margin: -5px 0 0; color: #59697e; font-size: .73rem; }
         .checkout-message[data-state="error"] { color: #b42318; }
         .checkout-note { margin: -5px 0 0; color: #738096; font-size: .67rem; }
+        .mobile-buybar { display: none; }
         .cta { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 32px; padding: 25px 29px; border-radius: 16px; background: linear-gradient(120deg,#101d37,#19375b); color: #fff; }
         .cta h2 { color: #fff; font-size: 1.2rem; }
         .cta p { margin: 0; color: rgba(255,255,255,.68); font-size: .82rem; }
@@ -271,6 +272,15 @@
             .checkout-form input,.checkout-form select { min-height: 48px; font-size: 16px; }
             .checkout-submit { min-height: 49px; }
             .checkout-note { line-height: 1.45; }
+            body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+            .mobile-buybar { position: fixed; z-index: 30; right: 0; bottom: 0; left: 0; display: block; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(20,40,66,.08); background: rgba(255,255,255,.9); box-shadow: 0 -10px 32px rgba(13,35,60,.12); backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transform: translateY(110%); transition: opacity .25s ease,transform .25s ease; }
+            .mobile-buybar.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+            .mobile-buybar a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 51px; padding: 5px 7px 5px 16px; border: 1px solid rgba(8,128,84,.16); border-radius: 16px; background: linear-gradient(110deg,#0a2440,#103456); color: #fff; box-shadow: 0 7px 19px rgba(8,38,63,.2); }
+            .mobile-buybar-copy { display: grid; line-height: 1.12; }
+            .mobile-buybar-copy small { color: rgba(230,244,255,.7); font: 600 .52rem 'JetBrains Mono',monospace; letter-spacing: .1em; }
+            .mobile-buybar-copy strong { margin-top: 4px; font: 700 .9rem 'Space Grotesk',sans-serif; }
+            .mobile-buybar-action { display: inline-flex; align-items: center; gap: 9px; min-height: 39px; padding: 0 12px 0 15px; border-radius: 12px; background: linear-gradient(115deg,#7df2bb,#35d895); color: #062b20; font-size: .7rem; font-weight: 800; }
+            .mobile-buybar-action i { font-size: .72rem; }
         }
         @media (max-width:390px) {
             .topbar { padding-right: 13px; padding-left: 13px; }
@@ -323,6 +333,7 @@
             <section class="author" aria-labelledby="author-name"><img class="author-photo" src="Nicolas.png" alt="Nicolas Abraham Nicolson"><div><p class="kicker">About the author</p><h2 id="author-name">Nicolas Abraham Nicolson</h2><p>Software engineer and full-stack developer sharing a practical path into programming and web development for people starting from zero.</p></div></section>
         </section>
     </main>
+    <aside class="mobile-buybar" id="mobile-buybar" aria-label="Achte ebook la"><a href="#packages-title"><span class="mobile-buybar-copy"><small>PAKÈ YO KÒMANSE A</small><strong>$15 USD</strong></span><span class="mobile-buybar-action">Gade pakè yo <i class="fas fa-arrow-right" aria-hidden="true"></i></span></a></aside>
     <footer class="site-footer">
         <div class="footer-main">
             <div class="footer-brand"><a href="/" aria-label="NicoLabs portfolio home"><img src="logo.png" alt="NicoLabs"></a><p>A practical first step into programming and web development, made for people learning from zero.</p></div>
@@ -357,6 +368,19 @@
             });
             document.querySelector('.checkout-close').addEventListener('click', function () { dialog.close(); });
             dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+            const mobileBuybar = document.getElementById('mobile-buybar');
+            if ('IntersectionObserver' in window && mobileBuybar) {
+                const visibleSections = { hero: true, packages: false };
+                const visibilityObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.target.classList.contains('hero')) visibleSections.hero = entry.isIntersecting;
+                        if (entry.target.classList.contains('packages')) visibleSections.packages = entry.isIntersecting;
+                    });
+                    mobileBuybar.classList.toggle('is-visible', !visibleSections.hero && !visibleSections.packages);
+                }, { threshold: 0.08 });
+                visibilityObserver.observe(document.querySelector('.hero'));
+                visibilityObserver.observe(document.querySelector('.packages'));
+            }
             form.addEventListener('submit', async function (event) {
                 event.preventDefault();
                 const submit = form.querySelector('[type="submit"]');
