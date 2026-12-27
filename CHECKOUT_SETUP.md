@@ -23,6 +23,6 @@ In Developer → Websites, configure the webhook URL as `https://<the-Vercel-pro
 
 ## Site checkout endpoint
 
-The public ebook page calls `https://nicolabs-checkout.vercel.app/api/checkout`. If Vercel assigns a different project URL, update the API URL in `ebook.html` to that deployment's production domain.
+The public ebook page calls `https://nicolabs-checkout.vercel.app/api/checkout`. This is the production alias assigned to the Vercel project.
 
 Payment methods are `moncash`, `natcash`, and `card`. Prices are selected and enforced on the server: USD 15 for the PDF and USD 30 for the complete bundle.
