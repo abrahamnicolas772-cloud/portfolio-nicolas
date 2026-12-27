@@ -18,7 +18,6 @@
         .top { position:absolute; top:24px; right:0; left:0; display:flex; justify-content:center; align-items:center; gap:20px; margin:0; }
         .brand { display:flex; align-items:center; gap:12px; color:#fff; font:700 1rem 'Space Grotesk',sans-serif; }
         .brand-mark { width:39px; height:39px; display:grid; place-items:center; border:1px solid rgba(102,232,176,.35); border-radius:13px; color:#092b22; background:linear-gradient(140deg,#8cf4c5,#39c993); box-shadow:0 8px 22px rgba(45,205,144,.15); }
-        .top-note { position:absolute; right:0; color:var(--muted); font-size:.76rem; }
         .eyebrow { margin:0 0 9px; color:var(--mint); font:600 .66rem 'Space Grotesk',sans-serif; letter-spacing:.15em; text-transform:uppercase; }
         h1,h2,p { margin-top:0; }
         h1 { margin-bottom:9px; font:700 clamp(2rem,5vw,3.1rem)/1.05 'Space Grotesk',sans-serif; letter-spacing:-.055em; }
@@ -68,13 +67,13 @@
         .pill { display:inline-flex; align-items:center; padding:4px 8px; border:1px solid rgba(102,232,176,.17); border-radius:99px; color:#87edbd; background:rgba(40,155,111,.12); font-size:.65rem; }
         .empty { padding:38px 18px; color:var(--muted); text-align:center; }
         .foot { margin:16px 0 0; color:#6f8297; font-size:.68rem; }
-        @media(max-width:760px) { .shell { width:min(100% - 28px,600px); padding:0 0 40px; } .top { top:16px; } .top-note { display:none; } #login-view { min-height:100svh; padding:88px 0; } #login-view > h1 { font-size:clamp(2.1rem,10vw,2.8rem); } #login-view > .intro { max-width:40ch; font-size:.83rem; } .login-card { padding:22px; border-radius:15px; } .dashboard.is-visible { padding-top:88px; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .stat { min-height:116px; padding:14px; } .stat-label { margin-bottom:13px; font-size:.66rem; } .dash-heading { align-items:flex-start; flex-direction:column; } .panel-head { padding:15px; } th,td { padding:12px; } }
+        @media(max-width:760px) { .shell { width:min(100% - 28px,600px); padding:0 0 40px; } .top { top:16px; } #login-view { min-height:100svh; padding:88px 0; } #login-view > h1 { font-size:clamp(2.1rem,10vw,2.8rem); } #login-view > .intro { max-width:40ch; font-size:.83rem; } .login-card { padding:22px; border-radius:15px; } .dashboard.is-visible { padding-top:88px; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .stat { min-height:116px; padding:14px; } .stat-label { margin-bottom:13px; font-size:.66rem; } .dash-heading { align-items:flex-start; flex-direction:column; } .panel-head { padding:15px; } th,td { padding:12px; } }
         @media(max-width:390px) { .cards { grid-template-columns:1fr 1fr; } .stat-value { font-size:1.45rem; } }
     </style>
 </head>
 <body>
     <main class="shell">
-        <header class="top"><a class="brand" href="/" aria-label="Retounen nan home" title="Retounen nan home"><span class="brand-mark"><i class="fas fa-house" aria-hidden="true"></i></span></a><span class="top-note">Espas prive pou lavant Coding from Zero</span></header>
+        <header class="top"><a class="brand" href="/" aria-label="Retounen nan home" title="Retounen nan home"><span class="brand-mark"><i class="fas fa-house" aria-hidden="true"></i></span></a></header>
         <section id="login-view">
             <p class="eyebrow">Dashboard prive</p><h1>Swiv lavant ebook la.</h1><p class="intro">Konekte pou wè kantite acha konfime, revni, pakè ki vann ak detay tranzaksyon yo.</p>
             <form class="login-card" id="login-form"><div class="login-card-head"><span class="login-lock"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><div class="login-card-title"><h2>Aksè admin</h2><span class="console-code">CONSOLE / 01</span></div></div><p>Antre enfòmasyon koneksyon prive dashboard la.</p><label>Imel<input name="username" type="email" autocomplete="username" required></label><label>Modpas<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Louvri dashboard la <i class="fas fa-arrow-right" aria-hidden="true"></i></button><p class="notice" id="login-notice" role="status" aria-live="polite"></p></form>
