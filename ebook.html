@@ -99,20 +99,25 @@
         .path-item:hover { transform: translateY(-5px); border-color: rgba(100,240,190,.48); background: linear-gradient(145deg,rgba(53,180,150,.16),rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 18px 38px rgba(0,0,0,.2),0 0 26px rgba(53,220,166,.08); }
         .path-item span { position: relative; z-index: 1; display: block; margin-bottom: 16px; color: #68f0b8; font: 700 .74rem 'JetBrains Mono',monospace; letter-spacing: .1em; text-shadow: 0 0 16px rgba(62,239,177,.35); }
         .path-item h3 { position: relative; z-index: 1; margin: 0; color: #f2f7ff; font-size: 1rem; line-height: 1.45; text-transform: none; }
-        .projects { position: relative; width: 100vw; margin: 70px calc(50% - 50vw) 0; padding: 64px max(32px,calc((100vw - 1120px)/2)) 68px; border-top: 1px solid #e8edf2; border-bottom: 1px solid #e8edf2; background: radial-gradient(ellipse at 10% 0%,rgba(38,205,139,.08),transparent 34%),#f5f8fb; }
-        .projects .content-heading { margin-bottom: 30px; }
-        .projects .content-heading::before { content: 'PRACTICE / BUILD / SHARE'; display: block; margin-bottom: 10px; color: #0d9d6b; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .14em; }
+        .projects { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin: 70px calc(50% - 50vw) 0; padding: 72px max(32px,calc((100vw - 1120px)/2)) 76px; border-top: 1px solid rgba(139,255,199,.2); border-bottom: 1px solid rgba(139,255,199,.2); background: radial-gradient(ellipse at 12% 0%,rgba(39,221,156,.15),transparent 36%),linear-gradient(145deg,#07162d,#0d2544 58%,#091b34); }
+        .projects::before { content: ''; position: absolute; z-index: -1; inset: 0; opacity: .18; background-image: linear-gradient(rgba(133,184,237,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(133,184,237,.18) 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom,black,transparent 90%); }
+        .projects .content-heading { margin-bottom: 34px; }
+        .projects .content-heading h2 { color: #f4f8ff; }
+        .projects .content-heading p { color: rgba(229,239,252,.68); }
+        .projects .content-heading::before { content: 'PRACTICE / BUILD / SHARE'; display: block; margin-bottom: 11px; color: #69edb7; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .16em; }
         .project-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-top: 22px; }
-        .project-item { min-height: 155px; padding: 20px; border: 1px solid #e5ebf0; border-radius: 15px; background: rgba(255,255,255,.88); box-shadow: 0 10px 24px rgba(15,34,64,.045); transition: transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
-        .project-item:hover { transform: translateY(-4px); border-color: #b9ebd6; box-shadow: 0 16px 32px rgba(15,55,42,.1); }
-        .project-item i { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #d2f1e2; border-radius: 12px; background: #eafaf2; color: #12a976; font-size: 1rem; }
-        .project-item h3 { margin: 10px 0 4px; font-size: .82rem; text-transform: none; }
-        .project-item p { margin: 0; color: #758096; font-size: .69rem; }
-        .included { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; margin-top: 56px; padding: 34px; border-radius: 18px; background: #f2f7fc; }
-        .included h2 { font-size: 1.6rem; }
-        .included p { margin: 8px 0 0; color: #68758c; font-size: .88rem; }
-        .included-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; color: #43516a; font-size: .77rem; }
-        .included-list i { margin-right: 7px; color: #0ca36c; }
+        .project-item { position: relative; min-height: 166px; padding: 22px; overflow: hidden; border: 1px solid rgba(174,218,255,.17); border-radius: 16px; background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.16); backdrop-filter: blur(12px); transition: transform .24s ease,box-shadow .24s ease,border-color .24s ease; }
+        .project-item::before { content: ''; position: absolute; top: 0; left: 20px; width: 42px; height: 2px; background: linear-gradient(90deg,#56edb1,transparent); box-shadow: 0 0 12px rgba(81,240,176,.55); }
+        .project-item:hover { transform: translateY(-5px); border-color: rgba(100,240,190,.48); box-shadow: inset 0 1px 0 rgba(255,255,255,.1),0 18px 36px rgba(0,0,0,.24),0 0 22px rgba(53,220,166,.07); }
+        .project-item i { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(105,238,184,.28); border-radius: 12px; background: rgba(34,203,137,.12); color: #63edb4; font-size: 1rem; box-shadow: 0 0 18px rgba(34,203,137,.1); }
+        .project-item h3 { margin: 12px 0 5px; color: #f4f8ff; font-size: .86rem; text-transform: none; }
+        .project-item p { margin: 0; color: rgba(220,233,248,.66); font-size: .72rem; }
+        .included { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; margin-top: 58px; padding: 36px; overflow: hidden; border: 1px solid rgba(125,196,231,.2); border-radius: 20px; background: radial-gradient(ellipse at 0% 50%,rgba(38,205,139,.13),transparent 42%),linear-gradient(135deg,#0b1a32,#112b4a); box-shadow: 0 18px 40px rgba(12,28,52,.16),inset 0 1px 0 rgba(255,255,255,.08); }
+        .included h2 { color: #f4f8ff; font-size: 1.6rem; }
+        .included p { margin: 8px 0 0; color: rgba(226,238,251,.7); font-size: .88rem; }
+        .included-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; color: rgba(238,246,255,.88); font-size: .77rem; }
+        .included-list li { padding: 11px 12px; border: 1px solid rgba(170,217,245,.12); border-radius: 10px; background: rgba(255,255,255,.045); }
+        .included-list i { margin-right: 7px; color: #61e9b1; }
         .packages { margin-top: 76px; padding-top: 52px; border-top: 1px solid #e7ebf0; }
         .packages-heading { margin-bottom: 26px; text-align: center; }
         .packages-heading::before { content: 'CHOOSE YOUR ACCESS'; display: block; margin-bottom: 9px; color: #0d9d6b; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .14em; }
