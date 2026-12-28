@@ -56,7 +56,7 @@ async function readPrivateAttachment(pathname) {
   return Buffer.concat(chunks).toString('base64');
 }
 
-async function sendEmail({ email, packageId, transactionId, isTest = false }) {
+async function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
   const attachment = complete
     ? { name: 'Coding-From-Zero-Pack-30.zip', content: await readPrivateAttachment(PRIVATE_ASSETS.complete) }
@@ -73,10 +73,8 @@ async function sendEmail({ email, packageId, transactionId, isTest = false }) {
     body: JSON.stringify({
       sender,
       to: [{ email }],
-      subject: isTest ? 'Tès imel Coding from Zero — san peman' : 'Acha Coding from Zero ou konfime',
-      htmlContent: isTest
-        ? `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Tès livrezon san peman</h1><p>Sa a se yon imel tès sèlman. Pa gen okenn peman ki fèt. Pakè konplè a atache pou w ka verifye kijan livrezon an parèt.</p></div>`
-        : `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
+      subject: 'Acha Coding from Zero ou konfime',
+      htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
       attachment: [attachment],
     }),
     signal: AbortSignal.timeout(12000),
@@ -132,4 +130,3 @@ module.exports = async function tranzakWebhook(req, res) {
 };
 
 module.exports.config = { api: { bodyParser: false } };
-module.exports.sendEmail = sendEmail;
