@@ -18,25 +18,57 @@ function readRawBody(req) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function getEmailSender() {
+  const value = String(process.env.EMAIL_FROM || '').trim();
+  const match = /^(?:(.+?)\s*<([^<>]+)>|([^<>\s]+@[^<>\s]+))$/.exec(value);
+  if (!match) return null;
+  const email = (match[2] || match[3]).trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  const name = match[1]?.trim();
+  return { email, ...(name ? { name } : {}) };
+}
+
+function idempotencyUuid(transactionId) {
+  const bytes = crypto.createHash('sha256').update(`coding-from-zero-${transactionId}`).digest().subarray(0, 16);
+  bytes[6] = (bytes[6] & 0x0f) | 0x50;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = bytes.toString('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function secureDownloadUrl(value) {
+  const url = new URL(value);
+  if (url.protocol !== 'https:') throw new Error('Download URLs must use HTTPS.');
+  return url.toString();
+}
+
 function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
   const links = [
-    { name: 'Ebook Coding from Zero (PDF)', url: process.env.EBOOK_PDF_URL },
-    ...(complete ? [{ name: 'Pakè Konplè (ZIP ak bonus)', url: process.env.COMPLETE_BUNDLE_URL }] : []),
+    { name: 'Ebook Coding from Zero (PDF)', url: secureDownloadUrl(process.env.EBOOK_PDF_URL) },
+    ...(complete ? [{ name: 'Pakè Konplè (ZIP ak bonus)', url: secureDownloadUrl(process.env.COMPLETE_BUNDLE_URL) }] : []),
   ];
-  const htmlLinks = links.map((link) => `<li style="margin:12px 0"><a href="${link.url}" style="color:#08764e;font-weight:700">Telechaje ${link.name}</a></li>`).join('');
-  return fetch('https://api.resend.com/emails', {
+  const htmlLinks = links.map((link) => `<li style="margin:12px 0"><a href="${escapeHtml(link.url)}" style="color:#08764e;font-weight:700">Telechaje ${link.name}</a></li>`).join('');
+  const sender = getEmailSender();
+  if (!sender) throw new Error('EMAIL_FROM must be a valid verified Brevo sender.');
+  return fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      'api-key': process.env.BREVO_API_KEY,
       'Content-Type': 'application/json',
-      'Idempotency-Key': `coding-from-zero-${transactionId}`,
+      idempotencyKey: idempotencyUuid(transactionId),
     },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM,
-      to: [email],
+      sender,
+      to: [{ email }],
       subject: 'Acha Coding from Zero ou konfime',
-      html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Peman ou konfime. Men resous ou yo:</p><ul>${htmlLinks}</ul><p>Kenbe imel sa a pou w jwenn lyen telechajman yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${transactionId}</p></div>`,
+      htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Peman ou konfime. Men resous ou yo:</p><ul>${htmlLinks}</ul><p>Kenbe imel sa a pou w jwenn lyen telechajman yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
     }),
     signal: AbortSignal.timeout(12000),
   });
@@ -72,7 +104,7 @@ module.exports = async function tranzakWebhook(req, res) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
-  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM || !process.env.EBOOK_PDF_URL ||
+  if (!process.env.BREVO_API_KEY || !getEmailSender() || !process.env.EBOOK_PDF_URL ||
       (packageId === 'complete' && !process.env.COMPLETE_BUNDLE_URL)) {
     console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
     return res.status(503).json({ error: 'Delivery is not configured yet.' });
@@ -81,7 +113,7 @@ module.exports = async function tranzakWebhook(req, res) {
   try {
     const sent = await sendEmail({ email, packageId, transactionId: payment.transaction_id });
     if (!sent.ok) {
-      console.error('Resend delivery failed', { status: sent.status, transactionId: payment.transaction_id });
+      console.error('Brevo delivery failed', { status: sent.status, transactionId: payment.transaction_id });
       return res.status(502).json({ error: 'Email delivery failed.' });
     }
     return res.status(200).json({ received: true });

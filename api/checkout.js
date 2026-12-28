@@ -36,8 +36,8 @@ module.exports = async function checkout(req, res) {
   }
   if (method !== 'card' && !phone) return reply(res, 400, { error: 'Antre nimewo telefòn ki konekte ak MonCash oswa NatCash ou.' });
 
-  const configReady = process.env.TRANZAK_API_KEY && process.env.RESEND_API_KEY && process.env.EMAIL_FROM &&
-    process.env.EBOOK_PDF_URL && process.env.COMPLETE_BUNDLE_URL;
+  const configReady = process.env.TRANZAK_API_KEY && process.env.BREVO_API_KEY && process.env.EMAIL_FROM &&
+    process.env.EBOOK_PDF_URL && (body.package !== 'complete' || process.env.COMPLETE_BUNDLE_URL);
   if (!configReady) {
     return reply(res, 503, { error: 'Acha a poko louvri. N ap fini konfigirasyon peman ak liv la anvan.' });
   }

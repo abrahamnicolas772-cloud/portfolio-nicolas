@@ -1,6 +1,6 @@
 # Coding from Zero checkout setup
 
-The ebook landing page stays on GitHub Pages. The `/api` handlers run as Vercel serverless functions. Payment creation uses Tranzak's server API, and the signed `payment.success` webhook sends the buyer the files through Resend.
+The ebook landing page stays on GitHub Pages. The `/api` handlers run as Vercel serverless functions. Payment creation uses Tranzak's server API, and the signed `payment.success` webhook sends the buyer's download links through Brevo's transactional email API.
 
 ## Required server environment values
 
@@ -10,12 +10,12 @@ Set these in the Vercel project settings for Production and Preview. Do not plac
 | --- | --- |
 | `TRANZAK_API_KEY` | API key from the Tranzak website configured for this checkout |
 | `TRANZAK_WEBHOOK_SECRET` | Tranzak webhook secret for the same website |
-| `RESEND_API_KEY` | Resend API key for sending purchase emails |
-| `EMAIL_FROM` | Verified sender, for example `NicoLabs <ebook@nicolabs.space>` |
+| `BREVO_API_KEY` | Brevo API key for sending transactional purchase emails |
+| `EMAIL_FROM` | Verified Brevo sender, for example `NicoLabs <ebook@nicolabs.space>` |
 | `EBOOK_PDF_URL` | Download URL for the finished Kreyòl PDF |
 | `COMPLETE_BUNDLE_URL` | Download URL for the finished complete ZIP bundle |
 
-Checkout returns an unavailable message until all required payment and delivery variables exist. The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before it sends an email.
+Checkout returns an unavailable message until the required payment and delivery variables exist for the selected package. In Brevo, create an API key and register/verify the sender address and sending domain before sending. See [Brevo's transactional email guide](https://developers.brevo.com/docs/send-a-transactional-email). The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before it sends an email.
 
 ## Tranzak dashboard
 
