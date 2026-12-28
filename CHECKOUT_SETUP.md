@@ -26,3 +26,5 @@ In Developer → Websites, configure the webhook URL as `https://api.nicolabs.sp
 The public ebook page calls `https://api.nicolabs.space/api/checkout`. The Vercel project uses this verified custom API domain so the website can reach the backend while Vercel SSO stays enabled on deployment URLs.
 
 Payment methods are `moncash`, `natcash`, and `card`. Prices are selected and enforced on the server: USD 15 for the PDF and USD 30 for the complete bundle.
+
+After Tranzak confirms payment, Brevo attaches the purchased file to the email: the PDF for the $15 package, or the complete ZIP for the $30 package. The complete ZIP already contains the PDF, so it is the only attachment for that package. The download environment values must be HTTPS URLs that Brevo can fetch when the email is sent. Keep the paid files out of the public GitHub Pages repository; use private storage and short-lived signed download URLs.

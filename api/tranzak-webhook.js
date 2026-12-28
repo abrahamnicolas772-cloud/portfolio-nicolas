@@ -54,6 +54,11 @@ function sendEmail({ email, packageId, transactionId }) {
     { name: 'Ebook Coding from Zero (PDF)', url: secureDownloadUrl(process.env.EBOOK_PDF_URL) },
     ...(complete ? [{ name: 'Pakè Konplè (ZIP ak bonus)', url: secureDownloadUrl(process.env.COMPLETE_BUNDLE_URL) }] : []),
   ];
+  // The complete ZIP already contains the PDF, so attach one file per order.
+  // Brevo fetches the attachment URL while sending the transactional email.
+  const attachments = complete
+    ? [{ name: 'Coding-From-Zero-Pack-30.zip', url: secureDownloadUrl(process.env.COMPLETE_BUNDLE_URL) }]
+    : [{ name: 'Coding-From-Zero-PDF.pdf', url: secureDownloadUrl(process.env.EBOOK_PDF_URL) }];
   const htmlLinks = links.map((link) => `<li style="margin:12px 0"><a href="${escapeHtml(link.url)}" style="color:#08764e;font-weight:700">Telechaje ${link.name}</a></li>`).join('');
   const sender = getEmailSender();
   if (!sender) throw new Error('EMAIL_FROM must be a valid verified Brevo sender.');
@@ -69,6 +74,7 @@ function sendEmail({ email, packageId, transactionId }) {
       to: [{ email }],
       subject: 'Acha Coding from Zero ou konfime',
       htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Peman ou konfime. Men resous ou yo:</p><ul>${htmlLinks}</ul><p>Kenbe imel sa a pou w jwenn lyen telechajman yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
+      attachment: attachments,
     }),
     signal: AbortSignal.timeout(12000),
   });
