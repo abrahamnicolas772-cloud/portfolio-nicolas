@@ -12,8 +12,7 @@ Set these in the Vercel project settings for Production and Preview. Do not plac
 | `TRANZAK_WEBHOOK_SECRET` | Tranzak webhook secret for the same website |
 | `BREVO_API_KEY` | Brevo API key for sending transactional purchase emails |
 | `EMAIL_FROM` | Verified Brevo sender, for example `NicoLabs <ebook@nicolabs.space>` |
-| `EBOOK_PDF_URL` | Download URL for the finished Kreyòl PDF |
-| `COMPLETE_BUNDLE_URL` | Download URL for the finished complete ZIP bundle |
+| `BLOB_READ_WRITE_TOKEN` | Automatically connected when the private Vercel Blob store is attached to the project |
 
 Checkout returns an unavailable message until the required payment and delivery variables exist for the selected package. In Brevo, create an API key and register/verify the sender address and sending domain before sending. See [Brevo's transactional email guide](https://developers.brevo.com/docs/send-a-transactional-email). The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before it sends an email.
 
@@ -27,4 +26,4 @@ The public ebook page calls `https://api.nicolabs.space/api/checkout`. The Verce
 
 Payment methods are `moncash`, `natcash`, and `card`. Prices are selected and enforced on the server: USD 15 for the PDF and USD 30 for the complete bundle.
 
-After Tranzak confirms payment, Brevo attaches the purchased file to the email: the PDF for the $15 package, or the complete ZIP for the $30 package. The complete ZIP already contains the PDF, so it is the only attachment for that package. The download environment values must be HTTPS URLs that Brevo can fetch when the email is sent. Keep the paid files out of the public GitHub Pages repository; use private storage and short-lived signed download URLs.
+After Tranzak confirms payment, the function reads the purchased file from private Vercel Blob and attaches its contents to the Brevo email: the PDF for the $15 package, or the complete ZIP for the $30 package. The complete ZIP already contains the PDF, so it is the only attachment for that package. The paid files remain outside the public GitHub Pages repository.

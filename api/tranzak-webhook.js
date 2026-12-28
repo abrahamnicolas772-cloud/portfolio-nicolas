@@ -1,4 +1,10 @@
 const crypto = require('node:crypto');
+const { get } = require('@vercel/blob');
+
+const PRIVATE_ASSETS = {
+  pdf: 'coding-from-zero/ebook.pdf',
+  complete: 'coding-from-zero/pack-30.zip',
+};
 
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
@@ -42,24 +48,19 @@ function idempotencyUuid(transactionId) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function secureDownloadUrl(value) {
-  const url = new URL(value);
-  if (url.protocol !== 'https:') throw new Error('Download URLs must use HTTPS.');
-  return url.toString();
+async function readPrivateAttachment(pathname) {
+  const blob = await get(pathname, { access: 'private' });
+  if (!blob || blob.statusCode !== 200) throw new Error('Private ebook attachment was not found.');
+  const chunks = [];
+  for await (const chunk of blob.stream) chunks.push(Buffer.from(chunk));
+  return Buffer.concat(chunks).toString('base64');
 }
 
-function sendEmail({ email, packageId, transactionId }) {
+async function sendEmail({ email, packageId, transactionId, isTest = false }) {
   const complete = packageId === 'complete';
-  const links = [
-    { name: 'Ebook Coding from Zero (PDF)', url: secureDownloadUrl(process.env.EBOOK_PDF_URL) },
-    ...(complete ? [{ name: 'Pakè Konplè (ZIP ak bonus)', url: secureDownloadUrl(process.env.COMPLETE_BUNDLE_URL) }] : []),
-  ];
-  // The complete ZIP already contains the PDF, so attach one file per order.
-  // Brevo fetches the attachment URL while sending the transactional email.
-  const attachments = complete
-    ? [{ name: 'Coding-From-Zero-Pack-30.zip', url: secureDownloadUrl(process.env.COMPLETE_BUNDLE_URL) }]
-    : [{ name: 'Coding-From-Zero-PDF.pdf', url: secureDownloadUrl(process.env.EBOOK_PDF_URL) }];
-  const htmlLinks = links.map((link) => `<li style="margin:12px 0"><a href="${escapeHtml(link.url)}" style="color:#08764e;font-weight:700">Telechaje ${link.name}</a></li>`).join('');
+  const attachment = complete
+    ? { name: 'Coding-From-Zero-Pack-30.zip', content: await readPrivateAttachment(PRIVATE_ASSETS.complete) }
+    : { name: 'Coding-From-Zero-PDF.pdf', content: await readPrivateAttachment(PRIVATE_ASSETS.pdf) };
   const sender = getEmailSender();
   if (!sender) throw new Error('EMAIL_FROM must be a valid verified Brevo sender.');
   return fetch('https://api.brevo.com/v3/smtp/email', {
@@ -72,9 +73,11 @@ function sendEmail({ email, packageId, transactionId }) {
     body: JSON.stringify({
       sender,
       to: [{ email }],
-      subject: 'Acha Coding from Zero ou konfime',
-      htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Peman ou konfime. Men resous ou yo:</p><ul>${htmlLinks}</ul><p>Kenbe imel sa a pou w jwenn lyen telechajman yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
-      attachment: attachments,
+      subject: isTest ? 'Tès imel Coding from Zero — san peman' : 'Acha Coding from Zero ou konfime',
+      htmlContent: isTest
+        ? `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Tès livrezon san peman</h1><p>Sa a se yon imel tès sèlman. Pa gen okenn peman ki fèt. Pakè konplè a atache pou w ka verifye kijan livrezon an parèt.</p></div>`
+        : `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
+      attachment: [attachment],
     }),
     signal: AbortSignal.timeout(12000),
   });
@@ -110,8 +113,7 @@ module.exports = async function tranzakWebhook(req, res) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
-  if (!process.env.BREVO_API_KEY || !getEmailSender() || !process.env.EBOOK_PDF_URL ||
-      (packageId === 'complete' && !process.env.COMPLETE_BUNDLE_URL)) {
+  if (!process.env.BREVO_API_KEY || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
     return res.status(503).json({ error: 'Delivery is not configured yet.' });
   }
@@ -130,3 +132,4 @@ module.exports = async function tranzakWebhook(req, res) {
 };
 
 module.exports.config = { api: { bodyParser: false } };
+module.exports.sendEmail = sendEmail;
