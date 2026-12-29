@@ -44,9 +44,14 @@ module.exports = async function checkout(req, res) {
 
   const reference = `CFZ-${crypto.randomUUID()}`;
   try {
-    const response = await fetch('https://api.tranzak.co/api/gateway/v1/payments', {
+    const response = await fetch('https://api.tranzak.co/api/gateway/v1/checkout-sessions', {
       method: 'POST',
-      headers: { 'X-Api-Key': process.env.TRANZAK_API_KEY, 'Content-Type': 'application/json' },
+      headers: {
+        'X-Api-Key': process.env.TRANZAK_API_KEY,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'Idempotency-Key': reference,
+      },
       body: JSON.stringify({
         amount: product.amount,
         currency: 'USD',
@@ -60,10 +65,14 @@ module.exports = async function checkout(req, res) {
       }),
       signal: AbortSignal.timeout(12000),
     });
-    const payment = await response.json().catch(() => ({}));
-    const paymentUrl = typeof payment.payment_url === 'string' ? new URL(payment.payment_url) : null;
+    const session = await response.json().catch(() => ({}));
+    const paymentUrl = typeof session.payment_url === 'string' ? new URL(session.payment_url) : null;
     if (!response.ok || !paymentUrl || paymentUrl.protocol !== 'https:') {
-      console.error('Tranzak payment creation failed', { status: response.status, reference });
+      console.error('Tranzak checkout session failed', {
+        status: response.status,
+        code: typeof session.error === 'string' ? session.error : undefined,
+        reference,
+      });
       return reply(res, 502, { error: 'Tranzak pa t kapab kòmanse peman an. Eseye ankò.' });
     }
     return reply(res, 200, { paymentUrl: paymentUrl.toString() });

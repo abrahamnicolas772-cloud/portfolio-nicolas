@@ -5,6 +5,23 @@ const PRIVATE_ASSETS = {
   pdf: 'coding-from-zero/ebook.pdf',
   complete: 'coding-from-zero/pack-30.zip',
 };
+const PRODUCT_PRICES_USD = { pdf: 15, complete: 30 };
+
+function isExpectedPaymentAmount(payment, packageId) {
+  const expectedUsd = PRODUCT_PRICES_USD[packageId];
+  if (!expectedUsd) return false;
+
+  const amount = Number(payment.amount);
+  if (!Number.isFinite(amount)) return false;
+  if (payment.currency === 'USD') return amount === expectedUsd;
+  if (payment.currency !== 'HTG') return false;
+
+  const conversion = payment.metadata?.tranzak_conversion;
+  return conversion?.original_currency === 'USD' &&
+    Number(conversion.original_amount) === expectedUsd &&
+    conversion.charged_currency === 'HTG' &&
+    Number(conversion.charged_amount) === amount;
+}
 
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
@@ -105,9 +122,8 @@ module.exports = async function tranzakWebhook(req, res) {
   const meta = payment.metadata || {};
   const email = String(meta.delivery_email || payment.customer?.email || '').trim().toLowerCase();
   const packageId = meta.product_package;
-  const expectedAmount = packageId === 'pdf' ? '15.00' : packageId === 'complete' ? '30.00' : null;
-  if (payment.status !== 'completed' || payment.currency !== 'USD' || String(payment.amount) !== expectedAmount ||
-      !payment.transaction_id || !email || !expectedAmount) {
+  if (payment.status !== 'completed' || !isExpectedPaymentAmount(payment, packageId) ||
+      !payment.transaction_id || !email || !String(payment.reference || '').startsWith('CFZ-')) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
