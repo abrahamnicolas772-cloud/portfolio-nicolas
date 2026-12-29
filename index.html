@@ -3,6 +3,28 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <script>
+        (function () {
+            const supported = ['en', 'fr', 'ht'];
+            const detect = function () {
+                const candidates = (Array.isArray(navigator.languages) ? navigator.languages : []).concat(navigator.language || []);
+                for (const candidate of candidates) {
+                    const language = String(candidate || '').trim().toLowerCase().split(/[-_]/)[0];
+                    if (supported.includes(language)) return language;
+                }
+                return 'en';
+            };
+            let saved = '';
+            try { saved = localStorage.getItem('nicolabs-language') || ''; } catch (error) { /* Language storage can be unavailable. */ }
+            const preference = supported.includes(saved) ? saved : '';
+            const detected = detect();
+            window.__nicolabsLanguageState = { language: preference || detected, detected: detected, hasPreference: Boolean(preference) };
+            document.documentElement.lang = preference || detected;
+            document.documentElement.classList.add('i18n-pending');
+            window.setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 1800);
+        })();
+    </script>
+    <style>html.i18n-pending body { opacity: 0; }</style>
     <title>Nicolas Abraham Nicolson | Full-Stack Developer in Haiti</title>
     <meta name="description" content="Nicolas Abraham Nicolson is a Haiti-based software engineer and UX designer building full-stack websites, web apps, and AI-powered digital products for clients worldwide." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -12,6 +34,7 @@
     <meta name="theme-color" content="#07070d" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NicoLabs.space" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Nicolas Abraham Nicolson | Full-Stack Developer in Haiti" />
     <meta property="og:description" content="Haiti-based software engineer and UX designer building full-stack websites, web apps, and AI-powered digital products." />
     <meta property="og:url" content="https://nicolabs.space/" />
@@ -235,6 +258,51 @@
         }
         .language-control:focus-within {
             box-shadow: 0 0 0 3px rgba(0,200,160,0.10);
+        }
+        .language-dialog {
+            width: min(460px, calc(100vw - 32px)); max-width: none; padding: 0; overflow: visible;
+            border: 1px solid rgba(255,255,255,.13); border-radius: 26px; background: transparent;
+            color: #f5f7fb; box-shadow: 0 34px 100px rgba(0,0,0,.55);
+        }
+        .language-dialog[open] { animation: languageDialogEnter .28s cubic-bezier(.2,.8,.2,1) both; }
+        .language-dialog::backdrop { background: rgba(4,7,13,.72); backdrop-filter: blur(12px); animation: languageBackdropEnter .24s ease both; }
+        .language-dialog-card {
+            position: relative; padding: clamp(24px, 5vw, 36px); border: 1px solid rgba(255,255,255,.1);
+            border-radius: inherit; background: radial-gradient(circle at 100% 0%, rgba(0,245,160,.12), transparent 34%), linear-gradient(145deg, #151923, #0b0d14 72%);
+        }
+        .language-dialog-close {
+            position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 38px; height: 38px;
+            border: 1px solid rgba(255,255,255,.11); border-radius: 12px; background: rgba(255,255,255,.04);
+            color: #aeb7c6; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .language-dialog-close:hover { background: rgba(255,255,255,.1); color: #fff; transform: rotate(5deg); }
+        .language-dialog-kicker { margin: 0 48px 12px 0; color: #00e7a0; font: 700 .7rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+        .language-dialog h2 { margin: 0 38px 10px 0; color: #f7f8fb; font-size: clamp(1.45rem, 5vw, 1.9rem); letter-spacing: -.045em; }
+        .language-dialog-copy { margin: 0 0 24px; color: #aeb7c6; font-size: .92rem; line-height: 1.65; }
+        .language-dialog-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .language-choice {
+            min-height: 88px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px;
+            padding: 13px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.035);
+            color: #dce2eb; text-align: left; cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+        .language-choice:hover { transform: translateY(-2px); border-color: rgba(0,245,160,.36); background: rgba(0,245,160,.06); }
+        .language-choice[aria-pressed="true"] { border-color: rgba(0,245,160,.72); background: rgba(0,245,160,.1); box-shadow: inset 0 0 0 1px rgba(0,245,160,.13); }
+        .language-choice-code { color: #f7f8fb; font-size: .95rem; font-weight: 800; letter-spacing: .02em; }
+        .language-choice-name { color: #aeb7c6; font-size: .72rem; line-height: 1.3; }
+        .language-choice-recommended { color: #00e7a0; font-size: .6rem; font-weight: 700; }
+        .language-dialog-confirm { width: 100%; min-height: 48px; justify-content: center; }
+        @keyframes languageDialogEnter { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes languageBackdropEnter { from { opacity: 0; } to { opacity: 1; } }
+        @media (max-width: 480px) {
+            .language-dialog-card { padding: 26px 20px 20px; }
+            .language-dialog-options { gap: 7px; }
+            .language-choice { min-height: 82px; padding: 10px 9px; border-radius: 13px; }
+            .language-choice-name { font-size: .65rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .language-dialog[open], .language-dialog::backdrop { animation: none; }
+            .language-choice, .language-dialog-close { transition: none; }
         }
         .btn-primary { 
             background: #0a1929; 
@@ -1426,6 +1494,29 @@
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <dialog class="language-dialog" id="languageDialog" aria-labelledby="languageDialogTitle" aria-describedby="languageDialogMessage">
+        <div class="language-dialog-card">
+            <button class="language-dialog-close" id="languageDialogClose" type="button" aria-label="Close language selection">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <p class="language-dialog-kicker" id="languageDialogKicker">LANGUAGE PREFERENCE</p>
+            <h2 id="languageDialogTitle">Choose your language</h2>
+            <p class="language-dialog-copy" id="languageDialogMessage"></p>
+            <div class="language-dialog-options" role="group" aria-label="Choose a language">
+                <button class="language-choice" type="button" data-language-choice="en" aria-pressed="false">
+                    <span class="language-choice-code">EN</span><span class="language-choice-name">English</span><span class="language-choice-recommended" hidden></span>
+                </button>
+                <button class="language-choice" type="button" data-language-choice="fr" aria-pressed="false">
+                    <span class="language-choice-code">FR</span><span class="language-choice-name">Français</span><span class="language-choice-recommended" hidden></span>
+                </button>
+                <button class="language-choice" type="button" data-language-choice="ht" aria-pressed="false">
+                    <span class="language-choice-code">HT</span><span class="language-choice-name">Kreyòl ayisyen</span><span class="language-choice-recommended" hidden></span>
+                </button>
+            </div>
+            <button class="btn-primary language-dialog-confirm" id="languageDialogConfirm" type="button">Continue in English</button>
+        </div>
+    </dialog>
+
     <!-- ===== HEADER ===== -->
     <header>
         <div class="container header-inner">
@@ -2260,7 +2351,7 @@
         (function () {
             const copy = {
                 fr: {
-                    'Skip to main content': 'Aller au contenu principal', 'About': 'À propos', 'Services': 'Services', 'Work': 'Projets', 'Experience': 'Parcours', 'FAQ': 'FAQ', 'Contact': 'Contact', 'Navigation': 'Navigation', 'Portfolio': 'Portfolio', 'Tech Stack': 'Technologies', 'Education': 'Formation', 'Certifications': 'Certifications', 'Let's Talk →': 'Parlons de votre projet →', 'Available for Freelance': 'Disponible pour des missions freelance', '// Hello, I\'m': '// Bonjour, je suis', 'Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,': 'Ingénieur logiciel, développeur full-stack, designer UX, ingénieur de prompts,', 'and Content Creator': 'et créateur de contenu', 'View My Work': 'Voir mes projets', 'Full-Stack and AI': 'Full-stack et IA', '// What I do': '// Ce que je fais', 'What I': 'Ce que je', 'Do': 'fais', 'Digital solution': 'Solutions numériques', 'provider': 'sur mesure', 'I build': 'Je crée', ' experiences with clean': ' des expériences haut de gamme avec un code', 'and scalable code from concept to launch,': 'évolutif, de la conception au lancement,', 'shaped around your goals at every step.': 'en fonction de vos objectifs à chaque étape.', 'Book a Call': 'Réserver un appel', 'Who's behind': 'Qui est derrière', 'One simple mission: turning ideas into impactful products.': 'Une mission simple : transformer les idées en produits utiles.', 'Services': 'Services', 'Tailored solutions for every need.': 'Des solutions adaptées à chaque besoin.', 'What I ': 'Ce que je ', 'Recent ': 'Projets récents', 'Projects': 'Projets', 'Work that speaks for itself.': 'Des réalisations qui parlent d’elles-mêmes.', 'Background & ': 'Parcours et ', 'Education': 'formation', 'A journey shaped by projects and continuous learning.': 'Un parcours construit grâce aux projets et à l’apprentissage continu.', 'Academic background': 'Parcours académique', 'Professional credentials': 'Certifications professionnelles', 'The technologies I use every day.': 'Les technologies que j’utilise au quotidien.', 'Tools & ': 'Outils et ', 'Technologies': 'technologies', 'Frequently Asked ': 'Questions fréquentes', 'Questions': 'Questions', 'Everything you want to know.': 'Tout ce que vous souhaitez savoir.', 'What are your delivery timelines?': 'Quels sont vos délais de livraison ?', 'What types of projects do you take on?': 'Quels types de projets acceptez-vous ?', 'How does the collaboration process work?': 'Comment se déroule la collaboration ?', 'Do you offer maintenance after launch?': 'Proposez-vous une maintenance après le lancement ?', 'Do you work with international clients?': 'Travaillez-vous avec des clients à l’international ?', 'Let\'s Talk About ': 'Parlons de ', 'Your Project': 'votre projet', 'Got an idea? A need? I\'m all ears.': 'Une idée ou un besoin ? Je vous écoute.', 'Send Me a Message': 'Envoyez-moi un message', 'Response within 24h': 'Réponse sous 24 h', 'Full Name': 'Nom complet', 'Your name': 'Votre nom', 'Subject': 'Sujet', 'What\'s this about?': 'Quel est l’objet de votre message ?', 'Message': 'Message', 'Describe your project, goals...': 'Décrivez votre projet et vos objectifs…', 'Send Message': 'Envoyer le message', 'Prefer a direct conversation?': 'Vous préférez en parler directement ?', 'Email me': 'M’écrire', 'Message on WhatsApp': 'Écrire sur WhatsApp', 'Book an intro call': 'Réserver un appel découverte', 'Ready to Start ?': 'Prêt à commencer ?', 'Amazing': 'Extraordinaire', ' Together.': ' ensemble.', 'Ready to bring your project to life? Let\'s talk over a virtual coffee.': 'Prêt à donner vie à votre projet ? Parlons-en autour d’un café virtuel.', 'Start a Project': 'Démarrer un projet', 'Schedule a Call': 'Planifier un appel', 'Navigation': 'Navigation', 'Remote, worldwide': 'À distance, partout dans le monde', 'A 30-minute slot to discuss your project.': 'Un créneau de 30 minutes pour parler de votre projet.', 'Made with ': 'Créé avec ', ' from Remote, Worldwide': ' à distance, partout dans le monde', 'Choose language': 'Choisir la langue'
+                    'Skip to main content': 'Aller au contenu principal', 'About': 'À propos', 'Services': 'Services', 'Work': 'Projets', 'Experience': 'Parcours', 'FAQ': 'FAQ', 'Contact': 'Contact', 'Navigation': 'Navigation', 'Portfolio': 'Portfolio', 'Tech Stack': 'Technologies', 'Education': 'Formation', 'Certifications': 'Certifications', 'Let\'s Talk →': 'Parlons de votre projet →', 'Available for Freelance': 'Disponible pour des missions freelance', '// Hello, I\'m': '// Bonjour, je suis', 'Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,': 'Ingénieur logiciel, développeur full-stack, designer UX, ingénieur de prompts,', 'and Content Creator': 'et créateur de contenu', 'View My Work': 'Voir mes projets', 'Full-Stack and AI': 'Full-stack et IA', '// What I do': '// Ce que je fais', 'What I': 'Ce que je', 'Do': 'fais', 'Digital solution': 'Solutions numériques', 'provider': 'sur mesure', 'I build': 'Je crée', ' experiences with clean': ' des expériences haut de gamme avec un code', 'and scalable code from concept to launch,': 'évolutif, de la conception au lancement,', 'shaped around your goals at every step.': 'en fonction de vos objectifs à chaque étape.', 'Book a Call': 'Réserver un appel', 'Who\'s behind': 'Qui est derrière', 'One simple mission: turning ideas into impactful products.': 'Une mission simple : transformer les idées en produits utiles.', 'Services': 'Services', 'Tailored solutions for every need.': 'Des solutions adaptées à chaque besoin.', 'What I ': 'Ce que je ', 'Recent ': 'Projets récents', 'Projects': 'Projets', 'Work that speaks for itself.': 'Des réalisations qui parlent d’elles-mêmes.', 'Background & ': 'Parcours et ', 'Education': 'formation', 'A journey shaped by projects and continuous learning.': 'Un parcours construit grâce aux projets et à l’apprentissage continu.', 'Academic background': 'Parcours académique', 'Professional credentials': 'Certifications professionnelles', 'The technologies I use every day.': 'Les technologies que j’utilise au quotidien.', 'Tools & ': 'Outils et ', 'Technologies': 'technologies', 'Frequently Asked ': 'Questions fréquentes', 'Questions': 'Questions', 'Everything you want to know.': 'Tout ce que vous souhaitez savoir.', 'What are your delivery timelines?': 'Quels sont vos délais de livraison ?', 'What types of projects do you take on?': 'Quels types de projets acceptez-vous ?', 'How does the collaboration process work?': 'Comment se déroule la collaboration ?', 'Do you offer maintenance after launch?': 'Proposez-vous une maintenance après le lancement ?', 'Do you work with international clients?': 'Travaillez-vous avec des clients à l’international ?', 'Let\'s Talk About ': 'Parlons de ', 'Your Project': 'votre projet', 'Got an idea? A need? I\'m all ears.': 'Une idée ou un besoin ? Je vous écoute.', 'Send Me a Message': 'Envoyez-moi un message', 'Response within 24h': 'Réponse sous 24 h', 'Full Name': 'Nom complet', 'Your name': 'Votre nom', 'Subject': 'Sujet', 'What\'s this about?': 'Quel est l’objet de votre message ?', 'Message': 'Message', 'Describe your project, goals...': 'Décrivez votre projet et vos objectifs…', 'Send Message': 'Envoyer le message', 'Prefer a direct conversation?': 'Vous préférez en parler directement ?', 'Email me': 'M’écrire', 'Message on WhatsApp': 'Écrire sur WhatsApp', 'Book an intro call': 'Réserver un appel découverte', 'Ready to Start ?': 'Prêt à commencer ?', 'Amazing': 'Extraordinaire', ' Together.': ' ensemble.', 'Ready to bring your project to life? Let\'s talk over a virtual coffee.': 'Prêt à donner vie à votre projet ? Parlons-en autour d’un café virtuel.', 'Start a Project': 'Démarrer un projet', 'Schedule a Call': 'Planifier un appel', 'Navigation': 'Navigation', 'Remote, worldwide': 'À distance, partout dans le monde', 'A 30-minute slot to discuss your project.': 'Un créneau de 30 minutes pour parler de votre projet.', 'Made with ': 'Créé avec ', ' from Remote, Worldwide': ' à distance, partout dans le monde', 'Choose language': 'Choisir la langue'
                 },
                 ht: {
                     'Skip to main content': 'Ale nan kontni prensipal', 'About': 'Sou mwen', 'Services': 'Sèvis', 'Work': 'Travay', 'Experience': 'Eksperyans', 'FAQ': 'Kesyon', 'Contact': 'Kontak', 'Navigation': 'Navigasyon', 'Portfolio': 'Pwojè', 'Tech Stack': 'Teknoloji', 'Education': 'Edikasyon', 'Certifications': 'Sètifikasyon', 'Let\'s Talk →': 'Ann pale sou pwojè a →', 'Available for Freelance': 'M disponib pou travay endepandan', '// Hello, I\'m': '// Bonjou, mwen se', 'Software Engineer, Full-Stack Developer, UX Designer, Prompt Engineer,': 'Enjenyè lojisyèl, devlopè full-stack, designer UX, enjenyè prompt,', 'and Content Creator': 'ak kreyatè kontni', 'View My Work': 'Gade travay mwen', 'Full-Stack and AI': 'Full-stack ak entèlijans atifisyèl', '// What I do': '// Sa m fè', 'What I': 'Sa m', 'Do': 'fè', 'Digital solution': 'Solisyon dijital', 'provider': 'pou biznis ou', 'I build': 'Mwen kreye', ' experiences with clean': ' eksperyans kalite siperyè ak kòd pwòp', 'and scalable code from concept to launch,': 'ak kòd ki ka grandi, depi lide rive lansman,', 'shaped around your goals at every step.': 'dapre objektif ou nan chak etap.', 'Book a Call': 'Pran randevou', 'Who\'s behind': 'Ki moun ki dèyè', 'One simple mission: turning ideas into impactful products.': 'Yon sèl misyon: transfòme lide an pwodwi ki itil.', 'Tailored solutions for every need.': 'Solisyon ki adapte ak chak bezwen.', 'Recent ': 'Dènye', 'Projects': 'Pwojè', 'Work that speaks for itself.': 'Travay ki montre sa li kapab fè.', 'Background & ': 'Eksperyans ak ', 'A journey shaped by projects and continuous learning.': 'Yon chemen ki bati ak pwojè ak aprantisaj san rete.', 'Academic background': 'Fòmasyon akademik', 'Professional credentials': 'Sètifikasyon pwofesyonèl', 'The technologies I use every day.': 'Teknoloji mwen itilize chak jou.', 'Tools & ': 'Zouti ak ', 'Technologies': 'Teknoloji', 'Frequently Asked ': 'Kesyon yo poze souvan', 'Questions': 'Kesyon', 'Everything you want to know.': 'Tout sa ou ta renmen konnen.', 'What are your delivery timelines?': 'Konbyen tan sa pran pou fini yon pwojè?', 'What types of projects do you take on?': 'Ki kalite pwojè ou travay sou yo?', 'How does the collaboration process work?': 'Kijan travay ansanm lan fèt?', 'Do you offer maintenance after launch?': 'Èske ou ofri antretyen apre lansman?', 'Do you work with international clients?': 'Èske ou travay ak kliyan entènasyonal?', 'Let\'s Talk About ': 'Ann pale sou ', 'Your Project': 'pwojè ou a', 'Got an idea? A need? I\'m all ears.': 'Ou gen yon lide oswa yon bezwen? M ap koute w.', 'Send Me a Message': 'Voye yon mesaj ban mwen', 'Response within 24h': 'M ap reponn nan 24 èdtan', 'Full Name': 'Non konplè', 'Your name': 'Non ou', 'Subject': 'Sijè', 'What\'s this about?': 'Ki sijè mesaj la?', 'Message': 'Mesaj', 'Describe your project, goals...': 'Dekri pwojè w la ak objektif ou…', 'Send Message': 'Voye mesaj la', 'Prefer a direct conversation?': 'Ou pito pale dirèkteman?', 'Email me': 'Voye imèl ban mwen', 'Message on WhatsApp': 'Ekri m sou WhatsApp', 'Book an intro call': 'Pran yon randevou pou n fè konesans', 'Ready to Start ?': 'Ou pare pou kòmanse?', 'Amazing': 'Bèl bagay', ' Together.': ' ansanm.', 'Ready to bring your project to life? Let\'s talk over a virtual coffee.': 'Ou pare pou bay pwojè w la lavi? Ann pale pandan yon ti kafe vityèl.', 'Start a Project': 'Kòmanse yon pwojè', 'Schedule a Call': 'Planifye yon apèl', 'Remote, worldwide': 'A distans, nenpòt kote nan mond lan', 'A 30-minute slot to discuss your project.': 'Yon randevou 30 minit pou n pale de pwojè w la.', 'Made with ': 'Fèt ak ', ' from Remote, Worldwide': ' a distans, nenpòt kote nan mond lan', 'Choose language': 'Chwazi lang lan'
@@ -2286,18 +2377,46 @@
             });
             Object.assign(copy.fr, { 'My': 'Mes', 'Projects': 'projets', 'Selected work, built with care.': 'Une sélection de projets réalisés avec soin.', 'All Projects': 'Tous les projets', 'E-learning': 'Formation en ligne', 'Non-Profit': 'À but non lucratif', 'Personal Brand': 'Marque personnelle', 'Filter projects': 'Filtrer les projets', 'Speak With Jovany': 'Speak With Jovany', 'A personal portfolio website for the founder of LIMBIZ, showcasing his story, work, and professional vision.': 'Un site portfolio personnel pour le fondateur de LIMBIZ, présentant son parcours, son travail et sa vision professionnelle.', 'Portfolio': 'Portfolio', 'Web Design': 'Design web', 'Visit project': 'Visiter le projet', 'CustomifyPro: Product Personalization': 'CustomifyPro : personnalisation de produits', 'A SaaS platform for managing personalized product orders across Shopify, TikTok Shop, and Walmart.': 'Une plateforme SaaS pour gérer les commandes de produits personnalisés sur Shopify, TikTok Shop et Walmart.', 'Visit CustomifyPro': 'Visiter CustomifyPro' });
             Object.assign(copy.ht, { 'My': 'Pwojè', 'Projects': 'mwen', 'Selected work, built with care.': 'Men kèk pwojè mwen reyalize ak anpil swen.', 'All Projects': 'Tout pwojè yo', 'E-learning': 'Aprantisaj sou entènèt', 'Non-Profit': 'San bi likratif', 'Personal Brand': 'Mak pèsonèl', 'Filter projects': 'Filtre pwojè yo', 'Speak With Jovany': 'Speak With Jovany', 'A personal portfolio website for the founder of LIMBIZ, showcasing his story, work, and professional vision.': 'Yon pòtfolyo pèsonèl pou fondatè LIMBIZ la, ki prezante istwa li, travay li ak vizyon pwofesyonèl li.', 'Portfolio': 'Pòtfolyo', 'Web Design': 'Konsepsyon sit entènèt', 'Visit project': 'Vizite pwojè a', 'CustomifyPro: Product Personalization': 'CustomifyPro: Pèsonalizasyon pwodwi', 'A SaaS platform for managing personalized product orders across Shopify, TikTok Shop, and Walmart.': 'Yon platfòm SaaS pou jere kòmand pwodwi pèsonalize sou Shopify, TikTok Shop ak Walmart.', 'Visit CustomifyPro': 'Vizite CustomifyPro' });
+            const dialogCopy = {
+                en: { kicker: 'LANGUAGE PREFERENCE', title: 'Choose your language', message: function (name) { return 'Your browser suggests ' + name + '. Choose the language you would like to use.'; }, recommended: 'Recommended', continue: 'Continue in', close: 'Close language selection', group: 'Choose a language' },
+                fr: { kicker: 'PRÉFÉRENCE DE LANGUE', title: 'Choisissez votre langue', message: function (name) { return 'Votre navigateur suggère ' + name + '. Choisissez la langue que vous souhaitez utiliser.'; }, recommended: 'Recommandée', continue: 'Continuer en', close: 'Fermer le choix de langue', group: 'Choisir une langue' },
+                ht: { kicker: 'PREFERANS LANG', title: 'Chwazi lang ou', message: function (name) { return 'Navigatè w sijere ' + name + '. Chwazi lang ou ta renmen itilize a.'; }, recommended: 'Rekòmande', continue: 'Kontinye an', close: 'Fèmen chwa lang lan', group: 'Chwazi yon lang' }
+            };
+            const languageNames = {
+                en: { en: 'English', fr: 'French', ht: 'Haitian Creole' },
+                fr: { en: 'anglais', fr: 'français', ht: 'créole haïtien' },
+                ht: { en: 'Angle', fr: 'franse', ht: 'kreyòl ayisyen' }
+            };
             const sourceTitle = document.title;
             const sourceDescription = document.querySelector('meta[name="description"]')?.content || '';
+            const seo = {
+                en: { title: sourceTitle, description: sourceDescription, socialTitle: 'Nicolas Abraham Nicolson | Full-Stack Developer in Haiti', socialDescription: 'Haiti-based software engineer and UX designer building full-stack websites, web apps, and AI-powered digital products.', locale: 'en_US' },
+                fr: { title: 'Nicolas Abraham Nicolson | Développeur full-stack en Haïti', description: 'Nicolas Abraham Nicolson conçoit des sites web, des applications et des expériences numériques pour des clients partout dans le monde.', socialTitle: 'Nicolas Abraham Nicolson | Développeur full-stack en Haïti', socialDescription: 'Ingénieur logiciel et designer UX en Haïti, spécialisé dans les sites web, applications et produits numériques.', locale: 'fr_FR' },
+                ht: { title: 'Nicolas Abraham Nicolson | Enjenyè lojisyèl ann Ayiti', description: 'Nicolas Abraham Nicolson kreye sit entènèt, aplikasyon ak eksperyans dijital pou kliyan ann Ayiti ak toupatou nan mond lan.', socialTitle: 'Nicolas Abraham Nicolson | Enjenyè lojisyèl ann Ayiti', socialDescription: 'Enjenyè lojisyèl ak designer UX ann Ayiti, ki bati sit entènèt, aplikasyon ak pwodwi dijital.', locale: 'ht_HT' }
+            };
+            const languageDialog = document.getElementById('languageDialog');
+            const languageDialogKicker = document.getElementById('languageDialogKicker');
+            const languageDialogTitle = document.getElementById('languageDialogTitle');
+            const languageDialogMessage = document.getElementById('languageDialogMessage');
+            const languageDialogConfirm = document.getElementById('languageDialogConfirm');
+            const languageDialogClose = document.getElementById('languageDialogClose');
+            const languageChoices = Array.from(document.querySelectorAll('[data-language-choice]'));
+            const languageNamesByCode = { en: 'English', fr: 'Français', ht: 'Kreyòl ayisyen' };
+            const initialLanguageState = window.__nicolabsLanguageState || { language: 'en', detected: 'en', hasPreference: false };
+            let selectedDialogLanguage = initialLanguageState.language;
+            let updateLanguageDialog = function () {};
             const textNodes = [];
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
                 const node = walker.currentNode;
-                if (!node.parentElement.closest('script, style, option, textarea')) textNodes.push({ node: node, source: node.nodeValue });
+                if (!node.parentElement.closest('script, style, option, textarea, .language-dialog')) textNodes.push({ node: node, source: node.nodeValue });
             }
             const placeholders = Array.from(document.querySelectorAll('[placeholder]')).map(function (el) {
                 return { el: el, text: el.getAttribute('placeholder') };
             });
-            function setLanguage(language) {
+            function setLanguage(language, options) {
+                language = Object.prototype.hasOwnProperty.call(copy, language) ? language : 'en';
+                const persist = Boolean(options && options.persist);
                 const table = copy[language] || {};
                 document.documentElement.lang = language;
                 textNodes.forEach(function (item) {
@@ -2319,17 +2438,87 @@
                     select.value = language;
                     select.setAttribute('aria-label', table['Choose language'] || 'Choose language');
                 });
-                document.title = language === 'fr' ? 'NicoLabs.space | Nicolas Abraham Nicolson — Portfolio' : language === 'ht' ? 'NicoLabs.space | Pòtfolyo Nicolas Abraham Nicolson' : sourceTitle;
-                const description = document.querySelector('meta[name="description"]');
-                if (description) description.content = language === 'fr' ? 'Nicolas Abraham Nicolson conçoit des sites web, des applications et des expériences numériques.' : language === 'ht' ? 'Nicolas Abraham Nicolson kreye sit entènèt, aplikasyon ak eksperyans dijital.' : sourceDescription;
-                try { localStorage.setItem('nicolabs-language', language); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+                const metadata = seo[language];
+                document.title = metadata.title;
+                const updateMeta = function (selector, value) {
+                    const element = document.querySelector(selector);
+                    if (element) element.setAttribute('content', value);
+                };
+                updateMeta('meta[name="description"]', metadata.description);
+                updateMeta('meta[property="og:title"]', metadata.socialTitle);
+                updateMeta('meta[property="og:description"]', metadata.socialDescription);
+                updateMeta('meta[property="og:locale"]', metadata.locale);
+                updateMeta('meta[name="twitter:title"]', metadata.socialTitle);
+                updateMeta('meta[name="twitter:description"]', metadata.socialDescription);
+                const structuredData = document.querySelector('script[type="application/ld+json"]');
+                if (structuredData) {
+                    try {
+                        const schema = JSON.parse(structuredData.textContent);
+                        schema.name = metadata.socialTitle;
+                        schema.description = metadata.description;
+                        if (schema.mainEntity) schema.mainEntity.description = metadata.description;
+                        structuredData.textContent = JSON.stringify(schema);
+                    } catch (error) { /* Keep the original structured data if parsing fails. */ }
+                }
+                if (languageDialog && languageDialog.open) updateLanguageDialog();
+                if (persist) {
+                    try { localStorage.setItem('nicolabs-language', language); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+                }
             }
-            document.querySelectorAll('[data-language-select]').forEach(function (select) {
-                select.addEventListener('change', function () { setLanguage(select.value); });
+            updateLanguageDialog = function () {
+                if (!languageDialog) return;
+                const language = document.documentElement.lang;
+                const strings = dialogCopy[language] || dialogCopy.en;
+                const detected = initialLanguageState.detected || 'en';
+                languageDialog.setAttribute('lang', language);
+                languageDialogKicker.textContent = strings.kicker;
+                languageDialogTitle.textContent = strings.title;
+                languageDialogMessage.textContent = strings.message(languageNames[language][detected] || languageNames.en.en);
+                languageDialogClose.setAttribute('aria-label', strings.close);
+                languageDialog.querySelector('.language-dialog-options').setAttribute('aria-label', strings.group);
+                languageChoices.forEach(function (choice) {
+                    const code = choice.getAttribute('data-language-choice');
+                    const recommended = choice.querySelector('.language-choice-recommended');
+                    choice.setAttribute('aria-pressed', String(code === selectedDialogLanguage));
+                    recommended.hidden = code !== detected;
+                    recommended.textContent = code === detected ? strings.recommended : '';
+                });
+                languageDialogConfirm.textContent = strings.continue + ' ' + languageNamesByCode[selectedDialogLanguage];
+            };
+            const commitLanguage = function (language) {
+                selectedDialogLanguage = language;
+                setLanguage(language, { persist: true });
+                if (languageDialog && languageDialog.open) languageDialog.close();
+            };
+            languageChoices.forEach(function (choice) {
+                choice.addEventListener('click', function () {
+                    selectedDialogLanguage = choice.getAttribute('data-language-choice');
+                    updateLanguageDialog();
+                });
             });
-            let savedLanguage = 'en';
-            try { savedLanguage = localStorage.getItem('nicolabs-language') || 'en'; } catch (error) { /* Use English when storage is unavailable. */ }
-            setLanguage(copy[savedLanguage] ? savedLanguage : 'en');
+            languageDialogConfirm.addEventListener('click', function () { commitLanguage(selectedDialogLanguage); });
+            languageDialogClose.addEventListener('click', function () { commitLanguage(selectedDialogLanguage); });
+            languageDialog.addEventListener('cancel', function (event) {
+                event.preventDefault();
+                commitLanguage(selectedDialogLanguage);
+            });
+            languageDialog.addEventListener('click', function (event) {
+                if (event.target === languageDialog) commitLanguage(selectedDialogLanguage);
+            });
+            document.querySelectorAll('[data-language-select]').forEach(function (select) {
+                select.addEventListener('change', function () {
+                    selectedDialogLanguage = select.value;
+                    setLanguage(select.value, { persist: true });
+                    if (languageDialog.open) languageDialog.close();
+                });
+            });
+            setLanguage(initialLanguageState.language, { persist: false });
+            document.documentElement.classList.remove('i18n-pending');
+            if (!initialLanguageState.hasPreference && languageDialog && typeof languageDialog.showModal === 'function') {
+                selectedDialogLanguage = initialLanguageState.detected || 'en';
+                updateLanguageDialog();
+                languageDialog.showModal();
+            }
         })();
     </script>
     <script>
