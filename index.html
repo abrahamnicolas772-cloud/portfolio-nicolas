@@ -923,6 +923,7 @@
                 padding: calc(78px + env(safe-area-inset-top)) 0 24px !important;
                 background: radial-gradient(ellipse at 50% 38%, rgba(0,245,160,.13), transparent 42%), radial-gradient(ellipse at 50% 100%, rgba(108,92,231,.12), transparent 50%), #07070d !important;
             }
+            #binaryCanvas { z-index: 2 !important; opacity: .9; }
             .hero-grid { 
                 display: flex !important; 
                 flex-direction: column !important; 
@@ -974,10 +975,8 @@
             }
             .hero-mobile-content h1 > .highlight { display: block; }
             .mobile-last-name { display: block; }
-            .mobile-hero-photo { position: relative; isolation: isolate; display: grid; place-items: end center; width: clamp(150px, 46vw, 205px); height: clamp(170px, 48vw, 215px); margin: 7px auto 10px; }
-            .mobile-hero-photo::before { content: ''; position: absolute; z-index: -1; inset: 14px 8px 0; border: 1px solid rgba(0,245,160,.2); border-radius: 48% 48% 22px 22px; background: radial-gradient(ellipse at 50% 42%, rgba(0,245,160,.18), transparent 68%), linear-gradient(160deg, rgba(31,53,74,.65), rgba(8,12,20,.3)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 30px rgba(0,245,160,.1); }
-            .mobile-hero-photo::after { content: ''; position: absolute; z-index: -1; inset: 5px 1px -7px; border: 1px solid rgba(110,130,255,.16); border-radius: 48% 48% 24px 24px; transform: rotate(5deg); }
-            .mobile-hero-photo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 13px 18px rgba(0,0,0,.38)); }
+            .mobile-hero-photo { display: grid; place-items: end center; width: clamp(205px, 62vw, 275px); height: clamp(220px, 64vw, 290px); margin: 4px auto 8px; }
+            .mobile-hero-photo img { width: auto; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(0,0,0,.42)); }
             .hero-mobile-content h2 {
                 max-width: 13ch;
                 margin: 2px auto 9px;
@@ -1686,7 +1685,7 @@
                     const rect = canvas.parentElement.getBoundingClientRect();
                     width = canvas.width = rect.width || window.innerWidth;
                     height = canvas.height = rect.height || window.innerHeight;
-                    fontSize = Math.min(width / 80, 18);
+                    fontSize = window.innerWidth <= 768 ? Math.max(10, Math.min(width / 35, 16)) : Math.min(width / 80, 18);
                     columns = Math.floor(width / fontSize);
                     drops = [];
                     for (let i = 0; i < columns; i++) drops[i] = Math.random() * -100;
