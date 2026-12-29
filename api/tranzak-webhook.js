@@ -83,7 +83,6 @@ async function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
   const downloadUrl = createDownloadUrl({ packageId, transactionId, email });
   const packageName = complete ? 'Pakè Konplè' : 'Pakè PDF';
-  const price = complete ? '$30' : '$15';
   const sender = getEmailSender();
   if (!sender) throw new Error('EMAIL_FROM must be a valid Gmail sender address.');
   const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
@@ -96,46 +95,9 @@ async function sendEmail({ email, packageId, transactionId }) {
   const result = await transporter.sendMail({
     from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
-    subject: `Pakè ou a pare · Coding from Zero ${price}`,
-    text: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ekspire nan 7 jou epi li sèvi yon sèl fwa. Pa pataje li.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
-    html: `<!doctype html>
-<html lang="ht">
-<body style="margin:0;padding:0;background:#eaf0f4;font-family:Arial,Helvetica,sans-serif;color:#13263d">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">Pakè ${packageName} ou a pare. Louvri imel la pou telechaje Coding from Zero.</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#eaf0f4;padding:28px 12px">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #dce5eb;border-radius:18px;overflow:hidden;box-shadow:0 18px 48px rgba(16,34,54,.12)">
-        <tr><td height="4" style="height:4px;background:#28d59a;font-size:0;line-height:0">&nbsp;</td></tr>
-        <tr><td style="padding:20px 28px;background:#0b1a30">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
-            <td><img src="https://nicolabs.space/logo.png" alt="NicoLabs" width="112" height="44" style="display:block;width:112px;height:44px;object-fit:contain;border:0"></td>
-            <td align="right" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a7b7c8">Coding from Zero<br><span style="color:#55d9aa;letter-spacing:.04em">Gid pratik pou kòmanse</span></td>
-          </tr></table>
-        </td></tr>
-        <tr><td style="padding:24px 30px 0;text-align:center">
-          <h1 style="margin:0;color:#10213b;font-size:30px;line-height:1.15;letter-spacing:-.03em">Aksè ou pare.</h1>
-          <p style="margin:10px auto 0;max-width:430px;color:#617287;font-size:14px;line-height:1.7">Mèsi paske ou chwazi Coding from Zero. Resous ou yo pare pou telechaje.</p>
-        </td></tr>
-        <tr><td align="center" style="padding:20px 24px 8px"><img src="https://nicolabs.space/CodingFromZero-Mockup-v4.png" alt="Liv Coding from Zero ak mockup telefòn" width="430" style="display:block;width:100%;max-width:430px;height:auto;border:0;border-radius:12px"></td></tr>
-        <tr><td style="padding:18px 30px 30px">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border:1px solid #dfe8ed;border-radius:12px;background:#f7fafb"><tr>
-            <td style="padding:16px 18px"><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#718397">Pakè ou chwazi a</div><div style="margin-top:5px;font-size:16px;font-weight:700;color:#12243d">${escapeHtml(packageName)}</div><div style="margin-top:4px;font-size:12px;color:#66788b">${complete ? 'Ebook, kòd sous ak bonus' : 'Ebook PDF an Kreyòl ak egzèsis'}</div></td>
-            <td align="right" style="padding:16px 18px;font-size:19px;font-weight:700;color:#087c56;white-space:nowrap">${price}</td>
-          </tr></table>
-          <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:20px auto 0"><tr><td align="center" bgcolor="#10ad72" style="border-radius:10px"><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;padding:15px 26px;border:1px solid #10ad72;border-radius:10px;color:#fff;text-decoration:none;font-size:14px;font-weight:700">Louvri download prive a&nbsp; →</a></td></tr></table>
-          <p style="margin:14px 0 0;text-align:center;color:#7b8998;font-size:11px;line-height:1.6">Lyen an ekspire nan 7 jou epi li ka sèvi yon sèl fwa. Kenbe li prive; premye download konfime a ap konsome aksè a.</p>
-        </td></tr>
-        <tr><td style="padding:18px 28px;border-top:1px solid #e8eef2;background:#f8fafb">
-          <p style="margin:0 0 7px;color:#718195;font-size:11px;line-height:1.6">Si bouton an pa ouvri, sèvi ak lyen sa a:</p>
-          <p style="margin:0;word-break:break-all;font-size:11px;line-height:1.6"><a href="${escapeHtml(downloadUrl)}" style="color:#087c56;text-decoration:underline">${escapeHtml(downloadUrl)}</a></p>
-          <p style="margin:12px 0 0;color:#99a5b1;font-size:10px">Referans acha: ${escapeHtml(transactionId)}</p>
-        </td></tr>
-        <tr><td align="center" style="padding:16px 24px;background:#0b1a30;color:#a7b7c8;font-size:11px">Mèsi paske w ap aprann ak <span style="color:#55d9aa">NicoLabs</span>.</td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`,
+    subject: `Coding from Zero: your ${complete ? 'Complete Pack' : 'PDF'} is ready`,
+    text: `Bonjou,\n\nMèsi pou acha Coding from Zero. Pakè ${packageName} ou a pare.\n\nTelechaje li isit la: ${downloadUrl}\n\nLyen sa a ekspire nan 7 jou epi li sèvi yon sèl fwa.\n\nNicoLabs`,
+    html: `<div style="margin:0 auto;max-width:560px;padding:28px 20px;font-family:Arial,Helvetica,sans-serif;color:#14243b;line-height:1.6"><div style="height:4px;background:#20c997;border-radius:4px"></div><p style="margin:24px 0 6px;color:#16835f;font-size:13px;font-weight:bold">NICOLABS · CODING FROM ZERO</p><h1 style="margin:0 0 10px;font-size:25px;line-height:1.25">Pakè ou a pare.</h1><p style="margin:0 0 18px">Mèsi pou acha a. Pakè ${escapeHtml(packageName)} ou a pare pou telechaje.</p><p style="margin:24px 0"><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;padding:12px 20px;border-radius:8px;background:#13875f;color:#fff;text-decoration:none;font-weight:bold">Telechaje Coding from Zero</a></p><p style="margin:0;color:#526276;font-size:13px">Lyen an ekspire nan 7 jou epi li sèvi yon sèl fwa.</p><p style="margin:18px 0 0;color:#8a96a3;font-size:11px">Referans acha: ${escapeHtml(transactionId)}</p></div>`,
     messageId: `<${idempotencyUuid(transactionId)}@nicolabs.space>`,
     headers: { 'X-Coding-From-Zero-Transaction': transactionId },
   });
