@@ -1,6 +1,6 @@
 const crypto = require('node:crypto');
 const { get } = require('@vercel/blob');
-const { sendTransactionalEmail } = require('../lib/brevo-mailer');
+const nodemailer = require('nodemailer');
 
 const PRIVATE_ASSETS = {
   pdf: 'coding-from-zero/ebook.pdf',
@@ -85,12 +85,20 @@ async function sendEmail({ email, packageId, transactionId }) {
   const packageName = complete ? 'Pakè Konplè' : 'Pakè PDF';
   const price = complete ? '$30' : '$15';
   const sender = getEmailSender();
-  const result = await sendTransactionalEmail({
-    sender,
+  if (!sender) throw new Error('EMAIL_FROM must be a valid Gmail sender address.');
+  const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
+  if (!appPassword) throw new Error('GMAIL_APP_PASSWORD is not configured.');
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com', port: 465, secure: true,
+    auth: { user: sender.email, pass: appPassword },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
+  });
+  const result = await transporter.sendMail({
+    from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
     subject: `Pakè ou a pare · Coding from Zero ${price}`,
-    textContent: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ekspire nan 7 jou epi li sèvi yon sèl fwa. Pa pataje li.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
-    htmlContent: `<!doctype html>
+    text: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ekspire nan 7 jou epi li sèvi yon sèl fwa. Pa pataje li.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
+    html: `<!doctype html>
 <html lang="ht">
 <body style="margin:0;padding:0;background:#eaf0f4;font-family:Arial,Helvetica,sans-serif;color:#13263d">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0">Pakè ${packageName} ou a pare. Louvri imel la pou telechaje Coding from Zero.</div>
@@ -128,10 +136,10 @@ async function sendEmail({ email, packageId, transactionId }) {
   </table>
 </body>
 </html>`,
+    messageId: `<${idempotencyUuid(transactionId)}@nicolabs.space>`,
     headers: { 'X-Coding-From-Zero-Transaction': transactionId },
-    tags: ['coding-from-zero', 'ebook-delivery'],
   });
-  console.info('Brevo accepted ebook delivery email', { transactionId, packageId, messageId: result.messageId });
+  console.info('Gmail SMTP accepted ebook delivery email', { transactionId, packageId, messageId: result.messageId });
 }
 
 module.exports = async function tranzakWebhook(req, res) {
@@ -163,7 +171,7 @@ module.exports = async function tranzakWebhook(req, res) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
-  if (!process.env.BREVO_API_KEY || !process.env.DOWNLOAD_LINK_SECRET || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!process.env.GMAIL_APP_PASSWORD || !process.env.DOWNLOAD_LINK_SECRET || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
     return res.status(503).json({ error: 'Delivery is not configured yet.' });
   }

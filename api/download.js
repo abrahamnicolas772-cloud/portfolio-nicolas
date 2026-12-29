@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { get, put } = require('@vercel/blob');
-const { sendTransactionalEmail } = require('../lib/brevo-mailer');
+const nodemailer = require('nodemailer');
 
 const ASSETS = {
   pdf: { path: 'coding-from-zero/ebook.pdf', filename: 'Coding-From-Zero-PDF.pdf', type: 'application/pdf' },
@@ -101,16 +101,22 @@ function getSender() {
 
 async function sendCode(email, code, transactionId) {
   const sender = getSender();
-  const result = await sendTransactionalEmail({
-    sender,
+  const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
+  if (!sender || !appPassword) throw new Error('Gmail SMTP delivery is not configured.');
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com', port: 465, secure: true,
+    auth: { user: sender.email, pass: appPassword },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
+  });
+  const result = await transporter.sendMail({
+    from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
     subject: 'Kòd sekirite pou Coding from Zero',
-    textContent: `Men kòd sekirite pou telechaje acha Coding from Zero ou a: ${code}\n\nKòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.`,
-    htmlContent: `<div style="margin:0;padding:32px;background:#eef3f7;font:16px Arial,sans-serif;color:#10243c"><div style="max-width:480px;margin:auto;padding:32px;border:1px solid #dbe4eb;border-radius:16px;background:white"><p style="color:#087c56;font-size:11px;font-weight:bold;letter-spacing:2px">NICOLABS · CODING FROM ZERO</p><h1 style="font-size:24px">Konfime aksè ou</h1><p>Antre kòd sekirite sa a pou kontinye ak download acha ou a.</p><p style="margin:24px 0;padding:18px;border-radius:12px;background:#f2f7f5;color:#087c56;text-align:center;font-size:32px;font-weight:bold;letter-spacing:8px">${code}</p><p style="color:#66788b;font-size:13px">Kòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.</p></div></div>`,
-    tags: ['coding-from-zero', 'download-verification'],
+    text: `Men kòd sekirite pou telechaje acha Coding from Zero ou a: ${code}\n\nKòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.`,
+    html: `<div style="margin:0;padding:32px;background:#eef3f7;font:16px Arial,sans-serif;color:#10243c"><div style="max-width:480px;margin:auto;padding:32px;border:1px solid #dbe4eb;border-radius:16px;background:white"><p style="color:#087c56;font-size:11px;font-weight:bold;letter-spacing:2px">NICOLABS · CODING FROM ZERO</p><h1 style="font-size:24px">Konfime aksè ou</h1><p>Antre kòd sekirite sa a pou kontinye ak download acha ou a.</p><p style="margin:24px 0;padding:18px;border-radius:12px;background:#f2f7f5;color:#087c56;text-align:center;font-size:32px;font-weight:bold;letter-spacing:8px">${code}</p><p style="color:#66788b;font-size:13px">Kòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.</p></div></div>`,
     headers: { 'X-Coding-From-Zero-Transaction': transactionId },
   });
-  console.info('Brevo accepted ebook verification email', { transactionId, messageId: result.messageId });
+  console.info('Gmail SMTP accepted ebook verification email', { transactionId, messageId: result.messageId });
 }
 
 async function readForm(req) {
