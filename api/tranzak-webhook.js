@@ -66,19 +66,22 @@ function idempotencyUuid(transactionId) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-async function readPrivateAttachment(pathname) {
-  const blob = await get(pathname, { access: 'private' });
-  if (!blob || blob.statusCode !== 200) throw new Error('Private ebook attachment was not found.');
-  const chunks = [];
-  for await (const chunk of blob.stream) chunks.push(Buffer.from(chunk));
-  return Buffer.concat(chunks).toString('base64');
+function createDownloadUrl({ packageId, transactionId }) {
+  const expires = String(Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60);
+  const payload = `v1\n${packageId}\n${transactionId}\n${expires}`;
+  const signature = crypto.createHmac('sha256', process.env.DOWNLOAD_LINK_SECRET).update(payload).digest('hex');
+  const url = new URL('https://api.nicolabs.space/api/download');
+  url.searchParams.set('package', packageId);
+  url.searchParams.set('transaction', transactionId);
+  url.searchParams.set('expires', expires);
+  url.searchParams.set('signature', signature);
+  return url.toString();
 }
 
 async function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
-  const attachment = complete
-    ? { name: 'Coding-From-Zero-Pack-30.zip', content: await readPrivateAttachment(PRIVATE_ASSETS.complete) }
-    : { name: 'Coding-From-Zero-PDF.pdf', content: await readPrivateAttachment(PRIVATE_ASSETS.pdf) };
+  const downloadUrl = createDownloadUrl({ packageId, transactionId });
+  const fileName = complete ? 'Coding-From-Zero-Pack-30.zip' : 'Coding-From-Zero-PDF.pdf';
   const sender = getEmailSender();
   if (!sender) throw new Error('EMAIL_FROM must be a valid Gmail sender address.');
   const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
@@ -96,12 +99,8 @@ async function sendEmail({ email, packageId, transactionId }) {
     from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
     subject: 'Acha Coding from Zero ou konfime',
-    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
-    attachments: [{
-      filename: attachment.name,
-      content: Buffer.from(attachment.content, 'base64'),
-      contentType: 'application/octet-stream',
-    }],
+    text: `Mèsi pou acha ou! Telechaje ${fileName} la nan lyen sa a: ${downloadUrl}\n\nLyen an ap fonksyone pandan 30 jou. Referans peman: ${transactionId}`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Pakè ou achte a pare pou telechaje:</p><p><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;padding:13px 20px;border-radius:9px;background:#12b879;color:#fff;text-decoration:none;font-weight:700">Telechaje pakè a</a></p><p>Lyen an ap fonksyone pandan 30 jou.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
     messageId: `<${idempotencyUuid(transactionId)}@nicolabs.space>`,
     headers: { 'X-Coding-From-Zero-Transaction': transactionId },
   });
@@ -136,7 +135,7 @@ module.exports = async function tranzakWebhook(req, res) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
-  if (!process.env.GMAIL_APP_PASSWORD || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!process.env.GMAIL_APP_PASSWORD || !process.env.DOWNLOAD_LINK_SECRET || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
     return res.status(503).json({ error: 'Delivery is not configured yet.' });
   }
