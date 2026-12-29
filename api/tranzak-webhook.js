@@ -66,21 +66,22 @@ function idempotencyUuid(transactionId) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-function createDownloadUrl({ packageId, transactionId }) {
-  const expires = String(Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60);
-  const payload = `v1\n${packageId}\n${transactionId}\n${expires}`;
-  const signature = crypto.createHmac('sha256', process.env.DOWNLOAD_LINK_SECRET).update(payload).digest('hex');
+function createDownloadUrl({ packageId, transactionId, email }) {
+  const expires = Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60;
+  const payload = JSON.stringify({ packageId, transactionId, email, expires });
+  const key = crypto.createHash('sha256').update(process.env.DOWNLOAD_LINK_SECRET).digest();
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(payload, 'utf8'), cipher.final()]);
+  const token = [iv, cipher.getAuthTag(), encrypted].map((part) => part.toString('base64url')).join('.');
   const url = new URL('https://api.nicolabs.space/api/download');
-  url.searchParams.set('package', packageId);
-  url.searchParams.set('transaction', transactionId);
-  url.searchParams.set('expires', expires);
-  url.searchParams.set('signature', signature);
+  url.searchParams.set('token', token);
   return url.toString();
 }
 
 async function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
-  const downloadUrl = createDownloadUrl({ packageId, transactionId });
+  const downloadUrl = createDownloadUrl({ packageId, transactionId, email });
   const packageName = complete ? 'Pakè Konplè' : 'Pakè PDF';
   const price = complete ? '$30' : '$15';
   const sender = getEmailSender();
@@ -100,7 +101,7 @@ async function sendEmail({ email, packageId, transactionId }) {
     from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
     subject: `Pakè ou a pare · Coding from Zero ${price}`,
-    text: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ap fonksyone pandan 30 jou.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
+    text: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ekspire nan 7 jou epi li sèvi yon sèl fwa. Pa pataje li.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
     html: `<!doctype html>
 <html lang="ht">
 <body style="margin:0;padding:0;background:#eaf0f4;font-family:Arial,Helvetica,sans-serif;color:#13263d">
@@ -125,8 +126,8 @@ async function sendEmail({ email, packageId, transactionId }) {
             <td style="padding:16px 18px"><div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#718397">Pakè ou chwazi a</div><div style="margin-top:5px;font-size:16px;font-weight:700;color:#12243d">${escapeHtml(packageName)}</div><div style="margin-top:4px;font-size:12px;color:#66788b">${complete ? 'Ebook, kòd sous ak bonus' : 'Ebook PDF an Kreyòl ak egzèsis'}</div></td>
             <td align="right" style="padding:16px 18px;font-size:19px;font-weight:700;color:#087c56;white-space:nowrap">${price}</td>
           </tr></table>
-          <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:20px auto 0"><tr><td align="center" bgcolor="#10ad72" style="border-radius:10px"><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;padding:15px 26px;border:1px solid #10ad72;border-radius:10px;color:#fff;text-decoration:none;font-size:14px;font-weight:700">Telechaje pakè mwen an&nbsp; →</a></td></tr></table>
-          <p style="margin:14px 0 0;text-align:center;color:#7b8998;font-size:11px;line-height:1.6">Lyen prive sa a ap fonksyone pandan 30 jou.</p>
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:20px auto 0"><tr><td align="center" bgcolor="#10ad72" style="border-radius:10px"><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;padding:15px 26px;border:1px solid #10ad72;border-radius:10px;color:#fff;text-decoration:none;font-size:14px;font-weight:700">Louvri download prive a&nbsp; →</a></td></tr></table>
+          <p style="margin:14px 0 0;text-align:center;color:#7b8998;font-size:11px;line-height:1.6">Lyen an ekspire nan 7 jou epi li ka sèvi yon sèl fwa. Kenbe li prive; premye download konfime a ap konsome aksè a.</p>
         </td></tr>
         <tr><td style="padding:18px 28px;border-top:1px solid #e8eef2;background:#f8fafb">
           <p style="margin:0 0 7px;color:#718195;font-size:11px;line-height:1.6">Si bouton an pa ouvri, sèvi ak lyen sa a:</p>
