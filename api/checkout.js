@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 
 const PRODUCTS = {
-  pdf: { amount: 15, title: 'Coding from Zero — Pakè PDF' },
+  pdf: { amount: 20, title: 'Coding from Zero — Pakè PDF' },
   complete: { amount: 30, title: 'Coding from Zero — Pakè Konplè' },
 };
 const METHODS = new Set(['moncash', 'natcash', 'card']);
