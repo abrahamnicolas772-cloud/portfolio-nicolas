@@ -180,6 +180,7 @@
         .checkout-message[data-state="error"] { color: #b42318; }
         .checkout-note { margin: -5px 0 0; color: #738096; font-size: .67rem; }
         .mobile-buybar { display: none; }
+        #what-you-learn,#path-title,#projects-title,#packages-title,#purchase-card,#author-name { scroll-margin-top: 104px; }
         .cta { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 32px; padding: 25px 29px; border-radius: 16px; background: linear-gradient(120deg,#101d37,#19375b); color: #fff; }
         .cta h2 { color: #fff; font-size: 1.2rem; }
         .cta p { margin: 0; color: rgba(255,255,255,.68); font-size: .82rem; }
@@ -210,15 +211,15 @@
             .brand { grid-column: 1; grid-row: 1; }
             .brand img { height: 38px; }
             .nav-tools { grid-column: 2; grid-row: 1; justify-self: end; margin-left: 0; gap: 6px; }
-            .language-control { min-height: 32px; padding: 0 8px; border-color: rgba(16,33,63,.1); border-radius: 10px; background: rgba(255,255,255,.82); box-shadow: 0 2px 7px rgba(15,35,60,.04); }
+            .language-control { min-height: 38px; padding: 0 8px; border-color: rgba(16,33,63,.1); border-radius: 10px; background: rgba(255,255,255,.82); box-shadow: 0 2px 7px rgba(15,35,60,.04); }
             .language-control i { font-size: .7rem; }
             .language-control select { font-size: .59rem; }
-            .cart-link { width: 33px; height: 33px; border-color: rgba(8,128,84,.2); border-radius: 10px; background: linear-gradient(145deg,#effff7,#fff); color: #08764e; box-shadow: 0 3px 9px rgba(9,87,61,.08); font-size: .85rem; }
-            .mobile-menu-toggle { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 33px; height: 33px; padding: 0; border: 1px solid rgba(16,33,63,.1); border-radius: 10px; color: #10213f; background: linear-gradient(145deg,#fff,#f1f5f9); box-shadow: 0 3px 9px rgba(15,35,60,.07); font-size: .9rem; cursor: pointer; }
+            .cart-link { width: 40px; height: 40px; border-color: rgba(8,128,84,.2); border-radius: 10px; background: linear-gradient(145deg,#effff7,#fff); color: #08764e; box-shadow: 0 3px 9px rgba(9,87,61,.08); font-size: .85rem; }
+            .mobile-menu-toggle { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(16,33,63,.1); border-radius: 10px; color: #10213f; background: linear-gradient(145deg,#fff,#f1f5f9); box-shadow: 0 3px 9px rgba(15,35,60,.07); font-size: .9rem; cursor: pointer; }
             .mobile-menu-toggle[aria-expanded="true"] { border-color: rgba(8,128,84,.22); color: #08764e; background: #effff7; }
             .book-nav { position: absolute; top: calc(100% + 7px); right: 12px; z-index: 22; display: none; grid-template-columns: 1fr; gap: 3px; width: min(238px,calc(100vw - 24px)); min-width: 0; margin: 0; padding: 7px; border: 1px solid rgba(17,42,70,.1); border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: 0 16px 38px rgba(13,35,60,.18); backdrop-filter: blur(20px); }
             .topbar.menu-open .book-nav { display: grid; }
-            .book-nav a { display: flex; align-items: center; min-height: 37px; padding: 7px 10px; border: 1px solid transparent; border-radius: 10px; color: #66758a; background: transparent; font-size: .68rem; transition: color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
+            .book-nav a { display: flex; align-items: center; min-height: 44px; padding: 7px 10px; border: 1px solid transparent; border-radius: 10px; color: #66758a; background: transparent; font-size: .68rem; transition: color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease; }
             .book-nav a[aria-current="location"] { border-color: rgba(255,255,255,.9); color: #10213f; background: #fff; box-shadow: 0 2px 8px rgba(16,37,64,.1); }
             .book-nav a[href="#packages-title"] { color: #08764e; font-weight: 800; }
             .book-nav a[href="#packages-title"][aria-current="location"] { color: #fff; border-color: #102b47; background: linear-gradient(120deg,#10233f,#17415a); box-shadow: 0 3px 10px rgba(13,38,61,.17); }
@@ -293,7 +294,7 @@
             .footer-links { gap: 8px; }
             .footer-links a { font-size: .7rem; }
             .footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; font-size: .63rem; }
-            .checkout-dialog { width: 100%; max-width: none; max-height: min(92dvh,780px); margin: auto 0 0; border-radius: 23px 23px 0 0; }
+            .checkout-dialog { width: 100%; max-width: none; max-height: min(92dvh,780px); margin: auto 0 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 23px 23px 0 0; }
             .checkout-head { padding: 20px 19px 17px; }
             .checkout-form { gap: 13px; padding: 18px 19px calc(22px + env(safe-area-inset-bottom)); }
             .checkout-form input,.checkout-form select { min-height: 48px; font-size: 16px; }
@@ -372,7 +373,7 @@
         <div class="footer-main">
             <div class="footer-brand"><a href="/" aria-label="NicoLabs portfolio home"><img src="logo.png" alt="NicoLabs"></a><p>A practical first step into programming and web development, made for people learning from zero.</p></div>
             <div><h2 class="footer-heading">Explore the ebook</h2><nav class="footer-links" aria-label="Footer ebook navigation"><a href="#path-title">Learning path</a><a href="#projects-title">Practice projects</a><a href="#packages-title">Pricing and packages</a></nav></div>
-            <div><h2 class="footer-heading">NicoLabs</h2><nav class="footer-links" aria-label="Footer site navigation"><a href="/">Portfolio home</a><a href="#author-name">About the author</a><a href="#purchase">Purchase details</a></nav></div>
+            <div><h2 class="footer-heading">NicoLabs</h2><nav class="footer-links" aria-label="Footer site navigation"><a href="/">Portfolio home</a><a href="#author-name">About the author</a><a href="#purchase-card">Purchase details</a></nav></div>
         </div>
         <div class="footer-bottom"><span>© 2026 NicoLabs.space. All rights reserved.</span><a href="#ebook-title">Back to top ↑</a></div>
     </footer>
