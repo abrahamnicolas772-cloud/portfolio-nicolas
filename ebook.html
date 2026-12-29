@@ -3,6 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            const supported = ['en', 'fr', 'ht'];
+            const browserLanguages = (Array.isArray(navigator.languages) ? navigator.languages : []).concat(navigator.language || []);
+            const detected = browserLanguages.map(function (value) { return String(value || '').toLowerCase().split(/[-_]/)[0]; }).find(function (value) { return supported.includes(value); }) || 'en';
+            let saved = '';
+            try { saved = localStorage.getItem('nicolabs-language') || ''; } catch (error) { /* Storage can be unavailable. */ }
+            const language = supported.includes(saved) ? saved : detected;
+            window.__ebookLanguage = { language: language, detected: detected, hasPreference: supported.includes(saved) };
+            document.documentElement.lang = language;
+            document.documentElement.classList.add('ebook-i18n-pending');
+        })();
+    </script>
+    <style>html.ebook-i18n-pending body { visibility: hidden; }</style>
     <title>Coding from Zero | Haitian Creole Programming &amp; Web Development Ebook</title>
     <meta name="description" content="Learn programming from zero with a practical Haitian Creole ebook. Coding from Zero covers programming logic, HTML, CSS, JavaScript, and four beginner projects.">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -186,7 +200,7 @@
         .promo-video { display: block; width: 100%; height: 100%; object-fit: cover; }
         .packages { margin-top: 76px; padding-top: 52px; border-top: 1px solid #e7ebf0; }
         .packages-heading { margin-bottom: 26px; text-align: center; }
-        .packages-heading::before { content: 'CHOOSE YOUR ACCESS'; display: block; margin-bottom: 9px; color: #0d9d6b; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .14em; }
+        .packages-heading::before { content: attr(data-label); display: block; margin-bottom: 9px; color: #0d9d6b; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .14em; }
         .packages-heading p { margin: 0; color: #6c7890; }
         .package-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 20px; }
         .package-card { position: relative; display: flex; flex-direction: column; padding: 28px; border: 1px solid #e3e9f1; border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(15,34,64,.07); }
@@ -432,7 +446,7 @@
             <section class="projects" aria-labelledby="projects-title"><div class="content-heading"><h2 id="projects-title">Put your new skills to work</h2><p>Four beginner projects help you practice what each lesson introduces.</p></div><div class="project-list"><article class="project-item"><i class="fas fa-id-card" aria-hidden="true"></i><h3>Personal profile page</h3><p>Structure and style a page about yourself.</p></article><article class="project-item"><i class="fas fa-window-maximize" aria-hidden="true"></i><h3>Responsive landing page</h3><p>Make a layout that adapts to screen size.</p></article><article class="project-item"><i class="fas fa-calculator" aria-hidden="true"></i><h3>Interactive calculator</h3><p>Use JavaScript to handle input and results.</p></article><article class="project-item"><i class="fas fa-list-check" aria-hidden="true"></i><h3>To-do list application</h3><p>Add, complete, and remove tasks.</p></article></div></section>
             <section class="included" aria-labelledby="included-title"><div><h2 id="included-title">Made for hands-on learning</h2><p>Lessons move from understanding to practice, with plain explanations and examples designed for people who are new to coding.</p></div><ul class="included-list"><li><i class="fas fa-check" aria-hidden="true"></i>Practice exercises</li><li><i class="fas fa-check" aria-hidden="true"></i>Knowledge checks</li><li><i class="fas fa-check" aria-hidden="true"></i>Project instructions</li><li><i class="fas fa-check" aria-hidden="true"></i>Programming glossary</li><li><i class="fas fa-check" aria-hidden="true"></i>Suggested references</li><li><i class="fas fa-check" aria-hidden="true"></i>Code troubleshooting</li></ul></section>
             <section class="why-video" aria-labelledby="why-video-title"><div class="why-video-copy"><p class="kicker"><i class="fas fa-circle-play" aria-hidden="true"></i> A first step that makes sense</p><h2 id="why-video-title">Learn the basics. Build something real.</h2><p>Start with clear explanations, then put each idea to work in projects you can open, change, and make your own.</p><ul class="why-reasons"><li><i class="fas fa-check" aria-hidden="true"></i>Beginner-friendly lessons in Haitian Creole</li><li><i class="fas fa-check" aria-hidden="true"></i>HTML, CSS, JavaScript, Git, and GitHub in one path</li><li><i class="fas fa-check" aria-hidden="true"></i>Four practical projects to build confidence</li><li><i class="fas fa-check" aria-hidden="true"></i>Read and practice on any device</li></ul></div><div class="promo-loop"><video class="promo-video" autoplay muted loop playsinline preload="metadata" poster="CodingFromZero-Mockup-v4.png" aria-label="Silent looping promo for the Coding from Zero ebook"><source src="coding-from-zero-promo.mp4" type="video/mp4">Videyo a pa ka jwe nan navigatè sa a.</video></div></section>
-            <section class="packages" aria-labelledby="packages-title"><div class="packages-heading"><h2 id="packages-title">Chwazi pakè ki bon pou ou</h2><p>Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.</p></div><div class="package-grid">
+            <section class="packages" aria-labelledby="packages-title"><div class="packages-heading" data-label="CHOOSE YOUR ACCESS"><h2 id="packages-title">Chwazi pakè ki bon pou ou</h2><p>Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.</p></div><div class="package-grid">
                 <article class="package-card" id="pack-pdf"><h3 class="package-name">Pakè PDF</h3><p class="package-description">Baz pou aprann pwogramasyon depi nan kòmansman.</p><div class="package-price">$20 <small>yon sèl peman</small></div><div class="package-divider"></div><ul class="package-features"><li><i class="fas fa-check" aria-hidden="true"></i>Ebook PDF an Kreyòl · 166 paj</li><li><i class="fas fa-check" aria-hidden="true"></i>Tèm teknik yo an Angle</li><li><i class="fas fa-check" aria-hidden="true"></i>Egzèsis ak mini quiz</li><li><i class="fas fa-check" aria-hidden="true"></i>Glosè kout pou revizyon</li><li><i class="fas fa-check" aria-hidden="true"></i>Li sou telefòn, tablèt oswa òdinatè</li><li class="not-included"><i class="fas fa-minus" aria-hidden="true"></i>Kòd sous pwojè ak answer key</li></ul><a class="buy package-button checkout-open" href="#checkout-dialog" data-package="pdf">Achte Pakè PDF</a></article>
                 <article class="package-card featured" id="pack-complete"><span class="popular">Pi popilè · Pi bon valè</span><h3 class="package-name">Pakè Konplè</h3><p class="package-description">Ebook la ansanm ak resous pou pratike epi kontinye aprann.</p><div class="package-price">$30 <small>yon sèl peman</small></div><div class="package-divider"></div><ul class="package-features"><li><i class="fas fa-check" aria-hidden="true"></i>Tout sa ki nan Pakè PDF la</li><li><i class="fas fa-check" aria-hidden="true"></i>ZIP ak kòd sous 4 pwojè</li><li><i class="fas fa-check" aria-hidden="true"></i>Repons detaye pou egzèsis yo</li><li><i class="fas fa-check" aria-hidden="true"></i>Cheat sheets pou referans rapid</li><li><i class="fas fa-check" aria-hidden="true"></i>Roadmap aprantisaj 90 jou</li><li><i class="fas fa-check" aria-hidden="true"></i>Gid bonus</li></ul><a class="buy package-button checkout-open" href="#checkout-dialog" data-package="complete">Achte Pakè Konplè</a></article>
             </div></section>
@@ -462,24 +476,109 @@
             syncPromoPlayback();
             reducedMotion.addEventListener('change', syncPromoPlayback);
             const selector = document.getElementById('ebookLanguage');
-            try { selector.value = localStorage.getItem('nicolabs-language') || 'en'; } catch (error) { selector.value = 'en'; }
-            selector.addEventListener('change', function () {
-                document.documentElement.lang = selector.value;
-                try { localStorage.setItem('nicolabs-language', selector.value); } catch (error) { /* Keep the selected language for this page view. */ }
+            const translations = {
+                fr: {
+                    'GET THE EBOOK ↗': 'OBTENIR LE LIVRE ↗', 'Overview': 'Aperçu', 'What you’ll learn': 'Ce que vous apprendrez', 'Curriculum': 'Programme', 'Projects': 'Projets', 'Why this ebook': 'Pourquoi ce livre', 'Pricing': 'Tarifs', 'Author': 'Auteur', 'Choose language': 'Choisir la langue', 'View ebook packages': 'Voir les packs du livre', 'N ap verifye peman an…': 'Vérification du paiement en cours…', 'Pa refè peman an pandan n ap konfime tranzaksyon an.': 'Ne relancez pas le paiement pendant la vérification de la transaction.', 'Ebook · Beginner’s coding guide': 'Ebook · Guide de programmation pour débutants', 'from Zero': 'depuis zéro', 'The Complete Beginner’s Guide to Programming and Web Development.': 'Le guide complet pour débuter en programmation et en développement web.', '166-page Haitian Creole edition': 'Édition en créole haïtien de 166 pages', 'Learn the foundations of programming': 'Apprenez les bases de la programmation', 'Practice HTML, CSS, JavaScript, Git, and GitHub': 'Pratiquez HTML, CSS, JavaScript, Git et GitHub', 'Build four beginner web projects': 'Réalisez quatre projets web pour débutants', 'From $20': 'À partir de 20 $', 'Choose the package that fits you': 'Choisissez le pack qui vous convient', 'View packages': 'Voir les packs', 'What you’ll learn': 'Ce que vous apprendrez', 'Basic level': 'Niveau débutant', 'Computers, the web, programming logic, and your developer workspace.': 'Les ordinateurs, le web, la logique de programmation et votre environnement de travail.', 'Elementary level': 'Niveau élémentaire', 'Variables, conditions, loops, functions, HTML, and CSS fundamentals.': 'Variables, conditions, boucles, fonctions et bases de HTML et CSS.', 'Build and practice': 'Construire et pratiquer', 'JavaScript, interactive pages, responsive design, and guided projects.': 'JavaScript, pages interactives, design adaptatif et projets guidés.', 'A complete path from zero': 'Un parcours complet depuis zéro', 'Follow the ideas in order, then use them to make things that work.': 'Suivez les notions dans l’ordre, puis mettez-les en pratique avec des projets fonctionnels.', 'Computer and coding foundations': 'Bases de l’informatique et du code', 'Programming logic and fundamentals': 'Logique et fondamentaux de la programmation', 'Your developer environment': 'Votre environnement de développement', 'HTML and web structure': 'HTML et structure web', 'CSS and responsive design': 'CSS et design adaptatif', 'JavaScript and interaction': 'JavaScript et interactivité', 'Guided practical projects': 'Projets pratiques guidés', 'Your next steps as a developer': 'Vos prochaines étapes comme développeur', 'Put your new skills to work': 'Mettez vos nouvelles compétences en pratique', 'Four beginner projects help you practice what each lesson introduces.': 'Quatre projets pour débutants vous aident à mettre en pratique chaque leçon.', 'Personal profile page': 'Page de profil personnel', 'Structure and style a page about yourself.': 'Structurez et mettez en forme une page de présentation.', 'Responsive landing page': 'Page d’accueil adaptative', 'Make a layout that adapts to screen size.': 'Créez une mise en page qui s’adapte à la taille de l’écran.', 'Interactive calculator': 'Calculatrice interactive', 'Use JavaScript to handle input and results.': 'Utilisez JavaScript pour gérer les saisies et les résultats.', 'To-do list application': 'Application de liste de tâches', 'Add, complete, and remove tasks.': 'Ajoutez, terminez et supprimez des tâches.', 'Made for hands-on learning': 'Conçu pour apprendre en pratiquant', 'Lessons move from understanding to practice, with plain explanations and examples designed for people who are new to coding.': 'Les leçons vont de la compréhension à la pratique, avec des explications simples et des exemples pour les personnes qui débutent en programmation.', 'Practice exercises': 'Exercices pratiques', 'Knowledge checks': 'Questions de vérification', 'Project instructions': 'Instructions des projets', 'Programming glossary': 'Glossaire de programmation', 'Suggested references': 'Références recommandées', 'Code troubleshooting': 'Dépannage du code', 'A first step that makes sense': 'Un premier pas concret', 'Learn the basics. Build something real.': 'Apprenez les bases. Créez quelque chose de concret.', 'Start with clear explanations, then put each idea to work in projects you can open, change, and make your own.': 'Commencez par des explications claires, puis appliquez chaque notion dans des projets que vous pourrez ouvrir, modifier et personnaliser.', 'Beginner-friendly lessons in Haitian Creole': 'Des leçons accessibles en créole haïtien', 'HTML, CSS, JavaScript, Git, and GitHub in one path': 'HTML, CSS, JavaScript, Git et GitHub dans un seul parcours', 'Four practical projects to build confidence': 'Quatre projets pratiques pour gagner en confiance', 'Read and practice on any device': 'Lisez et pratiquez sur tous vos appareils', 'Videyo a pa ka jwe nan navigatè sa a.': 'Cette vidéo ne peut pas être lue dans ce navigateur.', 'Chwazi pakè ki bon pou ou': 'Choisissez le pack qui vous convient', 'Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.': 'Apprenez avec le livre ou choisissez aussi tous les outils pour pratiquer.', 'Pakè PDF': 'Pack PDF', 'Baz pou aprann pwogramasyon depi nan kòmansman.': 'Les bases pour apprendre la programmation depuis le début.', 'yon sèl peman': 'paiement unique', 'Ebook PDF an Kreyòl · 166 paj': 'Ebook PDF en créole haïtien · 166 pages', 'Tèm teknik yo an Angle': 'Termes techniques en anglais', 'Egzèsis ak mini quiz': 'Exercices et mini quiz', 'Glosè kout pou revizyon': 'Petit glossaire de révision', 'Li sou telefòn, tablèt oswa òdinatè': 'À lire sur téléphone, tablette ou ordinateur', 'Kòd sous pwojè ak answer key': 'Code source des projets et corrigés', 'Achte Pakè PDF': 'Acheter le pack PDF', 'Pi popilè · Pi bon valè': 'Le plus populaire · Meilleur rapport qualité-prix', 'Pakè Konplè': 'Pack complet', 'Ebook la ansanm ak resous pou pratike epi kontinye aprann.': 'Le livre et des ressources pour pratiquer et continuer à apprendre.', 'Tout sa ki nan Pakè PDF la': 'Tout le contenu du pack PDF', 'ZIP ak kòd sous 4 pwojè': 'Archive ZIP avec le code source de 4 projets', 'Repons detaye pou egzèsis yo': 'Corrigés détaillés des exercices', 'Cheat sheets pou referans rapid': 'Fiches mémo pour une consultation rapide', 'Roadmap aprantisaj 90 jou': 'Parcours d’apprentissage sur 90 jours', 'Gid bonus': 'Guide bonus', 'Achte Pakè Konplè': 'Acheter le pack complet', 'Start learning today': 'Commencez à apprendre aujourd’hui', 'Chwazi pakè ou, epi kòmanse aprann.': 'Choisissez votre pack et commencez à apprendre.', 'Gade sa ki ladan chak vèsyon epi chwazi youn ki adapte ak fason ou vle pratike.': 'Comparez le contenu de chaque version et choisissez celle qui correspond à votre façon de pratiquer.', 'Achte PDF · $20': 'Acheter le PDF · 20 $', 'Pakè Konplè · $30': 'Pack complet · 30 $', 'Fini acha ou': 'Finalisez votre achat', 'W ap resevwa resous yo pa imel apre peman konfime a.': 'Vous recevrez les ressources par e-mail après confirmation du paiement.', 'Pakè PDF': 'Pack PDF', 'Non konplè': 'Nom complet', 'Adrès imel pou resevwa acha a': 'Adresse e-mail pour recevoir votre achat', 'Nimewo telefòn (si w ap itilize MonCash oswa NatCash)': 'Numéro de téléphone (si vous utilisez MonCash ou NatCash)', 'Chwazi fason pou peye': 'Choisissez un mode de paiement', 'Kat kredi oswa debi': 'Carte de crédit ou de débit', 'Kontinye pou peye': 'Continuer vers le paiement', 'Pa antre nimewo kat ou sou paj sa a.': 'Ne saisissez pas votre numéro de carte sur cette page.', 'About the author': 'À propos de l’auteur', 'Software engineer and full-stack developer sharing a practical path into programming and web development for people starting from zero.': 'Ingénieur logiciel et développeur full-stack, il partage un parcours concret pour découvrir la programmation et le développement web en partant de zéro.', 'PAKÈ YO KÒMANSE A': 'LES PACKS COMMENCENT À', 'Gade pakè yo': 'Voir les packs', 'A practical first step into programming and web development, made for people learning from zero.': 'Un premier pas concret vers la programmation et le développement web, conçu pour apprendre depuis zéro.', 'Explore the ebook': 'Découvrir le livre', 'Learning path': 'Parcours d’apprentissage', 'Practice projects': 'Projets pratiques', 'Pricing and packages': 'Tarifs et packs', 'Portfolio home': 'Accueil du portfolio', 'Purchase details': 'Détails de l’achat', '© 2026 NicoLabs.space. All rights reserved.': '© 2026 NicoLabs.space. Tous droits réservés.', 'Back to top ↑': 'Retour en haut ↑', 'Open navigation menu': 'Ouvrir le menu de navigation', 'Close navigation menu': 'Fermer le menu de navigation', 'Close payment message': 'Fermer le message de paiement', 'Close checkout': 'Fermer le paiement', 'Close': 'Fermer', 'Choose an option': 'Choisir une option'
+                },
+                ht: {
+                    'GET THE EBOOK ↗': 'PRAN EBOOK LA ↗', 'Overview': 'Apèsi', 'What you’ll learn': 'Sa w ap aprann', 'Curriculum': 'Pwogram etid la', 'Projects': 'Pwojè', 'Why this ebook': 'Poukisa ebook sa a', 'Pricing': 'Pri', 'Author': 'Otè', 'Choose language': 'Chwazi lang lan', 'View ebook packages': 'Gade pakè ebook yo', 'Ebook · Beginner’s coding guide': 'Ebook · Gid pwogramasyon pou debutan', 'from Zero': 'depi nan zewo', 'The Complete Beginner’s Guide to Programming and Web Development.': 'Gid konplè pou debutan nan pwogramasyon ak devlopman entènèt.', '166-page Haitian Creole edition': 'Edisyon an kreyòl ayisyen ki gen 166 paj', 'Learn the foundations of programming': 'Aprann baz pwogramasyon', 'Practice HTML, CSS, JavaScript, Git, and GitHub': 'Pratike HTML, CSS, JavaScript, Git ak GitHub', 'Build four beginner web projects': 'Bati kat pwojè entènèt pou debutan', 'From $20': 'Apati $20', 'Choose the package that fits you': 'Chwazi pakè ki bon pou ou a', 'View packages': 'Gade pakè yo', 'Basic level': 'Nivo debaz', 'Computers, the web, programming logic, and your developer workspace.': 'Òdinatè, entènèt, lojik pwogramasyon ak espas travay devlopè a.', 'Elementary level': 'Nivo elemantè', 'Variables, conditions, loops, functions, HTML, and CSS fundamentals.': 'Variable, condition, loop, function, ak baz HTML ak CSS.', 'Build and practice': 'Bati epi pratike', 'JavaScript, interactive pages, responsive design, and guided projects.': 'JavaScript, paj entèraktif, konsepsyon ki adapte ak ekran, ak pwojè gide.', 'A complete path from zero': 'Yon chemen konplè depi nan zewo', 'Follow the ideas in order, then use them to make things that work.': 'Swiv lide yo nan lòd, epi sèvi avè yo pou konstwi bagay ki mache.', 'Computer and coding foundations': 'Baz òdinatè ak pwogramasyon', 'Programming logic and fundamentals': 'Lojik ak prensip pwogramasyon', 'Your developer environment': 'Anviwònman travay devlopè ou', 'HTML and web structure': 'HTML ak estrikti entènèt', 'CSS and responsive design': 'CSS ak konsepsyon adaptatif', 'JavaScript and interaction': 'JavaScript ak entèraksyon', 'Guided practical projects': 'Pwojè pratik ak gid', 'Your next steps as a developer': 'Pwochen etap ou kòm devlopè', 'Put your new skills to work': 'Sèvi ak nouvo konpetans ou yo', 'Four beginner projects help you practice what each lesson introduces.': 'Kat pwojè pou debutan ede w pratike sa chak leson prezante.', 'Personal profile page': 'Paj pwofil pèsonèl', 'Structure and style a page about yourself.': 'Òganize epi dekore yon paj ki prezante tèt ou.', 'Responsive landing page': 'Paj akey adaptatif', 'Make a layout that adapts to screen size.': 'Fè yon paj ki adapte ak gwosè ekran an.', 'Interactive calculator': 'Kalkilatris entèraktif', 'Use JavaScript to handle input and results.': 'Sèvi ak JavaScript pou jere sa moun antre ak rezilta yo.', 'To-do list application': 'Aplikasyon lis travay', 'Add, complete, and remove tasks.': 'Ajoute travay, make sa ki fini, epi retire sa ou pa bezwen.', 'Made for hands-on learning': 'Fèt pou aprann nan pratike', 'Lessons move from understanding to practice, with plain explanations and examples designed for people who are new to coding.': 'Leson yo mennen w soti nan konpreyansyon pou rive nan pratik, ak eksplikasyon klè ak egzanp pou moun k ap fèk kòmanse nan pwogramasyon.', 'Practice exercises': 'Egzèsis pratik', 'Knowledge checks': 'Ti tès pou verifye sa w konprann', 'Project instructions': 'Enstriksyon pwojè yo', 'Programming glossary': 'Glosè pwogramasyon', 'Suggested references': 'Resous pou kontinye aprann', 'Code troubleshooting': 'Koreksyon pwoblèm nan kòd', 'A first step that makes sense': 'Yon premye etap ki klè', 'Learn the basics. Build something real.': 'Aprann baz yo. Bati yon bagay ki mache vre.', 'Start with clear explanations, then put each idea to work in projects you can open, change, and make your own.': 'Kòmanse ak eksplikasyon ki klè, epi sèvi ak chak lide nan pwojè ou ka louvri, modifye epi fè pa w.', 'Beginner-friendly lessons in Haitian Creole': 'Leson fasil pou debutan an kreyòl ayisyen', 'HTML, CSS, JavaScript, Git, and GitHub in one path': 'HTML, CSS, JavaScript, Git ak GitHub nan yon sèl chemen', 'Four practical projects to build confidence': 'Kat pwojè pratik pou ede w gen plis konfyans', 'Read and practice on any device': 'Li epi pratike sou nenpòt aparèy', 'Videyo a pa ka jwe nan navigatè sa a.': 'Videyo a pa ka jwe nan navigatè sa a.', 'Chwazi pakè ki bon pou ou': 'Chwazi pakè ki bon pou ou', 'Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.': 'Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.', 'Pakè PDF': 'Pakè PDF', 'Baz pou aprann pwogramasyon depi nan kòmansman.': 'Baz pou aprann pwogramasyon depi nan kòmansman.', 'yon sèl peman': 'yon sèl peman', 'Ebook PDF an Kreyòl · 166 paj': 'Ebook PDF an kreyòl · 166 paj', 'Tèm teknik yo an Angle': 'Tèm teknik yo an Angle', 'Egzèsis ak mini quiz': 'Egzèsis ak mini quiz', 'Glosè kout pou revizyon': 'Glosè kout pou revizyon', 'Li sou telefòn, tablèt oswa òdinatè': 'Li sou telefòn, tablèt oswa òdinatè', 'Kòd sous pwojè ak answer key': 'Kòd sous pwojè ak answer key', 'Achte Pakè PDF': 'Achte Pakè PDF', 'Pi popilè · Pi bon valè': 'Pi popilè · Pi bon valè', 'Pakè Konplè': 'Pakè Konplè', 'Ebook la ansanm ak resous pou pratike epi kontinye aprann.': 'Ebook la ansanm ak resous pou pratike epi kontinye aprann.', 'Tout sa ki nan Pakè PDF la': 'Tout sa ki nan Pakè PDF la', 'ZIP ak kòd sous 4 pwojè': 'ZIP ak kòd sous 4 pwojè', 'Repons detaye pou egzèsis yo': 'Repons detaye pou egzèsis yo', 'Cheat sheets pou referans rapid': 'Cheat sheets pou referans rapid', 'Roadmap aprantisaj 90 jou': 'Plan aprantisaj 90 jou', 'Gid bonus': 'Gid bonus', 'Achte Pakè Konplè': 'Achte Pakè Konplè', 'Start learning today': 'Kòmanse aprann jodi a', 'Chwazi pakè ou, epi kòmanse aprann.': 'Chwazi pakè ou, epi kòmanse aprann.', 'Gade sa ki ladan chak vèsyon epi chwazi youn ki adapte ak fason ou vle pratike.': 'Gade sa chak vèsyon genyen, epi chwazi youn ki adapte ak fason ou vle pratike.', 'Achte PDF · $20': 'Achte PDF · $20', 'Pakè Konplè · $30': 'Pakè Konplè · $30', 'Fini acha ou': 'Fini acha ou', 'W ap resevwa resous yo pa imel apre peman konfime a.': 'W ap resevwa resous yo pa imel apre peman an konfime.', 'Non konplè': 'Non konplè', 'Adrès imel pou resevwa acha a': 'Adrès imel pou resevwa acha a', 'Nimewo telefòn (si w ap itilize MonCash oswa NatCash)': 'Nimewo telefòn (si w ap itilize MonCash oswa NatCash)', 'Chwazi fason pou peye': 'Chwazi fason pou peye', 'Kat kredi oswa debi': 'Kat kredi oswa debi', 'Kontinye pou peye': 'Kontinye pou peye', 'Pa antre nimewo kat ou sou paj sa a.': 'Pa antre nimewo kat ou sou paj sa a.', 'About the author': 'Sou otè a', 'Software engineer and full-stack developer sharing a practical path into programming and web development for people starting from zero.': 'Enjenyè lojisyèl ak devlopè full-stack k ap pataje yon chemen pratik pou aprann pwogramasyon ak devlopman entènèt depi nan zewo.', 'PAKÈ YO KÒMANSE A': 'PAKÈ YO KÒMANSE A', 'Gade pakè yo': 'Gade pakè yo', 'A practical first step into programming and web development, made for people learning from zero.': 'Yon premye etap pratik pou aprann pwogramasyon ak devlopman entènèt depi nan zewo.', 'Explore the ebook': 'Dekouvri ebook la', 'Learning path': 'Chemen aprantisaj la', 'Practice projects': 'Pwojè pratik', 'Pricing and packages': 'Pri ak pakè yo', 'Portfolio home': 'Pòtfolyo', 'Purchase details': 'Detay sou acha a', '© 2026 NicoLabs.space. All rights reserved.': '© 2026 NicoLabs.space. Tout dwa rezève.', 'Back to top ↑': 'Monte anlè ↑', 'Open navigation menu': 'Louvri meni navigasyon an', 'Close navigation menu': 'Fèmen meni navigasyon an', 'Close payment message': 'Fèmen mesaj peman an', 'Close checkout': 'Fèmen fenèt peman an', 'Close': 'Fèmen', 'Choose an option': 'Chwazi yon opsyon'
+                }
+            };
+            Object.assign(translations.fr, {
+                'NicoLabs portfolio home': 'Accueil du portfolio NicoLabs', 'Ebook navigation': 'Navigation du livre', 'New ebook': 'Nouveau livre', 'Book topics': 'Sujets du livre', 'Silent looping promo for the Coding from Zero ebook': 'Vidéo promotionnelle silencieuse du livre Coding from Zero', 'Footer ebook navigation': 'Navigation du livre dans le pied de page', 'Footer site navigation': 'Navigation du site dans le pied de page', 'Photorealistic hardcover mockup using the real Coding from Zero cover, with its spine and a phone showing a code preview': 'Maquette réaliste du livre Coding from Zero avec tranche et téléphone affichant un aperçu de code', 'CHOOSE YOUR ACCESS': 'CHOISISSEZ VOTRE ACCÈS'
             });
+            Object.assign(translations.ht, {
+                'NicoLabs portfolio home': 'Pòtfolyo NicoLabs', 'Ebook navigation': 'Navigasyon ebook la', 'View ebook packages': 'Gade pakè ebook yo', 'New ebook': 'Nouvo ebook', 'Book topics': 'Sijè ebook la', 'Silent looping promo for the Coding from Zero ebook': 'Videyo pwomosyon Coding from Zero ki jwe san son', 'Footer ebook navigation': 'Navigasyon ebook nan pye paj la', 'Footer site navigation': 'Navigasyon sit la nan pye paj la', 'Achte ebook la': 'Achte ebook la', 'Photorealistic hardcover mockup using the real Coding from Zero cover, with its spine and a phone showing a code preview': 'Vrè modèl liv Coding from Zero ak do liv la ak yon telefòn ki montre yon ti kòd', 'CHOOSE YOUR ACCESS': 'CHWAZI AKSÈ OU'
+            });
+            Object.assign(translations.fr, {
+                'Fèmen mesaj peman an': 'Fermer le message de paiement', 'Fèmen': 'Fermer', 'Peman an konfime.': 'Paiement confirmé.', 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.': 'Nous enverrons le lien de téléchargement par e-mail. Vérifiez votre boîte de réception et les courriers indésirables si cela prend quelques minutes.', 'Peman an pa konfime.': 'Le paiement n’est pas confirmé.', 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.': 'Si votre application indique que la transaction est payée, ne réessayez pas tout de suite ; contactez-nous pour vérification.', 'Peman an ap verifye.': 'Vérification du paiement en cours.', 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.': 'Cela peut prendre quelques minutes, surtout avec NatCash. Ne relancez pas le paiement ; le lien du livre sera envoyé par e-mail après confirmation.', 'Nou poko ka verifye peman an.': 'Nous ne pouvons pas encore vérifier le paiement.', 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.': 'Ne relancez pas le paiement tout de suite. Vérifiez vos e-mails pour le lien du livre ou contactez-nous s’il n’arrive pas.', 'N ap prepare peman an…': 'Préparation du paiement…', 'Nou pa kapab kòmanse peman an kounye a.': 'Nous ne pouvons pas lancer le paiement pour le moment.', 'Peman an poko disponib. Eseye ankò pita.': 'Le paiement n’est pas disponible pour le moment. Réessayez plus tard.', 'Pakè Konplè': 'Pack complet'
+            });
+            Object.assign(translations.ht, {
+                'Peman an konfime.': 'Peman an konfime.', 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.': 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si sa pran kèk minit.', 'Peman an pa konfime.': 'Peman an pa konfime.', 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.': 'Si aplikasyon peman an montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.', 'Peman an ap verifye.': 'Peman an ap verifye.', 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.': 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.', 'Nou poko ka verifye peman an.': 'Nou poko ka verifye peman an.', 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.': 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la oswa kontakte nou si li pa rive.', 'N ap prepare peman an…': 'N ap prepare peman an…', 'Nou pa kapab kòmanse peman an kounye a.': 'Nou pa kapab kòmanse peman an kounye a.', 'Peman an poko disponib. Eseye ankò pita.': 'Peman an poko disponib. Eseye ankò pita.'
+            });
+            const languageSeo = {
+                en: { title: 'Coding from Zero | Haitian Creole Programming & Web Development Ebook', description: 'Learn programming from zero with a practical Haitian Creole ebook. Coding from Zero covers programming logic, HTML, CSS, JavaScript, and four beginner projects.', locale: 'en_US' },
+                fr: { title: 'Coding from Zero | Ebook de programmation en créole haïtien', description: 'Apprenez la programmation depuis zéro avec un ebook pratique en créole haïtien. Découvrez la logique, HTML, CSS, JavaScript et quatre projets pour débutants.', locale: 'fr_FR' },
+                ht: { title: 'Coding from Zero | Ebook pwogramasyon an kreyòl ayisyen', description: 'Aprann pwogramasyon depi nan zewo ak yon ebook pratik an kreyòl ayisyen. Dekouvri lojik pwogramasyon, HTML, CSS, JavaScript ak kat pwojè pou debutan.', locale: 'ht_HT' }
+            };
+            const initialLanguage = window.__ebookLanguage || { language: 'en' };
+            const languageSelects = Array.from(document.querySelectorAll('#ebookLanguage'));
+            const textNodes = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (!node.parentElement.closest('script, style, textarea')) textNodes.push({ node: node, source: node.nodeValue });
+            }
+            const attributes = Array.from(document.querySelectorAll('[aria-label], [alt], [data-label]')).flatMap(function (element) {
+                return ['aria-label', 'alt', 'data-label'].filter(function (name) { return element.hasAttribute(name); }).map(function (name) { return { element: element, name: name, source: element.getAttribute(name) }; });
+            });
+            const seo = {
+                en: { socialTitle: 'Coding from Zero | Learn Programming in Haitian Creole', socialDescription: 'A practical beginner ebook in Haitian Creole covering programming logic, HTML, CSS, JavaScript, and four hands-on projects.' },
+                fr: { socialTitle: 'Coding from Zero | Apprendre la programmation en créole haïtien', socialDescription: 'Un ebook pratique en créole haïtien pour débuter en programmation, avec logique, HTML, CSS, JavaScript et quatre projets.' },
+                ht: { socialTitle: 'Coding from Zero | Aprann pwogramasyon an kreyòl ayisyen', socialDescription: 'Yon ebook pratik an kreyòl ayisyen pou debutan, ak lojik pwogramasyon, HTML, CSS, JavaScript ak kat pwojè pratik.' }
+            };
+            function setLanguage(language, persist) {
+                language = Object.prototype.hasOwnProperty.call(languageSeo, language) ? language : 'en';
+                const table = translations[language] || {};
+                document.documentElement.lang = language;
+                textNodes.forEach(function (item) {
+                    const key = item.source.replace(/\u00a0/g, ' ').trim().replace(/\s+/g, ' ');
+                    const translated = language === 'en' ? null : table[key];
+                    const leading = item.source.match(/^\s*/)[0];
+                    const trailing = item.source.match(/\s*$/)[0];
+                    item.node.nodeValue = translated ? leading + translated + trailing : item.source;
+                });
+                attributes.forEach(function (item) {
+                    const translated = language === 'en' ? null : table[item.source];
+                    item.element.setAttribute(item.name, translated || item.source);
+                });
+                languageSelects.forEach(function (select) { select.value = language; });
+                const metadata = languageSeo[language];
+                const titleSource = 'Coding from Zero | Haitian Creole Programming & Web Development Ebook';
+                const descriptionSource = 'Learn programming from zero with a practical Haitian Creole ebook. Coding from Zero covers programming logic, HTML, CSS, JavaScript, and four beginner projects.';
+                document.title = metadata.title;
+                const updateMeta = function (selector, value) { const element = document.querySelector(selector); if (element) element.setAttribute('content', value); };
+                updateMeta('meta[name="description"]', metadata.description);
+                updateMeta('meta[property="og:title"]', seo[language].socialTitle);
+                updateMeta('meta[property="og:description"]', seo[language].socialDescription);
+                updateMeta('meta[property="og:locale"]', languageSeo[language].locale);
+                updateMeta('meta[name="twitter:title"]', seo[language].socialTitle);
+                updateMeta('meta[name="twitter:description"]', seo[language].socialDescription);
+                const structuredData = document.querySelector('script[type="application/ld+json"]');
+                if (structuredData) {
+                    try { const schema = JSON.parse(structuredData.textContent); schema.name = metadata.title; schema.description = metadata.description; schema.inLanguage = language; structuredData.textContent = JSON.stringify(schema); } catch (error) { /* Keep the original schema if JSON cannot be read. */ }
+                }
+                document.documentElement.classList.remove('ebook-i18n-pending');
+                if (persist) { try { localStorage.setItem('nicolabs-language', language); } catch (error) { /* Keep the selection for this visit. */ } }
+            }
+            function translatedText(source) {
+                if (document.documentElement.lang === 'en') return source;
+                return (translations[document.documentElement.lang] || {})[source] || source;
+            }
+            languageSelects.forEach(function (select) { select.addEventListener('change', function () { setLanguage(select.value, true); }); });
+            setLanguage(initialLanguage.language, false);
             const topbar = document.querySelector('.topbar');
             const menuToggle = document.querySelector('.mobile-menu-toggle');
             const nav = document.getElementById('ebook-navigation');
+            function updateMenuLabel(open) {
+                const language = document.documentElement.lang;
+                const labels = {
+                    en: { open: 'Open navigation menu', close: 'Close navigation menu' },
+                    fr: { open: 'Ouvrir le menu de navigation', close: 'Fermer le menu de navigation' },
+                    ht: { open: 'Louvri meni navigasyon an', close: 'Fèmen meni navigasyon an' }
+                };
+                menuToggle.setAttribute('aria-label', labels[language][open ? 'open' : 'close']);
+            }
             function closeMenu() {
                 topbar.classList.remove('menu-open');
                 menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.setAttribute('aria-label', 'Open navigation menu');
+                updateMenuLabel(true);
             }
             menuToggle.addEventListener('click', function () {
                 const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
                 topbar.classList.toggle('menu-open', !expanded);
                 menuToggle.setAttribute('aria-expanded', String(!expanded));
-                menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
+                updateMenuLabel(expanded);
             });
             nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMenu); });
             document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
@@ -499,22 +598,22 @@
                     .then(function (result) {
                         if (result.status === 'completed') {
                             returnPanel.dataset.state = 'success';
-                            returnTitle.textContent = 'Peman an konfime.';
-                            returnMessage.textContent = 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.';
+                            returnTitle.textContent = translatedText('Peman an konfime.');
+                            returnMessage.textContent = translatedText('N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.');
                         } else if (result.status === 'failed') {
                             returnPanel.dataset.state = 'error';
-                            returnTitle.textContent = 'Peman an pa konfime.';
-                            returnMessage.textContent = 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.';
+                            returnTitle.textContent = translatedText('Peman an pa konfime.');
+                            returnMessage.textContent = translatedText('Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.');
                         } else {
                             returnPanel.dataset.state = 'pending';
-                            returnTitle.textContent = 'Peman an ap verifye.';
-                            returnMessage.textContent = 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.';
+                            returnTitle.textContent = translatedText('Peman an ap verifye.');
+                            returnMessage.textContent = translatedText('Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.');
                         }
                     })
                     .catch(function () {
                         returnPanel.dataset.state = 'pending';
-                        returnTitle.textContent = 'Nou poko ka verifye peman an.';
-                        returnMessage.textContent = 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.';
+                        returnTitle.textContent = translatedText('Nou poko ka verifye peman an.');
+                        returnMessage.textContent = translatedText('Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.');
                     })
                     .finally(function () { window.history.replaceState({}, document.title, window.location.pathname + window.location.hash); });
             }
@@ -527,7 +626,7 @@
                 button.addEventListener('click', function (event) {
                     event.preventDefault();
                     packageId = button.dataset.package === 'complete' ? 'complete' : 'pdf';
-                    document.getElementById('checkout-package-name').textContent = packageDetails[packageId].name;
+                    document.getElementById('checkout-package-name').textContent = translatedText(packageDetails[packageId].name);
                     document.getElementById('checkout-package-price').textContent = packageDetails[packageId].price;
                     message.textContent = '';
                     message.dataset.state = '';
@@ -569,7 +668,7 @@
                 const fields = new FormData(form);
                 submit.disabled = true;
                 message.dataset.state = '';
-                message.textContent = 'N ap prepare peman an…';
+                message.textContent = translatedText('N ap prepare peman an…');
                 try {
                     const response = await fetch('https://api.nicolabs.space/api/checkout', {
                         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -580,7 +679,7 @@
                     window.location.assign(result.paymentUrl);
                 } catch (error) {
                     message.dataset.state = 'error';
-                    message.textContent = error.message || 'Nou pa kapab kòmanse peman an kounye a.';
+                    message.textContent = translatedText(error.message || 'Nou pa kapab kòmanse peman an kounye a.');
                 } finally { submit.disabled = false; }
             });
         })();
