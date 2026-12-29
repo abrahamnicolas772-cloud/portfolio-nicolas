@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const { isExpectedPaymentAmount, sendPaymentEmail } = require('../lib/ebook-delivery');
 
 const ALLOWED_ORIGINS = new Set(['https://nicolabs.space', 'https://www.nicolabs.space']);
 
@@ -52,12 +53,28 @@ module.exports = async function paymentReturn(req, res) {
     if (payment.transaction_id && String(payment.transaction_id) !== transactionId) {
       return res.status(502).json({ error: 'Payment status could not be verified.' });
     }
-    if (payment.reference && !String(payment.reference).startsWith('CFZ-')) {
+    if (!String(payment.reference || '').startsWith('CFZ-')) {
       return res.status(403).json({ error: 'This payment does not match the ebook checkout.' });
     }
 
     const status = String(payment.status || '').toLowerCase();
-    if (status === 'completed') return res.status(200).json({ status: 'completed' });
+    if (status === 'completed') {
+      const metadata = payment.metadata || {};
+      const packageId = metadata.product_package;
+      const email = String(metadata.delivery_email || payment.customer?.email || '').trim().toLowerCase();
+      if (!packageId || !isExpectedPaymentAmount(payment, packageId) || !email) {
+        console.error('Completed ebook return is missing delivery details', { transactionId, packageId });
+        return res.status(502).json({ error: 'Livrezon an poko ka konfime. Eseye rafrechi paj la.' });
+      }
+      try {
+        const result = await sendPaymentEmail({ email, packageId, transactionId });
+        if (result.alreadySent) console.info('Ebook delivery already completed', { transactionId });
+        return res.status(200).json({ status: 'completed', emailSent: true });
+      } catch (error) {
+        console.error('Payment return email delivery failed', { transactionId, message: error.message });
+        return res.status(502).json({ error: 'Peman an reyisi, men imel liv la poko voye. Rafrechi paj la pou eseye ankò.' });
+      }
+    }
     if (status === 'failed' || status === 'refunded') return res.status(200).json({ status: 'failed' });
     return res.status(200).json({ status: 'pending' });
   } catch (error) {
