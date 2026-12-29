@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { get } = require('@vercel/blob');
+const nodemailer = require('nodemailer');
 
 const PRIVATE_ASSETS = {
   pdf: 'coding-from-zero/ebook.pdf',
@@ -79,22 +80,30 @@ async function sendEmail({ email, packageId, transactionId }) {
     ? { name: 'Coding-From-Zero-Pack-30.zip', content: await readPrivateAttachment(PRIVATE_ASSETS.complete) }
     : { name: 'Coding-From-Zero-PDF.pdf', content: await readPrivateAttachment(PRIVATE_ASSETS.pdf) };
   const sender = getEmailSender();
-  if (!sender) throw new Error('EMAIL_FROM must be a valid verified Brevo sender.');
-  return fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': process.env.BREVO_API_KEY,
-      'Content-Type': 'application/json',
-      idempotencyKey: idempotencyUuid(transactionId),
-    },
-    body: JSON.stringify({
-      sender,
-      to: [{ email }],
-      subject: 'Acha Coding from Zero ou konfime',
-      htmlContent: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
-      attachment: [attachment],
-    }),
-    signal: AbortSignal.timeout(12000),
+  if (!sender) throw new Error('EMAIL_FROM must be a valid Gmail sender address.');
+  const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
+  if (!appPassword) throw new Error('GMAIL_APP_PASSWORD is not configured.');
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user: sender.email, pass: appPassword },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+  await transporter.sendMail({
+    from: sender,
+    to: email,
+    subject: 'Acha Coding from Zero ou konfime',
+    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
+    attachments: [{
+      filename: attachment.name,
+      content: Buffer.from(attachment.content, 'base64'),
+      contentType: 'application/octet-stream',
+    }],
+    messageId: `<${idempotencyUuid(transactionId)}@nicolabs.space>`,
+    headers: { 'X-Coding-From-Zero-Transaction': transactionId },
   });
 }
 
@@ -127,17 +136,13 @@ module.exports = async function tranzakWebhook(req, res) {
     console.error('Verified Tranzak event missing delivery details', { transactionId: payment.transaction_id, packageId });
     return res.status(400).json({ error: 'Payment event is missing delivery details.' });
   }
-  if (!process.env.BREVO_API_KEY || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!process.env.GMAIL_APP_PASSWORD || !getEmailSender() || !process.env.BLOB_READ_WRITE_TOKEN) {
     console.error('Payment confirmed but product delivery is not configured', { transactionId: payment.transaction_id });
     return res.status(503).json({ error: 'Delivery is not configured yet.' });
   }
 
   try {
-    const sent = await sendEmail({ email, packageId, transactionId: payment.transaction_id });
-    if (!sent.ok) {
-      console.error('Brevo delivery failed', { status: sent.status, transactionId: payment.transaction_id });
-      return res.status(502).json({ error: 'Email delivery failed.' });
-    }
+    await sendEmail({ email, packageId, transactionId: payment.transaction_id });
     return res.status(200).json({ received: true });
   } catch (error) {
     console.error('Email delivery request failed', { transactionId: payment.transaction_id, message: error.message });

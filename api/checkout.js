@@ -36,7 +36,7 @@ module.exports = async function checkout(req, res) {
   }
   if (method !== 'card' && !phone) return reply(res, 400, { error: 'Antre nimewo telefòn ki konekte ak MonCash oswa NatCash ou.' });
 
-  const configReady = process.env.TRANZAK_API_KEY && process.env.BREVO_API_KEY && process.env.EMAIL_FROM &&
+  const configReady = process.env.TRANZAK_API_KEY && process.env.GMAIL_APP_PASSWORD && process.env.EMAIL_FROM &&
     process.env.BLOB_READ_WRITE_TOKEN;
   if (!configReady) {
     return reply(res, 503, { error: 'Acha a poko louvri. N ap fini konfigirasyon peman ak liv la anvan.' });
