@@ -113,15 +113,18 @@ module.exports = async function tranzakWebhook(req, res) {
   let raw;
   try { raw = await readRawBody(req); } catch { return res.status(413).json({ error: 'Invalid webhook body.' }); }
   const signature = String(req.headers['x-tranzak-signature'] || '');
+  console.info('Tranzak webhook request received', { hasSignature: Boolean(signature), bodyBytes: raw.length });
   const expected = crypto.createHmac('sha256', secret).update(raw).digest('hex');
   const receivedBuffer = Buffer.from(signature, 'hex');
   const expectedBuffer = Buffer.from(expected, 'hex');
   if (receivedBuffer.length !== expectedBuffer.length || !crypto.timingSafeEqual(receivedBuffer, expectedBuffer)) {
+    console.error('Tranzak webhook signature rejected', { signatureLength: signature.length });
     return res.status(403).json({ error: 'Invalid signature.' });
   }
 
   let event;
   try { event = JSON.parse(raw.toString('utf8')); } catch { return res.status(400).json({ error: 'Invalid JSON.' }); }
+  console.info('Tranzak webhook signature verified', { event: event.event, transactionId: event.data?.transaction_id });
   if (event.event !== 'payment.success') return res.status(200).json({ received: true });
 
   const payment = event.data || {};
