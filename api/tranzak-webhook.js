@@ -93,7 +93,7 @@ async function sendEmail({ email, packageId, transactionId }) {
     socketTimeout: 15000,
   });
   await transporter.sendMail({
-    from: sender,
+    from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
     subject: 'Acha Coding from Zero ou konfime',
     html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#14233b"><h1>Mèsi pou acha ou!</h1><p>Resous pakè ou te chwazi a atache ak imel sa a. Sove mesaj la pou w ka jwenn fichye yo ankò.</p><p style="color:#68778c;font-size:12px">Referans peman: ${escapeHtml(transactionId)}</p></div>`,
