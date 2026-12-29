@@ -86,7 +86,9 @@
         .subtitle { max-width: 560px; margin: 0; color: rgba(255,255,255,.82); font-size: .94rem; }
         .edition-detail { display: inline-flex; align-items: center; gap: 8px; margin: 13px 0 0; padding: 7px 11px; border: 1px solid rgba(114,236,191,.26); border-radius: 999px; background: rgba(42,177,124,.11); color: #d8ffed; font-size: .72rem; font-weight: 600; }
         .edition-detail i { color: #63ebb1; }
-        .rating { display: flex; justify-content: center; gap: 3px; margin-top: 12px; color: #ffc744; font-size: .9rem; }
+        .rating { display: flex; justify-content: flex-start; gap: 3px; margin-top: 12px; color: #ffc744; font-size: .9rem; }
+        .hero-format-note { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; color: rgba(224,238,252,.7); font-size: .73rem; font-weight: 600; }
+        .hero-format-note i { color: #62e7b2; font-size: .8rem; }
         .highlights { display: grid; gap: 7px; width: fit-content; max-width: 100%; margin: 16px 0 20px; padding: 0; list-style: none; text-align: left; color: rgba(255,255,255,.88); font-size: .77rem; }
         .highlights i { margin-right: 9px; color: #53dfaa; }
         .purchase { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
@@ -294,7 +296,8 @@
             .kicker { margin-bottom: 9px; font-size: .58rem; letter-spacing: .09em; }
             h1 { max-width: 10ch; margin: 8px 0; font-size: clamp(2.55rem,11vw,3.35rem); line-height: .98; }
             .subtitle { max-width: 34ch; font-size: .94rem; line-height: 1.5; }
-            .rating { display: none; }
+            .rating { display: none; justify-content: center; }
+            .hero-format-note { margin-top: 8px; font-size: .66rem; }
             .highlights { justify-items: center; gap: 6px; margin: 11px 0 14px; text-align: center; font-size: .73rem; line-height: 1.4; }
             .highlights i { display: none; }
             .purchase { justify-content: center; gap: 10px; }
@@ -418,6 +421,7 @@
                 <h1 id="ebook-title">Coding <span>from Zero</span></h1>
                 <p class="subtitle">The Complete Beginner’s Guide to Programming and Web Development.</p>
                 <p class="edition-detail"><i class="fas fa-book-open" aria-hidden="true"></i>166-page Haitian Creole edition</p>
+                <p class="hero-format-note"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF ebook · Read on any device</p>
                 <div class="rating" aria-label="New ebook"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                 <ul class="highlights"><li><i class="fas fa-circle-check" aria-hidden="true"></i>Learn the foundations of programming</li><li><i class="fas fa-circle-check" aria-hidden="true"></i>Practice HTML, CSS, JavaScript, Git, and GitHub</li><li><i class="fas fa-circle-check" aria-hidden="true"></i>Build four beginner web projects</li></ul>
                 <div class="purchase"><div class="price">From $20<small>Choose the package that fits you</small></div><a class="buy" href="#packages-title"><i class="fas fa-arrow-down" aria-hidden="true"></i>View packages</a></div>
