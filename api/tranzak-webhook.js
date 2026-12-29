@@ -188,5 +188,3 @@ module.exports = async function tranzakWebhook(req, res) {
 };
 
 module.exports.config = { api: { bodyParser: false } };
-
-module.exports.sendEmail = sendEmail;
