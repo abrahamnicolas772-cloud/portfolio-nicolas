@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { get, put } = require('@vercel/blob');
-const nodemailer = require('nodemailer');
+const { sendTransactionalEmail } = require('../lib/brevo-mailer');
 
 const ASSETS = {
   pdf: { path: 'coding-from-zero/ebook.pdf', filename: 'Coding-From-Zero-PDF.pdf', type: 'application/pdf' },
@@ -99,22 +99,18 @@ function getSender() {
   return { email, name: match[1]?.trim() };
 }
 
-async function sendCode(email, code) {
+async function sendCode(email, code, transactionId) {
   const sender = getSender();
-  const appPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
-  if (!sender || !appPassword) throw new Error('Email delivery is not configured.');
-  const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com', port: 465, secure: true,
-    auth: { user: sender.email, pass: appPassword },
-    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
-  });
-  await transporter.sendMail({
-    from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
+  const result = await sendTransactionalEmail({
+    sender,
     to: email,
     subject: 'Kòd sekirite pou Coding from Zero',
-    text: `Men kòd sekirite pou telechaje acha Coding from Zero ou a: ${code}\n\nKòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.`,
-    html: `<div style="margin:0;padding:32px;background:#eef3f7;font:16px Arial,sans-serif;color:#10243c"><div style="max-width:480px;margin:auto;padding:32px;border:1px solid #dbe4eb;border-radius:16px;background:white"><p style="color:#087c56;font-size:11px;font-weight:bold;letter-spacing:2px">NICOLABS · CODING FROM ZERO</p><h1 style="font-size:24px">Konfime aksè ou</h1><p>Antre kòd sekirite sa a pou kontinye ak download acha ou a.</p><p style="margin:24px 0;padding:18px;border-radius:12px;background:#f2f7f5;color:#087c56;text-align:center;font-size:32px;font-weight:bold;letter-spacing:8px">${code}</p><p style="color:#66788b;font-size:13px">Kòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.</p></div></div>`,
+    textContent: `Men kòd sekirite pou telechaje acha Coding from Zero ou a: ${code}\n\nKòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.`,
+    htmlContent: `<div style="margin:0;padding:32px;background:#eef3f7;font:16px Arial,sans-serif;color:#10243c"><div style="max-width:480px;margin:auto;padding:32px;border:1px solid #dbe4eb;border-radius:16px;background:white"><p style="color:#087c56;font-size:11px;font-weight:bold;letter-spacing:2px">NICOLABS · CODING FROM ZERO</p><h1 style="font-size:24px">Konfime aksè ou</h1><p>Antre kòd sekirite sa a pou kontinye ak download acha ou a.</p><p style="margin:24px 0;padding:18px;border-radius:12px;background:#f2f7f5;color:#087c56;text-align:center;font-size:32px;font-weight:bold;letter-spacing:8px">${code}</p><p style="color:#66788b;font-size:13px">Kòd la valab pandan 10 minit. Pa pataje kòd sa a. Si se pa ou ki mande l, inyore imel sa a.</p></div></div>`,
+    tags: ['coding-from-zero', 'download-verification'],
+    headers: { 'X-Coding-From-Zero-Transaction': transactionId },
   });
+  console.info('Brevo accepted ebook verification email', { transactionId, messageId: result.messageId });
 }
 
 async function readForm(req) {
@@ -161,7 +157,7 @@ module.exports = async function download(req, res) {
     if (readChallengeCookie(req, token, link)) return res.status(429).send('Nou deja voye yon kòd. Tcheke imel ou epi sèvi avè l nan 10 minit.');
     const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
     try {
-      await sendCode(link.email, code);
+      await sendCode(link.email, code, link.transactionId);
       const cookie = makeChallengeCookie(token, link, code);
       res.setHeader('Set-Cookie', `cfz_download_challenge=${cookie}; Path=/api/download; Max-Age=600; HttpOnly; Secure; SameSite=Strict`);
       res.setHeader('Location', `/api/download?token=${encodeURIComponent(token)}`);

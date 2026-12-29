@@ -1,6 +1,6 @@
 # Coding from Zero checkout setup
 
-The ebook landing page stays on GitHub Pages. The `/api` handlers run as Vercel serverless functions. Payment creation uses Tranzak's server API, and the signed `payment.success` webhook emails the buyer a private download link through Gmail SMTP.
+The ebook landing page stays on GitHub Pages. The `/api` handlers run as Vercel serverless functions. Payment creation uses Tranzak's server API, and Brevo sends purchase and download-verification emails after the signed `payment.success` webhook is validated.
 
 ## Required server environment values
 
@@ -10,12 +10,12 @@ Set these in the Vercel project settings for Production and Preview. Do not plac
 | --- | --- |
 | `TRANZAK_API_KEY` | API key from the Tranzak website configured for this checkout |
 | `TRANZAK_WEBHOOK_SECRET` | Tranzak webhook secret for the same website |
-| `GMAIL_APP_PASSWORD` | A Google App Password for the Gmail sender account; create one after enabling 2-Step Verification |
-| `DOWNLOAD_LINK_SECRET` | Random server-side secret used to sign private ebook links |
-| `EMAIL_FROM` | Gmail address authorized by the app password, for example `NicoLabs <abrahamnicolas772@gmail.com>` |
+| `BREVO_API_KEY` | Brevo API v3 key with transactional email access |
+| `DOWNLOAD_LINK_SECRET` | Random server-side secret used to encrypt private ebook links and sign short-lived verification challenges |
+| `EMAIL_FROM` | A verified Brevo sender, for example `NicoLabs <abrahamnicolas772@gmail.com>` |
 | `BLOB_READ_WRITE_TOKEN` | Automatically connected when the private Vercel Blob store is attached to the project |
 
-Checkout returns an unavailable message until the required payment and delivery variables exist for the selected package. Email delivery uses Gmail SMTP from the Gmail address in `EMAIL_FROM`. Google App Passwords require 2-Step Verification; add the generated password to Vercel as `GMAIL_APP_PASSWORD`. To avoid Gmail attachment security blocks, each purchase email contains a signed private download link that expires after 30 days. The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before sending the email.
+Checkout returns an unavailable message until the required payment and delivery variables exist for the selected package. Purchase and verification messages use Brevo's transactional email API. The webhook checks Tranzak's raw-body HMAC signature and confirms the amount and currency before asking Brevo to deliver the purchase email.
 
 ## Tranzak dashboard
 
