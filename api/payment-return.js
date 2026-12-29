@@ -1,0 +1,67 @@
+const crypto = require('node:crypto');
+
+const ALLOWED_ORIGINS = new Set(['https://nicolabs.space', 'https://www.nicolabs.space']);
+
+module.exports = async function paymentReturn(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed.' });
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
+
+  const queryStart = String(req.url || '').indexOf('?');
+  if (queryStart < 0) return res.status(400).json({ error: 'Invalid return data.' });
+  const rawQuery = String(req.url).slice(queryStart + 1);
+  const signatureMarker = '&signature=';
+  const signaturePosition = rawQuery.lastIndexOf(signatureMarker);
+  if (signaturePosition < 0) return res.status(403).json({ error: 'Invalid return signature.' });
+
+  const signedQuery = rawQuery.slice(0, signaturePosition);
+  const suppliedSignature = rawQuery.slice(signaturePosition + signatureMarker.length);
+  const webhookSecret = process.env.TRANZAK_WEBHOOK_SECRET;
+  if (!webhookSecret || !/^[a-f0-9]{64}$/i.test(suppliedSignature)) {
+    return res.status(403).json({ error: 'Invalid return signature.' });
+  }
+  const expectedSignature = crypto.createHmac('sha256', webhookSecret).update(signedQuery).digest();
+  const receivedSignature = Buffer.from(suppliedSignature, 'hex');
+  if (receivedSignature.length !== expectedSignature.length || !crypto.timingSafeEqual(receivedSignature, expectedSignature)) {
+    return res.status(403).json({ error: 'Invalid return signature.' });
+  }
+
+  const params = new URLSearchParams(signedQuery);
+  const transactionId = String(params.get('transaction_id') || '');
+  if (!/^[A-Za-z0-9-]{1,100}$/.test(transactionId) || !process.env.TRANZAK_API_KEY) {
+    return res.status(400).json({ error: 'Invalid return data.' });
+  }
+
+  try {
+    const response = await fetch(`https://api.tranzak.co/api/gateway/v1/payments/${encodeURIComponent(transactionId)}`, {
+      headers: { 'X-Api-Key': process.env.TRANZAK_API_KEY, Accept: 'application/json' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) {
+      console.error('Tranzak return status lookup failed', { transactionId, status: response.status });
+      return res.status(502).json({ error: 'Payment status is temporarily unavailable.' });
+    }
+    const payload = await response.json().catch(() => ({}));
+    const payment = payload.payment && typeof payload.payment === 'object' ? payload.payment : payload;
+    if (payment.transaction_id && String(payment.transaction_id) !== transactionId) {
+      return res.status(502).json({ error: 'Payment status could not be verified.' });
+    }
+    if (payment.reference && !String(payment.reference).startsWith('CFZ-')) {
+      return res.status(403).json({ error: 'This payment does not match the ebook checkout.' });
+    }
+
+    const status = String(payment.status || '').toLowerCase();
+    if (status === 'completed') return res.status(200).json({ status: 'completed' });
+    if (status === 'failed' || status === 'refunded') return res.status(200).json({ status: 'failed' });
+    return res.status(200).json({ status: 'pending' });
+  } catch (error) {
+    console.error('Tranzak return lookup failed', { transactionId, message: error.message });
+    return res.status(502).json({ error: 'Payment status is temporarily unavailable.' });
+  }
+};

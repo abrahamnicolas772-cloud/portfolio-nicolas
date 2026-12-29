@@ -150,6 +150,19 @@
         .purchase-card-actions .buy.secondary { border: 1px solid rgba(225,242,255,.23); background: rgba(255,255,255,.07); color: #f3f8ff; box-shadow: none; }
         .checkout-dialog { width: min(100% - 30px, 520px); padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.5); border-radius: 22px; color: #10213f; box-shadow: 0 28px 90px rgba(5,18,35,.35); }
         .checkout-dialog::backdrop { background: rgba(7,17,34,.68); backdrop-filter: blur(6px); }
+        .payment-return { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 14px; max-width: 1120px; margin: 18px auto 0; padding: 17px 20px; border: 1px solid #cbd8e3; border-radius: 14px; background: #f5f9fc; color: #13263d; box-shadow: 0 8px 24px rgba(15,34,64,.06); }
+        .payment-return[hidden] { display: none !important; }
+        .payment-return-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px; background: #e3edf5; color: #29496c; }
+        .payment-return[data-state="success"] { border-color: #a9e4ca; background: #f2fbf6; }
+        .payment-return[data-state="success"] .payment-return-icon { background: #d9f5e6; color: #087c56; }
+        .payment-return[data-state="pending"] { border-color: #ecdca8; background: #fffaf0; }
+        .payment-return[data-state="pending"] .payment-return-icon { background: #fff0c8; color: #8a6412; }
+        .payment-return[data-state="error"] { border-color: #f0c7c4; background: #fff7f6; }
+        .payment-return[data-state="error"] .payment-return-icon { background: #fde4e1; color: #a83b34; }
+        .payment-return-copy strong { display: block; margin: 1px 0 4px; font: 700 .95rem 'Space Grotesk',sans-serif; }
+        .payment-return-copy p { margin: 0; color: #617287; font-size: .78rem; line-height: 1.6; }
+        .payment-return-close { width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #617287; font-size: 1.3rem; cursor: pointer; }
+        .payment-return-close:hover { background: rgba(19,38,61,.07); }
         .checkout-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 25px 26px 20px; color: #f7fbff; background: linear-gradient(130deg,#0c1d37,#153957); }
         .checkout-head h2 { margin: 0; font: 700 1.35rem 'Space Grotesk',sans-serif; }
         .checkout-head p { margin: 5px 0 0; color: rgba(234,243,255,.7); font-size: .8rem; }
@@ -188,6 +201,8 @@
         .footer-bottom a { color: #79e9b8; }
         @media (max-width:900px) { .topbar { grid-template-columns: 1fr auto; gap: 4px 16px; min-height: 72px; padding: 4px 20px 8px; } .brand img { height: 54px; } .book-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 22px; overflow-x: auto; padding: 6px 0 8px; scrollbar-width: none; } .book-nav::-webkit-scrollbar { display: none; } .nav-tools { grid-column: 2; grid-row: 1; } }
         @media (max-width:760px) {
+            .payment-return { margin: 12px 14px 0; padding: 14px; gap: 10px; }
+            .payment-return-icon { width: 34px; height: 34px; }
             .announcement { height: 24px; }
             .announcement-track { font-size: .62rem; line-height: 24px; }
             .topbar { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; min-height: 0; padding: 6px 13px; border-bottom-color: rgba(24,43,67,.08); background: rgba(250,252,255,.88); box-shadow: 0 9px 25px rgba(13,35,60,.08); backdrop-filter: blur(22px) saturate(150%); }
@@ -317,6 +332,11 @@
         <div class="nav-tools"><label class="language-control"><i class="fas fa-globe" aria-hidden="true"></i><select aria-label="Choose language" id="ebookLanguage"><option value="en">EN</option><option value="fr">FR</option><option value="ht">HT</option></select></label><a class="cart-link" href="#packages-title" aria-label="View ebook packages"><i class="fas fa-shopping-bag" aria-hidden="true"></i></a></div>
         <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="ebook-navigation" aria-expanded="false"><i class="fas fa-ellipsis-vertical" aria-hidden="true"></i></button>
     </header>
+    <section class="payment-return" id="payment-return-status" data-state="checking" role="status" aria-live="polite" hidden>
+        <span class="payment-return-icon" aria-hidden="true"><i class="fas fa-circle-notch fa-spin"></i></span>
+        <div class="payment-return-copy"><strong id="payment-return-title">N ap verifye peman an…</strong><p id="payment-return-message">Pa refè peman an pandan n ap konfime tranzaksyon an.</p></div>
+        <button class="payment-return-close" id="payment-return-close" type="button" aria-label="Fèmen mesaj peman an">×</button>
+    </section>
     <main>
         <section class="hero" aria-labelledby="ebook-title">
             <span class="hero-orbit" aria-hidden="true"></span>
@@ -381,6 +401,40 @@
             nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMenu); });
             document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
             document.addEventListener('click', function (event) { if (!topbar.contains(event.target)) closeMenu(); });
+            const returnPanel = document.getElementById('payment-return-status');
+            const returnTitle = document.getElementById('payment-return-title');
+            const returnMessage = document.getElementById('payment-return-message');
+            document.getElementById('payment-return-close').addEventListener('click', function () { returnPanel.hidden = true; });
+            const returnParams = new URLSearchParams(window.location.search);
+            if (returnParams.has('transaction_id') && returnParams.has('signature')) {
+                returnPanel.hidden = false;
+                fetch('https://api.nicolabs.space/api/payment-return' + window.location.search, { method: 'GET', cache: 'no-store' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('verification_unavailable');
+                        return response.json();
+                    })
+                    .then(function (result) {
+                        if (result.status === 'completed') {
+                            returnPanel.dataset.state = 'success';
+                            returnTitle.textContent = 'Peman an konfime.';
+                            returnMessage.textContent = 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.';
+                        } else if (result.status === 'failed') {
+                            returnPanel.dataset.state = 'error';
+                            returnTitle.textContent = 'Peman an pa konfime.';
+                            returnMessage.textContent = 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.';
+                        } else {
+                            returnPanel.dataset.state = 'pending';
+                            returnTitle.textContent = 'Peman an ap verifye.';
+                            returnMessage.textContent = 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.';
+                        }
+                    })
+                    .catch(function () {
+                        returnPanel.dataset.state = 'pending';
+                        returnTitle.textContent = 'Nou poko ka verifye peman an.';
+                        returnMessage.textContent = 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.';
+                    })
+                    .finally(function () { window.history.replaceState({}, document.title, window.location.pathname + window.location.hash); });
+            }
             const dialog = document.getElementById('checkout-dialog');
             const form = document.getElementById('checkout-form');
             const message = document.getElementById('checkout-message');

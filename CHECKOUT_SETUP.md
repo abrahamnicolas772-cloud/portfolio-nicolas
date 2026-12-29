@@ -25,6 +25,8 @@ In Developer → Websites, register the domain and configure the webhook URL as 
 
 The public ebook page calls `https://api.nicolabs.space/api/checkout`. The Vercel project uses this verified custom API domain so the website can reach the backend while Vercel SSO stays enabled on deployment URLs.
 
+The Tranzak website's Return URL should be `https://nicolabs.space/ebook.html`. When Tranzak redirects a customer back, the ebook page forwards the signed return query to `https://api.nicolabs.space/api/payment-return`. The server verifies the return signature and reads the payment status from Tranzak before showing a customer-facing result. The redirect is only for status display; the signed `payment.success` webhook remains the fulfillment signal that sends the ebook email.
+
 Payment methods are `moncash`, `natcash`, and `card`, using Tranzak hosted checkout sessions so every method returns a secure payment URL. Prices are selected and enforced on the server: USD 15 for the PDF and USD 30 for the complete bundle. MonCash and NatCash charge HTG; the webhook validates Tranzak's USD-to-HTG conversion metadata before delivery.
 
 After Tranzak confirms payment, the function emails a signed download link for the private Vercel Blob file: the PDF for the $15 package, or the complete ZIP for the $30 package. The paid files remain outside the public GitHub Pages repository.
