@@ -78,7 +78,7 @@ function createDownloadUrl({ packageId, transactionId }) {
   return url.toString();
 }
 
-async function sendEmail({ email, packageId, transactionId, subject }) {
+async function sendEmail({ email, packageId, transactionId }) {
   const complete = packageId === 'complete';
   const downloadUrl = createDownloadUrl({ packageId, transactionId });
   const packageName = complete ? 'Pakè Konplè' : 'Pakè PDF';
@@ -99,7 +99,7 @@ async function sendEmail({ email, packageId, transactionId, subject }) {
   await transporter.sendMail({
     from: sender.name ? { name: sender.name, address: sender.email } : sender.email,
     to: email,
-    subject: subject || `Pakè ou a pare · Coding from Zero ${price}`,
+    subject: `Pakè ou a pare · Coding from Zero ${price}`,
     text: `Mèsi pou acha ou!\n\nPakè ${packageName} ou a pare pou telechaje. Lyen prive a ap fonksyone pandan 30 jou.\n\nTelechaje: ${downloadUrl}\n\nReferans peman: ${transactionId}`,
     html: `<!doctype html>
 <html lang="ht">
@@ -188,4 +188,3 @@ module.exports = async function tranzakWebhook(req, res) {
 };
 
 module.exports.config = { api: { bodyParser: false } };
-module.exports.sendEmail = sendEmail;
