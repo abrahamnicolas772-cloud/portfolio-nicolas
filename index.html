@@ -828,7 +828,8 @@
         .footer-grid p, .footer-grid a { color: var(--text-secondary); font-size: 0.85rem; display: block; margin-bottom: 6px; }
         .socials { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
         .socials a { font-size: 1.1rem; color: var(--text-muted); }
-        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.02); padding-top: 24px; text-align: center; color: var(--text-muted); font-size: 0.75rem; }
+        .footer-bottom { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; gap: 8px; border-top: 1px solid rgba(255,255,255,0.02); padding-top: 24px; text-align: center; color: var(--text-muted); font-size: clamp(.52rem,1.8vw,.75rem); white-space: nowrap; }
+        .footer-bottom p { margin: 0; white-space: nowrap; }
 
         /* ===== BOUTONS FLOTTANTS ===== */
         .floating-buttons-wrapper { position: fixed; top: 50%; transform: translateY(-50%); right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
@@ -1159,9 +1160,10 @@
                 margin: 8px auto 0 !important;
             }
             .footer-bottom {
-                flex-direction: column !important;
+                flex-direction: row !important;
                 text-align: center !important;
-                gap: 6px !important;
+                gap: 5px !important;
+                font-size: .52rem !important;
             }
             .footer-bottom p {
                 margin: 0 !important;
