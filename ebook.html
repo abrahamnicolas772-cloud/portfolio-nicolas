@@ -207,9 +207,18 @@
         .packages-heading { margin-bottom: 26px; text-align: center; }
         .packages-heading::before { content: attr(data-label); display: block; margin-bottom: 9px; color: #0d9d6b; font: 600 .65rem 'JetBrains Mono',monospace; letter-spacing: .14em; }
         .packages-heading p { margin: 0; color: #6c7890; }
+        .promo-banner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 14px; margin: 0 auto 22px; padding: 15px 18px; max-width: 760px; border: 1px solid rgba(35,190,126,.28); border-radius: 15px; background: linear-gradient(120deg,#e9fff5,#f6fbff); box-shadow: 0 10px 26px rgba(15,34,64,.06); }
+        .promo-banner[hidden] { display: none; }
+        .promo-banner i { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #d6fae9; color: #078452; }
+        .promo-banner strong { color: #0c2440; font: 700 1rem 'Space Grotesk',sans-serif; }
+        .promo-banner p { margin: 0; color: #617287; font-size: .78rem; line-height: 1.5; }
+        .promo-label { grid-column: 2; color: #078452; font: 700 .59rem 'JetBrains Mono',monospace; letter-spacing: .13em; text-transform: uppercase; }
         .package-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 20px; }
         .package-card { position: relative; display: flex; flex-direction: column; padding: 28px; border: 1px solid #e3e9f1; border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgba(15,34,64,.07); }
         .package-card.featured { border: 2px solid #19bd7a; box-shadow: 0 16px 42px rgba(14,157,103,.14); }
+        #pack-complete[hidden],.purchase-card-actions [hidden] { display: none !important; }
+        .packages.promo-active .package-grid { grid-template-columns: minmax(0,1fr); max-width: 560px; margin-inline: auto; }
+        .packages.promo-active + .purchase-card { display: none; }
         .popular { position: absolute; top: -13px; right: 20px; padding: 5px 12px; border-radius: 99px; background: #17b978; color: #fff; font-size: .65rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
         .package-name { margin: 0; color: #17243b; font: 700 1.15rem 'Space Grotesk',sans-serif; }
         .package-description { min-height: 40px; margin: 5px 0 18px; color: #778198; font-size: .78rem; }
@@ -450,7 +459,7 @@
             <section class="projects" aria-labelledby="projects-title"><div class="content-heading"><h2 id="projects-title">Put your new skills to work</h2><p>Four beginner projects help you practice what each lesson introduces.</p></div><div class="project-list"><article class="project-item"><i class="fas fa-id-card" aria-hidden="true"></i><h3>Personal profile page</h3><p>Structure and style a page about yourself.</p></article><article class="project-item"><i class="fas fa-window-maximize" aria-hidden="true"></i><h3>Responsive landing page</h3><p>Make a layout that adapts to screen size.</p></article><article class="project-item"><i class="fas fa-calculator" aria-hidden="true"></i><h3>Interactive calculator</h3><p>Use JavaScript to handle input and results.</p></article><article class="project-item"><i class="fas fa-list-check" aria-hidden="true"></i><h3>To-do list application</h3><p>Add, complete, and remove tasks.</p></article></div></section>
             <section class="included" aria-labelledby="included-title"><div><h2 id="included-title">Made for hands-on learning</h2><p>Lessons move from understanding to practice, with plain explanations and examples designed for people who are new to coding.</p></div><ul class="included-list"><li><i class="fas fa-check" aria-hidden="true"></i>Practice exercises</li><li><i class="fas fa-check" aria-hidden="true"></i>Knowledge checks</li><li><i class="fas fa-check" aria-hidden="true"></i>Project instructions</li><li><i class="fas fa-check" aria-hidden="true"></i>Programming glossary</li><li><i class="fas fa-check" aria-hidden="true"></i>Suggested references</li><li><i class="fas fa-check" aria-hidden="true"></i>Code troubleshooting</li></ul></section>
             <section class="why-video" aria-labelledby="why-video-title"><div class="why-video-copy"><p class="kicker"><i class="fas fa-circle-play" aria-hidden="true"></i> A first step that makes sense</p><h2 id="why-video-title">Learn the basics. Build something real.</h2><p>Start with clear explanations, then put each idea to work in projects you can open, change, and make your own.</p><ul class="why-reasons"><li><i class="fas fa-check" aria-hidden="true"></i>Beginner-friendly lessons in Haitian Creole</li><li><i class="fas fa-check" aria-hidden="true"></i>HTML, CSS, JavaScript, Git, and GitHub in one path</li><li><i class="fas fa-check" aria-hidden="true"></i>Four practical projects to build confidence</li><li><i class="fas fa-check" aria-hidden="true"></i>Read and practice on any device</li></ul></div><div class="promo-loop"><video class="promo-video" controls playsinline preload="metadata" aria-label="Coding from Zero author video with sound"><source src="coding-from-zero-author.mp4" type="video/mp4">Videyo a pa ka jwe nan navigatè sa a.</video></div></section>
-            <section class="packages" aria-labelledby="packages-title"><div class="packages-heading" data-label="CHOOSE YOUR ACCESS"><h2 id="packages-title">Chwazi pakè ki bon pou ou</h2><p>Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.</p></div><div class="package-grid">
+            <section class="packages" aria-labelledby="packages-title"><div class="packages-heading" data-label="CHOOSE YOUR ACCESS"><h2 id="packages-title">Chwazi pakè ki bon pou ou</h2><p>Aprann ak ebook la, oswa pran tout zouti pou pratike yo tou.</p></div><aside class="promo-banner" id="promo-banner" hidden><i class="fas fa-tag" aria-hidden="true"></i><span class="promo-label">LIMITED OFFER · ONE LINK, ONE PURCHASE</span><strong class="promo-title">PDF ebook for $10 USD</strong><p class="promo-description">One person can use this link for the promotional price. The ebook is emailed after payment is confirmed.</p></aside><div class="package-grid">
                 <article class="package-card" id="pack-pdf"><h3 class="package-name">Pakè PDF</h3><p class="package-description">Baz pou aprann pwogramasyon depi nan kòmansman.</p><div class="package-price">$20 <small>yon sèl peman</small></div><div class="package-divider"></div><ul class="package-features"><li><i class="fas fa-check" aria-hidden="true"></i>Ebook PDF an Kreyòl · 166 paj</li><li><i class="fas fa-check" aria-hidden="true"></i>Tèm teknik yo an Angle</li><li><i class="fas fa-check" aria-hidden="true"></i>Egzèsis ak mini quiz</li><li><i class="fas fa-check" aria-hidden="true"></i>Glosè kout pou revizyon</li><li><i class="fas fa-check" aria-hidden="true"></i>Li sou telefòn, tablèt oswa òdinatè</li><li class="not-included"><i class="fas fa-minus" aria-hidden="true"></i>Kòd sous pwojè ak answer key</li></ul><a class="buy package-button checkout-open" href="#checkout-dialog" data-package="pdf">Achte Pakè PDF</a></article>
                 <article class="package-card featured" id="pack-complete"><span class="popular">Pi popilè · Pi bon valè</span><h3 class="package-name">Pakè Konplè</h3><p class="package-description">Ebook la ansanm ak resous pou pratike epi kontinye aprann.</p><div class="package-price">$30 <small>yon sèl peman</small></div><div class="package-divider"></div><ul class="package-features"><li><i class="fas fa-check" aria-hidden="true"></i>Tout sa ki nan Pakè PDF la</li><li><i class="fas fa-check" aria-hidden="true"></i>ZIP ak kòd sous 4 pwojè</li><li><i class="fas fa-check" aria-hidden="true"></i>Repons detaye pou egzèsis yo</li><li><i class="fas fa-check" aria-hidden="true"></i>Cheat sheets pou referans rapid</li><li><i class="fas fa-check" aria-hidden="true"></i>Roadmap aprantisaj 90 jou</li><li><i class="fas fa-check" aria-hidden="true"></i>Gid bonus</li></ul><a class="buy package-button checkout-open" href="#checkout-dialog" data-package="complete">Achte Pakè Konplè</a></article>
             </div></section>
@@ -492,12 +501,28 @@
             Object.assign(translations.ht, {
                 'Peman an konfime.': 'Peman an konfime.', 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.': 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si sa pran kèk minit.', 'Peman an pa konfime.': 'Peman an pa konfime.', 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.': 'Si aplikasyon peman an montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.', 'Peman an ap verifye.': 'Peman an ap verifye.', 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.': 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.', 'Nou poko ka verifye peman an.': 'Nou poko ka verifye peman an.', 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.': 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la oswa kontakte nou si li pa rive.', 'N ap prepare peman an…': 'N ap prepare peman an…', 'Nou pa kapab kòmanse peman an kounye a.': 'Nou pa kapab kòmanse peman an kounye a.', 'Peman an poko disponib. Eseye ankò pita.': 'Peman an poko disponib. Eseye ankò pita.'
             });
+            Object.assign(translations.fr, {
+                'LIMITED OFFER · ONE LINK, ONE PURCHASE': 'OFFRE LIMITÉE · UN LIEN, UN ACHAT',
+                'PDF ebook for $10 USD': 'Ebook PDF à 10 $ US',
+                'One person can use this link for the promotional price. The ebook is emailed after payment is confirmed.': 'Une seule personne peut utiliser ce lien au tarif promotionnel. Le livre sera envoyé par e-mail après confirmation du paiement.',
+                'Get the PDF · $10': 'Acheter le PDF · 10 $',
+                'Promo price: $10': 'Offre : 10 $'
+            });
+            Object.assign(translations.ht, {
+                'LIMITED OFFER · ONE LINK, ONE PURCHASE': 'PWOMOSYON LIMITE · YON LYEN, YON ACHÈ',
+                'PDF ebook for $10 USD': 'Ebook PDF la pou $10 USD',
+                'One person can use this link for the promotional price. The ebook is emailed after payment is confirmed.': 'Yon sèl moun ka sèvi ak lyen sa a pou pri pwomosyon an. N ap voye ebook la pa imel apre peman an konfime.',
+                'Get the PDF · $10': 'Achte Pakè PDF · $10',
+                'Promo price: $10': 'Pri promo: $10'
+            });
             const languageSeo = {
                 en: { title: 'Coding from Zero | Haitian Creole Programming & Web Development Ebook', description: 'Learn programming from zero with a practical Haitian Creole ebook. Coding from Zero covers programming logic, HTML, CSS, JavaScript, and four beginner projects.', locale: 'en_US' },
                 fr: { title: 'Coding from Zero | Ebook de programmation en créole haïtien', description: 'Apprenez la programmation depuis zéro avec un ebook pratique en créole haïtien. Découvrez la logique, HTML, CSS, JavaScript et quatre projets pour débutants.', locale: 'fr_FR' },
                 ht: { title: 'Coding from Zero | Ebook pwogramasyon an kreyòl ayisyen', description: 'Aprann pwogramasyon depi nan zewo ak yon ebook pratik an kreyòl ayisyen. Dekouvri lojik pwogramasyon, HTML, CSS, JavaScript ak kat pwojè pou debutan.', locale: 'ht_HT' }
             };
             const initialLanguage = window.__ebookLanguage || { language: 'en' };
+            const promoToken = new URLSearchParams(window.location.search).get('promo') || '';
+            const promoActive = Boolean(promoToken);
             const languageSelects = Array.from(document.querySelectorAll('#ebookLanguage'));
             const textNodes = [];
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -513,6 +538,23 @@
                 fr: { socialTitle: 'Coding from Zero | Apprendre la programmation en créole haïtien', socialDescription: 'Un ebook pratique en créole haïtien pour débuter en programmation, avec logique, HTML, CSS, JavaScript et quatre projets.' },
                 ht: { socialTitle: 'Coding from Zero | Aprann pwogramasyon an kreyòl ayisyen', socialDescription: 'Yon ebook pratik an kreyòl ayisyen pou debutan, ak lojik pwogramasyon, HTML, CSS, JavaScript ak kat pwojè pratik.' }
             };
+            function updatePromoMode() {
+                const banner = document.getElementById('promo-banner');
+                if (!banner) return;
+                banner.hidden = !promoActive;
+                banner.closest('.packages')?.classList.toggle('promo-active', promoActive);
+                if (!promoActive) return;
+                const completeCard = document.getElementById('pack-complete');
+                const completeCta = document.querySelector('.purchase-card-actions [data-package="complete"]');
+                if (completeCard) completeCard.hidden = true;
+                if (completeCta) completeCta.hidden = true;
+                const pdfPrice = document.querySelector('#pack-pdf .package-price');
+                if (pdfPrice?.firstChild) pdfPrice.firstChild.nodeValue = '$10 ';
+                const heroPrice = document.querySelector('.purchase .price');
+                if (heroPrice?.firstChild) heroPrice.firstChild.nodeValue = translatedText('Promo price: $10');
+                const pdfButton = document.querySelector('#pack-pdf .checkout-open');
+                if (pdfButton) pdfButton.textContent = translatedText('Get the PDF · $10');
+            }
             function setLanguage(language, persist) {
                 language = Object.prototype.hasOwnProperty.call(languageSeo, language) ? language : 'en';
                 const table = translations[language] || {};
@@ -545,6 +587,7 @@
                     try { const schema = JSON.parse(structuredData.textContent); schema.name = metadata.title; schema.description = metadata.description; schema.inLanguage = language; structuredData.textContent = JSON.stringify(schema); } catch (error) { /* Keep the original schema if JSON cannot be read. */ }
                 }
                 document.documentElement.classList.remove('ebook-i18n-pending');
+                updatePromoMode();
                 if (persist) { try { localStorage.setItem('nicolabs-language', language); } catch (error) { /* Keep the selection for this visit. */ } }
             }
             function translatedText(source) {
@@ -617,7 +660,7 @@
             const form = document.getElementById('checkout-form');
             const message = document.getElementById('checkout-message');
             let packageId = 'pdf';
-            const packageDetails = { pdf: { name: 'Pakè PDF', price: '$20 USD' }, complete: { name: 'Pakè Konplè', price: '$30 USD' } };
+            const packageDetails = { pdf: { name: 'Pakè PDF', price: promoActive ? '$10 USD' : '$20 USD' }, complete: { name: 'Pakè Konplè', price: '$30 USD' } };
             document.querySelectorAll('.checkout-open').forEach(function (button) {
                 button.addEventListener('click', function (event) {
                     event.preventDefault();
@@ -668,7 +711,7 @@
                 try {
                     const response = await fetch('https://api.nicolabs.space/api/checkout', {
                         method: 'POST', headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ package: packageId, name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'), method: fields.get('method') })
+                        body: JSON.stringify({ package: packageId, name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'), method: fields.get('method'), ...(promoActive ? { promoToken: promoToken } : {}) })
                     });
                     const result = await response.json();
                     if (!response.ok || !result.paymentUrl) throw new Error(result.error || 'Peman an poko disponib. Eseye ankò pita.');

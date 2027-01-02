@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { isExpectedPaymentAmount, sendPaymentEmail } = require('../lib/ebook-delivery');
+const { isPromoMetadata, markPromoPaid } = require('../lib/ebook-promo');
 
 const ALLOWED_ORIGINS = new Set(['https://nicolabs.space', 'https://www.nicolabs.space']);
 
@@ -66,8 +67,21 @@ module.exports = async function paymentReturn(req, res) {
         console.error('Completed ebook return is missing delivery details', { transactionId, packageId });
         return res.status(502).json({ error: 'Livrezon an poko ka konfime. Eseye rafrechi paj la.' });
       }
+      const hasPromo = Boolean(metadata.promo_campaign || metadata.promo_token_hash);
+      if (hasPromo) {
+        if (!isPromoMetadata(metadata)) return res.status(502).json({ error: 'Detay pwomosyon an pa valab.' });
+        try {
+          const claimed = await markPromoPaid({
+            hash: metadata.promo_token_hash, email, reference: payment.reference, transactionId,
+          });
+          if (!claimed) return res.status(502).json({ error: 'Lyen pwomosyon an pa koresponn ak peman sa a.' });
+        } catch (error) {
+          console.error('Promo payment return could not be recorded', { transactionId, message: error.message });
+          return res.status(502).json({ error: 'Nou poko ka konfime acha pwomosyon an. Rafrechi paj la.' });
+        }
+      }
       try {
-        const result = await sendPaymentEmail({ email, packageId, transactionId });
+        const result = await sendPaymentEmail({ email, packageId, transactionId, promo: hasPromo });
         if (result.alreadySent) console.info('Ebook delivery already completed', { transactionId });
         return res.status(200).json({ status: 'completed', emailSent: true });
       } catch (error) {

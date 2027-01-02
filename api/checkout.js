@@ -1,4 +1,5 @@
 const crypto = require('node:crypto');
+const { CAMPAIGN_ID, reservePromoCode, savePromoCheckout, tokenHash } = require('../lib/ebook-promo');
 
 const PRODUCTS = {
   pdf: { amount: 20, title: 'Coding from Zero — Pakè PDF' },
@@ -26,7 +27,10 @@ module.exports = async function checkout(req, res) {
   if (origin && !ALLOWED_ORIGINS.has(origin)) return reply(res, 403, { error: 'Orijin sa a pa otorize.' });
 
   const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const product = PRODUCTS[body.package];
+  const promoTokenHash = body.promoToken ? tokenHash(String(body.promoToken)) : null;
+  if (body.promoToken && !promoTokenHash) return reply(res, 403, { error: 'Lyen pwomosyon sa a pa valab.' });
+  if (promoTokenHash && body.package !== 'pdf') return reply(res, 400, { error: 'Pwomosyon sa a valab pou Pakè PDF la sèlman.' });
+  const product = promoTokenHash ? { amount: 10, title: 'Coding from Zero — Pakè PDF (pwomosyon)' } : PRODUCTS[body.package];
   const method = String(body.method || '').toLowerCase();
   const name = String(body.name || '').trim().slice(0, 100);
   const email = String(body.email || '').trim().toLowerCase().slice(0, 254);
@@ -43,7 +47,19 @@ module.exports = async function checkout(req, res) {
     return reply(res, 503, { error: 'Acha a poko louvri. N ap fini konfigirasyon peman ak liv la anvan.' });
   }
 
-  const reference = `CFZ-${crypto.randomUUID()}`;
+  let reference = `CFZ-${crypto.randomUUID()}`;
+  let reservation;
+  if (promoTokenHash) {
+    try {
+      reservation = await reservePromoCode({ hash: promoTokenHash, email, reference });
+    } catch (error) {
+      console.error('Promo reservation could not be read or saved', { message: error.message });
+      return reply(res, 503, { error: 'Nou pa ka valide lyen pwomosyon an kounye a. Eseye ankò.' });
+    }
+    if (reservation.error) return reply(res, 409, { error: reservation.error });
+    if (reservation.paymentUrl) return reply(res, 200, { paymentUrl: reservation.paymentUrl });
+    reference = reservation.record.reference;
+  }
   try {
     const response = await fetch('https://api.tranzak.co/api/gateway/v1/checkout-sessions', {
       method: 'POST',
@@ -62,7 +78,11 @@ module.exports = async function checkout(req, res) {
         ...(phone ? { customer_phone: phone } : {}),
         reference,
         description: product.title,
-        metadata: { product_package: body.package, delivery_email: email },
+        metadata: {
+          product_package: body.package,
+          delivery_email: email,
+          ...(promoTokenHash ? { promo_campaign: CAMPAIGN_ID, promo_token_hash: promoTokenHash } : {}),
+        },
       }),
       signal: AbortSignal.timeout(12000),
     });
@@ -75,6 +95,14 @@ module.exports = async function checkout(req, res) {
         reference,
       });
       return reply(res, 502, { error: 'Tranzak pa t kapab kòmanse peman an. Eseye ankò.' });
+    }
+    if (promoTokenHash) {
+      try {
+        await savePromoCheckout({ hash: promoTokenHash, reservation, paymentUrl: paymentUrl.toString() });
+      } catch (error) {
+        console.error('Promo checkout could not be recorded', { reference, message: error.message });
+        return reply(res, 503, { error: 'Peman an pare, men lyen an poko konfime. Retounen sou menm lyen pwomosyon an epi sèvi ak menm imel la.' });
+      }
     }
     return reply(res, 200, { paymentUrl: paymentUrl.toString() });
   } catch (error) {
