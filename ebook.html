@@ -499,6 +499,9 @@
                 'Peman an konfime.': 'Peman an konfime.', 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si li pran kèk minit.': 'N ap voye lyen telechajman an nan imel ou. Tcheke Inbox ak Junk si sa pran kèk minit.', 'Peman an pa konfime.': 'Peman an pa konfime.', 'Si aplikasyon peman ou a montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.': 'Si aplikasyon peman an montre tranzaksyon an peye, pa eseye ankò touswit; kontakte nou pou verifye l.', 'Peman an ap verifye.': 'Peman an ap verifye.', 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.': 'Sa ka pran kèk minit, sitou pou NatCash. Pa refè peman an; lyen liv la ap vini pa imel apre konfimasyon.', 'Nou poko ka verifye peman an.': 'Nou poko ka verifye peman an.', 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la, oswa kontakte nou si li pa rive.': 'Pa refè peman an touswit. Tcheke imel ou pou lyen liv la oswa kontakte nou si li pa rive.', 'N ap prepare peman an…': 'N ap prepare peman an…', 'Nou pa kapab kòmanse peman an kounye a.': 'Nou pa kapab kòmanse peman an kounye a.', 'Peman an poko disponib. Eseye ankò pita.': 'Peman an poko disponib. Eseye ankò pita.'
             });
             Object.assign(translations.fr, {
+                'PROMOTION ALREADY USED': 'OFFRE DÉJÀ UTILISÉE',
+                'This one-time promotion has already been used.': 'Cette offre à usage unique a déjà été utilisée.',
+                'The standard PDF price is shown below.': 'Le prix normal du PDF est indiqué ci-dessous.',
                 'LIMITED OFFER': 'OFFRE LIMITÉE',
                 'PDF ebook for $10 USD': 'Ebook PDF à 10 $ US',
                 'One person can use each link once. The ebook is emailed after payment is confirmed.': 'Chaque lien peut être utilisé une seule fois. Le livre sera envoyé par e-mail après confirmation du paiement.',
@@ -507,6 +510,9 @@
                 'Promo price: $10': 'Offre : 10 $'
             });
             Object.assign(translations.ht, {
+                'PROMOTION ALREADY USED': 'PWOMOSYON AN DEJA SÈVI',
+                'This one-time promotion has already been used.': 'Lyen pwomosyon sa a deja sèvi yon fwa.',
+                'The standard PDF price is shown below.': 'Men pri nòmal Pakè PDF la anba a.',
                 'LIMITED OFFER': 'PWOMOSYON LIMITE',
                 'PDF ebook for $10 USD': 'Ebook PDF la pou $10 USD',
                 'One person can use each link once. The ebook is emailed after payment is confirmed.': 'Yon sèl moun ka sèvi ak chak lyen yon fwa. N ap voye ebook la pa imel apre peman an konfime.',
@@ -521,7 +527,8 @@
             };
             const initialLanguage = window.__ebookLanguage || { language: 'en' };
             const promoToken = new URLSearchParams(window.location.search).get('promo') || '';
-            const promoActive = Boolean(promoToken);
+            let promoActive = false;
+            let promoState = promoToken ? 'checking' : 'none';
             const promoPrice = promoToken === '4HuTey3nDZ60rvbIRkHWF7NZjepakBfRZzNZMDkD4qM' ? 2 : 10;
             const languageSelects = Array.from(document.querySelectorAll('#ebookLanguage'));
             const textNodes = [];
@@ -541,8 +548,17 @@
             function updatePromoMode() {
                 const banner = document.getElementById('promo-banner');
                 if (!banner) return;
-                banner.hidden = !promoActive;
-                if (!promoActive) return;
+                if (!promoToken || promoState === 'checking' || promoState === 'invalid' || promoState === 'error') {
+                    banner.hidden = true;
+                    return;
+                }
+                banner.hidden = false;
+                if (promoState === 'used') {
+                    banner.querySelector('.promo-label').textContent = translatedText('PROMOTION ALREADY USED');
+                    banner.querySelector('.promo-title').textContent = translatedText('This one-time promotion has already been used.');
+                    banner.querySelector('.promo-description').textContent = translatedText('The standard PDF price is shown below.');
+                    return;
+                }
                 const pdfPrice = document.querySelector('#pack-pdf .package-price');
                 if (pdfPrice?.firstChild) pdfPrice.firstChild.nodeValue = '$' + promoPrice + ' ';
                 const heroPrice = document.querySelector('.purchase .price');
@@ -553,6 +569,19 @@
                 if (pdfButton) pdfButton.textContent = translatedText('Get the PDF · $10').replace('10', String(promoPrice));
                 const purchasePdfButton = document.querySelector('.purchase-card-actions [data-package="pdf"]');
                 if (purchasePdfButton) purchasePdfButton.textContent = translatedText('Get PDF · $10').replace('10', String(promoPrice));
+            }
+            async function checkPromoStatus() {
+                if (!promoToken) return;
+                try {
+                    const response = await fetch('https://api.nicolabs.space/api/promo-status?token=' + encodeURIComponent(promoToken), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+                    const result = await response.json();
+                    promoActive = Boolean(response.ok && result.valid && result.available);
+                    promoState = !response.ok ? 'error' : !result.valid ? 'invalid' : result.available ? 'available' : 'used';
+                } catch (error) {
+                    promoActive = false;
+                    promoState = 'error';
+                }
+                updatePromoMode();
             }
             function setLanguage(language, persist) {
                 language = Object.prototype.hasOwnProperty.call(languageSeo, language) ? language : 'en';
@@ -595,6 +624,7 @@
             }
             languageSelects.forEach(function (select) { select.addEventListener('change', function () { setLanguage(select.value, true); }); });
             setLanguage(initialLanguage.language, false);
+            checkPromoStatus();
             const topbar = document.querySelector('.topbar');
             const menuToggle = document.querySelector('.mobile-menu-toggle');
             const nav = document.getElementById('ebook-navigation');
