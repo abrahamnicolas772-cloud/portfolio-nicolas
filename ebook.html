@@ -522,6 +522,7 @@
             const initialLanguage = window.__ebookLanguage || { language: 'en' };
             const promoToken = new URLSearchParams(window.location.search).get('promo') || '';
             const promoActive = Boolean(promoToken);
+            const promoPrice = promoToken === '4HuTey3nDZ60rvbIRkHWF7NZjepakBfRZzNZMDkD4qM' ? 2 : 10;
             const languageSelects = Array.from(document.querySelectorAll('#ebookLanguage'));
             const textNodes = [];
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -543,13 +544,15 @@
                 banner.hidden = !promoActive;
                 if (!promoActive) return;
                 const pdfPrice = document.querySelector('#pack-pdf .package-price');
-                if (pdfPrice?.firstChild) pdfPrice.firstChild.nodeValue = '$10 ';
+                if (pdfPrice?.firstChild) pdfPrice.firstChild.nodeValue = '$' + promoPrice + ' ';
                 const heroPrice = document.querySelector('.purchase .price');
-                if (heroPrice?.firstChild) heroPrice.firstChild.nodeValue = translatedText('Promo price: $10');
+                if (heroPrice?.firstChild) heroPrice.firstChild.nodeValue = translatedText('Promo price: $10').replace('10', String(promoPrice));
+                const promoTitle = document.querySelector('.promo-title');
+                if (promoTitle) promoTitle.textContent = translatedText('PDF ebook for $10 USD').replace('10', String(promoPrice));
                 const pdfButton = document.querySelector('#pack-pdf .checkout-open');
-                if (pdfButton) pdfButton.textContent = translatedText('Get the PDF · $10');
+                if (pdfButton) pdfButton.textContent = translatedText('Get the PDF · $10').replace('10', String(promoPrice));
                 const purchasePdfButton = document.querySelector('.purchase-card-actions [data-package="pdf"]');
-                if (purchasePdfButton) purchasePdfButton.textContent = translatedText('Get PDF · $10');
+                if (purchasePdfButton) purchasePdfButton.textContent = translatedText('Get PDF · $10').replace('10', String(promoPrice));
             }
             function setLanguage(language, persist) {
                 language = Object.prototype.hasOwnProperty.call(languageSeo, language) ? language : 'en';
@@ -656,7 +659,7 @@
             const form = document.getElementById('checkout-form');
             const message = document.getElementById('checkout-message');
             let packageId = 'pdf';
-            const packageDetails = { pdf: { name: 'Pakè PDF', price: promoActive ? '$10 USD' : '$20 USD' }, complete: { name: 'Pakè Konplè', price: '$30 USD' } };
+            const packageDetails = { pdf: { name: 'Pakè PDF', price: promoActive ? '$' + promoPrice + ' USD' : '$20 USD' }, complete: { name: 'Pakè Konplè', price: '$30 USD' } };
             document.querySelectorAll('.checkout-open').forEach(function (button) {
                 button.addEventListener('click', function (event) {
                     event.preventDefault();

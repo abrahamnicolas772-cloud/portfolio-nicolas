@@ -74,7 +74,7 @@ module.exports = async function tranzakWebhook(req, res) {
   }
 
   try {
-    const result = await sendPaymentEmail({ email, packageId, transactionId: payment.transaction_id, promo: hasPromo });
+    const result = await sendPaymentEmail({ email, packageId, transactionId: payment.transaction_id, promo: hasPromo, promoTokenHash: meta.promo_token_hash });
     if (result.alreadySent) console.info('Ebook delivery already completed', { transactionId: payment.transaction_id });
     return res.status(200).json({ received: true });
   } catch (error) {

@@ -1,5 +1,5 @@
 const crypto = require('node:crypto');
-const { CAMPAIGN_ID, reservePromoCode, savePromoCheckout, tokenHash } = require('../lib/ebook-promo');
+const { campaignForHash, promoAmountForHash, reservePromoCode, savePromoCheckout, tokenHash } = require('../lib/ebook-promo');
 
 const PRODUCTS = {
   pdf: { amount: 20, title: 'Coding from Zero — Pakè PDF' },
@@ -30,7 +30,8 @@ module.exports = async function checkout(req, res) {
   const promoTokenHash = body.promoToken ? tokenHash(String(body.promoToken)) : null;
   if (body.promoToken && !promoTokenHash) return reply(res, 403, { error: 'Lyen pwomosyon sa a pa valab.' });
   if (promoTokenHash && body.package !== 'pdf') return reply(res, 400, { error: 'Pwomosyon sa a valab pou Pakè PDF la sèlman.' });
-  const product = promoTokenHash ? { amount: 10, title: 'Coding from Zero — Pakè PDF (pwomosyon)' } : PRODUCTS[body.package];
+  const promoAmount = promoTokenHash ? promoAmountForHash(promoTokenHash) : null;
+  const product = promoTokenHash ? { amount: promoAmount, title: 'Coding from Zero — Pakè PDF (pwomosyon)' } : PRODUCTS[body.package];
   const method = String(body.method || '').toLowerCase();
   const name = String(body.name || '').trim().slice(0, 100);
   const email = String(body.email || '').trim().toLowerCase().slice(0, 254);
@@ -81,7 +82,7 @@ module.exports = async function checkout(req, res) {
         metadata: {
           product_package: body.package,
           delivery_email: email,
-          ...(promoTokenHash ? { promo_campaign: CAMPAIGN_ID, promo_token_hash: promoTokenHash } : {}),
+          ...(promoTokenHash ? { promo_campaign: campaignForHash(promoTokenHash), promo_token_hash: promoTokenHash } : {}),
         },
       }),
       signal: AbortSignal.timeout(12000),

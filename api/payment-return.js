@@ -81,7 +81,7 @@ module.exports = async function paymentReturn(req, res) {
         }
       }
       try {
-        const result = await sendPaymentEmail({ email, packageId, transactionId, promo: hasPromo });
+        const result = await sendPaymentEmail({ email, packageId, transactionId, promo: hasPromo, promoTokenHash: metadata.promo_token_hash });
         if (result.alreadySent) console.info('Ebook delivery already completed', { transactionId });
         return res.status(200).json({ status: 'completed', emailSent: true });
       } catch (error) {
